@@ -10,33 +10,40 @@ export default function HomeContent() {
   const [html, setHtml] = useState("");
   const router = useRouter();
 
-  useEffect(() => {
-    const updatedHtml = homeContent
-      .replace(
-        /assets\/([^"' ]+)/g,
-        (_, filename: string) => r2Asset(filename)
-      )
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
 
-    setHtml(updatedHtml);
+useEffect(() => {
+  const updatedHtml = homeContent
+    .replace(
+      /assets\/([^"' ]+)/g,
+      (_, filename: string) => r2Asset(filename)
+    )
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
 
-    let active = true;
+  setHtml(updatedHtml);
 
-    import("aos").then((module) => {
-      if (active) {
-        module.default.init({
-          duration: 1000,
-          once: true,
-        });
+  let active = true;
 
-        module.default.refresh();
-      }
+  import("aos")
+    .then((module) => {
+      if (!active) return;
+
+      module.default.init({
+        duration: 750,
+        once: true,
+        offset: 70,
+      });
+
+      module.default.refreshHard();
+    })
+    .catch(() => {
+      // Halaman tetap berjalan jika animasi gagal dimuat.
     });
 
-    return () => {
-      active = false;
-    };
-  }, []);
+  return () => {
+    active = false;
+  };
+}, []);
+
 
   // PROTEKSI NAVIGASI FITUR BERANDA
   useEffect(() => {
