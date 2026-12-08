@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -10,122 +9,72 @@ export default function HomeContent() {
   const [html, setHtml] = useState("");
   const router = useRouter();
 
+  useEffect(() => {
+    const updatedHtml = homeContent
+      .replace(/assets\/([^"' ]+)/g, (_, filename: string) => r2Asset(filename))
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
 
-useEffect(() => {
-  const updatedHtml = homeContent
-    .replace(
-      /assets\/([^"' ]+)/g,
-      (_, filename: string) => r2Asset(filename)
-    )
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    setHtml(updatedHtml);
 
-  setHtml(updatedHtml);
-
-  let active = true;
-
-  import("aos")
-    .then((module) => {
+    let active = true;
+    import("aos").then((module) => {
       if (!active) return;
-
-      module.default.init({
-        duration: 750,
-        once: true,
-        offset: 70,
-      });
-
+      module.default.init({ duration: 750, once: true, offset: 70 });
       module.default.refreshHard();
-    })
-    .catch(() => {
-      // Halaman tetap berjalan jika animasi gagal dimuat.
+    }).catch(() => {
+      // Animasi bersifat dekoratif; halaman tetap berfungsi tanpa AOS.
     });
 
-  return () => {
-    active = false;
-  };
-}, []);
+    return () => {
+      active = false;
+    };
+  }, []);
 
-
-  // PROTEKSI NAVIGASI FITUR BERANDA
+  // Proteksi navigasi fitur Beranda: hanya pengguna terautentikasi
+  // yang dapat membuka Statistika, Persebaran, dan Pemodelan 3D.
   useEffect(() => {
-    const container = document.querySelector(
-      ".lintas-home-content"
-    );
-
+    const container = document.querySelector(".lintas-home-content");
     if (!container) return;
+
+    const protectedPaths = ["/statistika", "/persebaran", "/pemodelan-3d"];
 
     const handleFeatureClick = async (event: Event) => {
       const target = event.target;
-
       if (!(target instanceof Element)) return;
 
       const link = target.closest("a");
-
       if (!(link instanceof HTMLAnchorElement)) return;
 
       const url = new URL(link.href, window.location.origin);
-
-      // Hanya melindungi navigasi fitur LINTAS
-      const protectedPaths = [
-        "/statistika",
-        "/persebaran",
-        "/pemodelan-3d",
-      ];
-
-      const destination = protectedPaths.find(
-        (path) =>
-          url.pathname === path ||
-          url.pathname.startsWith(path + "/")
-      );
-
-      if (!destination) return;
-
-      // Biarkan link eksternal atau domain lain berjalan normal
       if (url.origin !== window.location.origin) return;
 
+      const destination = protectedPaths.find(
+        (path) => url.pathname === path || url.pathname.startsWith(`${path}/`)
+      );
+      if (!destination) return;
+
       event.preventDefault();
+      const nextPath = `${url.pathname}${url.search}${url.hash}`;
 
       try {
-        const response = await fetch("/api/auth/session", {
-          cache: "no-store",
-        });
-
+        const response = await fetch("/api/auth/session", { cache: "no-store" });
         const data = await response.json();
 
         if (response.ok && data.authenticated === true) {
-          router.push(url.pathname + url.search + url.hash);
-          return;
+          router.push(nextPath);
+        } else {
+          router.push(`/login?redirect=${encodeURIComponent(nextPath)}`);
         }
-
-        router.push(
-          `/login?redirect=${encodeURIComponent(
-            url.pathname + url.search + url.hash
-          )}`
-        );
       } catch {
-        router.push(
-          `/login?redirect=${encodeURIComponent(
-            url.pathname + url.search + url.hash
-          )}`
-        );
+        router.push(`/login?redirect=${encodeURIComponent(nextPath)}`);
       }
     };
 
     container.addEventListener("click", handleFeatureClick);
-
-    return () => {
-      container.removeEventListener(
-        "click",
-        handleFeatureClick
-      );
-    };
+    return () => container.removeEventListener("click", handleFeatureClick);
   }, [html, router]);
 
   if (!html) return null;
 
-  return (
-    <div
-      className="lintas-home-content"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
+  return <div className="lintas-home-content" dangerouslySetInnerHTML={{ __html: html }} />;
 }
