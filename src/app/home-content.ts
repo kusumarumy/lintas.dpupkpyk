@@ -138,7 +138,7 @@ const homeContent = `
     >
 
     <img
-      src="assets/logo-jogja.png"
+      src="assets/jogja.png"
       alt="Logo Pemerintah Kota Yogyakarta"
       class="footer-logo footer-logo-jogja"
     >
