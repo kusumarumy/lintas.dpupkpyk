@@ -1,11 +1,6 @@
-
-/* =========================================
-   LINTAS LOGIN PAGE
-   Reference: SITIJO Sign In
-========================================= */
-
 .login-page {
   min-height: calc(100vh - 110px);
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -38,22 +33,18 @@
   justify-content: center;
 }
 
-/* =========================================
-   LOGIN CARD
-========================================= */
-
 .login-box {
   width: 100%;
-  max-width: 440px;
+  max-width: 400px;
 
-  padding: 40px;
+  padding: 26px 30px;
 
   background: #ffffff;
   border: 1px solid #e7edf3;
-  border-radius: 18px;
+  border-radius: 16px;
 
   box-shadow:
-    0 15px 45px rgba(7, 58, 101, 0.09);
+    0 12px 35px rgba(7, 58, 101, 0.09);
 
   box-sizing: border-box;
 }
