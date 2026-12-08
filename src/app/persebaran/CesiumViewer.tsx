@@ -641,9 +641,15 @@ useEffect(() => {
   useEffect(() => {
     let cancelled = false;
     let localViewer: any = null;
+    let resizeObserver: ResizeObserver | null = null;
+    let resizeHandler: (() => void) | null = null;
 
     async function initializeCesium() {
       try {
+        // Tetapkan lokasi aset Cesium sebelum modul Cesium diimpor,
+        // agar worker, widget, dan resource statis memakai base URL yang benar.
+        (window as any).CESIUM_BASE_URL = "/cesium/";
+
         const Cesium = await import("cesium");
 
         if (cancelled || !containerRef.current) return;
@@ -656,8 +662,6 @@ useEffect(() => {
         if (token) {
           Cesium.Ion.defaultAccessToken = token;
         }
-
-        (window as any).CESIUM_BASE_URL = "/cesium/";
 
         localViewer = new Cesium.Viewer(containerRef.current, {
   animation: false,
@@ -682,6 +686,41 @@ useEffect(() => {
         }
 
         viewerRef.current = localViewer;
+
+        // Sinkronkan ukuran canvas Cesium dengan ukuran panel peta.
+        // Ini penting ketika tinggi Header/sidebar berubah setelah render.
+        const resizeCesium = () => {
+          if (
+            cancelled ||
+            !localViewer ||
+            localViewer.isDestroyed() ||
+            !containerRef.current
+          ) {
+            return;
+          }
+
+          const rect = containerRef.current.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+
+          localViewer.resize();
+          localViewer.scene.requestRender();
+        };
+
+        resizeCesium();
+        requestAnimationFrame(resizeCesium);
+
+        if (typeof ResizeObserver !== "undefined") {
+          resizeObserver = new ResizeObserver(resizeCesium);
+          if (containerRef.current) {
+            resizeObserver.observe(containerRef.current);
+          }
+          if (containerRef.current?.parentElement) {
+            resizeObserver.observe(containerRef.current.parentElement);
+          }
+        }
+
+        resizeHandler = resizeCesium;
+        window.addEventListener("resize", resizeHandler);
 
         // Pastikan kontrol kamera Cesium tetap menerima input pengguna.
         localViewer.scene.screenSpaceCameraController.enableInputs = true;
@@ -1030,6 +1069,11 @@ localViewer.screenSpaceEventHandler.setInputAction(
 
     return () => {
   cancelled = true;
+  resizeObserver?.disconnect();
+
+  if (typeof window !== "undefined" && resizeHandler) {
+    window.removeEventListener("resize", resizeHandler);
+  }
 
   if (
     localViewer &&
@@ -1344,7 +1388,8 @@ useEffect(() => {
       style={{
         width: "100%",
         height: "100%",
-        minHeight: "400px",
+        minWidth: 0,
+        minHeight: 0,
         background: "#dce6ed",
         position: "absolute",
         inset: 0,
