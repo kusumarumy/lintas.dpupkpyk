@@ -1231,6 +1231,12 @@ body {
   background: var(--bg);
   isolation: isolate;
 }
+
+/* Header tetap berada di atas workspace */
+.lintas-persebaran-page > .lintas-header {
+  z-index: 10000;
+}
+
 /* Workspace tidak lagi dimulai dari y = 0 */
 .lintas-persebaran-page > .lintas-workspace {
   position: absolute;
@@ -1281,6 +1287,12 @@ body {
   width: 100% !important;
   height: 100% !important;
 }
+
+/* Fullscreen: header disembunyikan agar tidak menutupi peta */
+.lintas-persebaran-page.is-fullscreen > .lintas-header {
+  display: none;
+}
+
 .lintas-persebaran-page.is-fullscreen {
   --header-space: 0px;
 }
@@ -1355,6 +1367,38 @@ body {
   .lintas-kelurahan-summary { top: 10px; left: 10px; width: min(240px, calc(100% - 78px)); padding: 11px 12px; }
   .lintas-kelurahan-summary-head strong { font-size: 14px; }
 }
+
+/* PAGE: header di atas, workspace mengisi sisa layar */
+.lintas-persebaran-page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #edf2f6;
+}
+
+/* Header tetap memiliki ruang sendiri */
+.lintas-persebaran-page > header {
+  position: relative;
+  z-index: 100;
+  flex: 0 0 auto;
+}
+
+/* Workspace tidak lagi menimpa header */
+.lintas-persebaran-page > .lintas-workspace {
+  position: relative;
+  inset: auto;
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
 /* Peta memenuhi seluruh workspace */
 .lintas-map-stage {
   position: absolute;
@@ -1394,6 +1438,11 @@ body {
   color: var(--ink);
   font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
+
+.lintas-persebaran-page > header {
+  flex: 0 0 auto;
+}
+
 .lintas-persebaran-page > .lintas-workspace {
   flex: 1 1 auto;
   min-height: 0;
@@ -1669,6 +1718,12 @@ body {
   box-shadow: 0 10px 30px rgba(0, 30, 65, .18);
   backdrop-filter: blur(12px);
 }
+
+/* Fullscreen mode: map only */
+.lintas-persebaran-page.is-fullscreen > header {
+  display: none;
+}
+
 .lintas-persebaran-page.is-fullscreen > .lintas-workspace {
   position: absolute;
   inset: 0;
@@ -1768,93 +1823,165 @@ body {
     font-size: 11px;
   }
 }
-.lintas-persebaran-page > .lintas-workspace {
+
+/* =========================================================
+   FINAL REDESIGN: FULL MAP + FLOATING COLLAPSIBLE SIDEBAR
+   Header global sengaja tidak disentuh.
+   ========================================================= */
+.lintas-persebaran-page {
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header tetap menjadi komponen global dengan ukuran aslinya. */
+.lintas-persebaran-page > header {
+  flex: 0 0 auto;
+}
+
+.lintas-workspace {
   position: relative;
-  display: grid;
-  grid-template-columns: 350px minmax(0, 1fr);
+  isolation: isolate;
+  display: block;
   flex: 1 1 auto;
   width: 100%;
   height: auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #dce6eb;
+}
+
+/* Cesium selalu memenuhi seluruh ruang di bawah Header. */
+.lintas-map-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
   min-width: 0;
   min-height: 0;
-  margin: 0;
   overflow: hidden;
 }
 
-.lintas-persebaran-page .lintas-sidebar {
-  position: relative;
-  inset: auto;
-  width: auto;
-  max-width: none;
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
-}
-
-.lintas-persebaran-page .lintas-map-stage {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.lintas-persebaran-page .lintas-map-stage > div:first-child {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-}
-
-.lintas-persebaran-page .lintas-map-stage .cesium-viewer,
-.lintas-persebaran-page .lintas-map-stage .cesium-viewer-cesiumWidgetContainer,
-.lintas-persebaran-page .lintas-map-stage .cesium-widget,
-.lintas-persebaran-page .lintas-map-stage .cesium-widget canvas {
-  position: absolute;
-  inset: 0;
+.lintas-map-stage > div:first-child {
+  position: absolute !important;
+  inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
 }
 
-.lintas-persebaran-page .lintas-map-stage .cesium-viewer,
-.lintas-persebaran-page .lintas-map-stage .cesium-widget {
-  overflow: hidden;
+/* Panel inventaris berupa kartu overlay, bukan kolom layout. */
+.lintas-sidebar {
+  position: absolute !important;
+  z-index: 20 !important;
+  top: 16px !important;
+  left: 16px !important;
+  bottom: 16px !important;
+  width: min(370px, calc(100vw - 32px)) !important;
+  max-height: none !important;
+  border: 1px solid rgba(255,255,255,.72) !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 18px 50px rgba(7,35,58,.24) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: transform .28s ease, opacity .22s ease, visibility .22s ease;
 }
 
-.lintas-persebaran-page .lintas-map-loading {
+.lintas-workspace.sidebar-closed .lintas-sidebar {
+  transform: translateX(calc(-100% - 28px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lintas-sidebar-top {
+  padding: 20px 20px 16px !important;
+  background: linear-gradient(135deg, #082f50 0%, #075b83 58%, #0b7891 100%) !important;
+}
+
+.lintas-sidebar-top h1 {
+  margin: 0 0 6px !important;
+  font-size: 20px !important;
+  letter-spacing: -.35px;
+}
+
+.lintas-sidebar-top p { font-size: 11px !important; }
+
+.lintas-sidebar-stats { gap: 8px !important; margin-top: 16px !important; }
+.lintas-sidebar-stats > div {
+  min-width: 0;
+  padding: 11px 10px !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: 11px !important;
+  background: rgba(255,255,255,.12) !important;
+}
+.lintas-sidebar-stats strong { font-size: 21px !important; }
+.lintas-sidebar-stats span { font-size: 9px !important; }
+
+.lintas-search-box {
+  min-height: 42px !important;
+  margin: 14px 14px 10px !important;
+  border-radius: 11px !important;
+  background: #f6f9fb !important;
+}
+.lintas-filter-row { padding: 0 14px 12px !important; }
+.lintas-filter-row button { border-radius: 999px !important; padding: 7px 11px !important; }
+.lintas-list-toolbar { min-height: 45px !important; padding: 8px 15px !important; background: #f8fafc; }
+.lintas-asset-list { flex: 1 1 auto; min-height: 0; overflow-y: auto !important; }
+.lintas-asset-card { padding: 11px 12px !important; transition: background .15s ease; }
+.lintas-asset-card:hover { background: #f4f9fc !important; }
+.lintas-asset-card.active { background: #edf7fc !important; }
+.lintas-sidebar-footer { flex: 0 0 auto; }
+
+/* Tombol buka/tutup selalu berada di atas peta. */
+.lintas-sidebar-toggle {
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
+  z-index: 35;
+  top: 16px;
+  left: 16px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 13px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  background: #dce6ed;
-  color: #24465f;
+  gap: 9px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 12px;
+  background: rgba(7,48,78,.94);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(6,35,57,.22);
+  font: 700 12px/1 "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease;
+}
+.lintas-sidebar-toggle:hover { background: #0b6596; transform: translateY(-1px); }
+.lintas-sidebar-toggle span:first-child { font-size: 21px; line-height: 1; }
+.lintas-workspace.sidebar-open .lintas-sidebar-toggle {
+  left: 398px;
+  width: 34px;
+  min-width: 34px;
+  height: 38px;
+  padding: 0;
+  border-radius: 10px;
 }
 
-@media (max-width: 760px) {
-  .lintas-persebaran-page {
-    height: 100dvh;
-    min-height: 0;
-  }
+/* Toolbar peta tetap di atas layer Cesium. */
+.lintas-map-toolbar, .lintas-kelurahan-summary, .lintas-inspector, .lintas-measure-panel {
+  z-index: 25 !important;
+}
 
-  .lintas-persebaran-page > .lintas-workspace {
-    position: relative;
-    display: block;
-    height: auto;
-    min-height: 0;
+@media (max-width: 640px) {
+  .lintas-sidebar {
+    top: 10px !important; left: 10px !important; bottom: 10px !important;
+    width: min( min(370px, calc(100vw - 20px)), 92vw) !important;
   }
-
-  .lintas-persebaran-page .lintas-map-stage {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  .lintas-sidebar-toggle { top: 10px; left: 10px; }
+  .lintas-workspace.sidebar-open .lintas-sidebar-toggle {
+    left: auto; right: 18px; top: 18px;
   }
 }
