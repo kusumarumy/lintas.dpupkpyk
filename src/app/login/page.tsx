@@ -5,6 +5,7 @@ import { FormEvent, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Header from '@/components/Header';
+import './login.css';
 
 function LoginForm() {
   const router = useRouter();
@@ -28,7 +29,7 @@ function LoginForm() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          username,
+          username: username.trim(),
           password,
           redirect: params.get('redirect') || '/',
         }),
@@ -37,14 +38,16 @@ function LoginForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || 'Gagal masuk.');
+        throw new Error(data.message || 'Username atau password tidak valid.');
       }
 
       router.replace(data.redirect || '/');
       router.refresh();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Terjadi kesalahan.'
+        err instanceof Error
+          ? err.message
+          : 'Terjadi kesalahan saat mengakses server.'
       );
     } finally {
       setBusy(false);
@@ -53,80 +56,135 @@ function LoginForm() {
 
   return (
     <main className="login-page">
-      <div className="login-box">
-        <h2>SIGN IN</h2>
+      <div className="login-container">
+        <section className="login-box">
 
-        {error && (
-          <div className="login-error" role="alert">
-            {error}
-          </div>
-        )}
+          {/* HEADING DAN LOGO */}
+          <div className="login-heading">
 
-        <form onSubmit={submit}>
-          <label htmlFor="username">Username</label>
-
-          <input
-            id="username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            placeholder="Masukkan username"
-            autoComplete="username"
-            required
-          />
-
-          <label htmlFor="password">Password</label>
-
-          <div style={{ position: 'relative' }}>
-            <input
-              id="password"
-              type={show ? 'text' : 'password'}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Masukkan password"
-              autoComplete="current-password"
-              required
-              style={{ paddingRight: 52 }}
-            />
-
-            <button
-              type="button"
-              onClick={() => setShow(!show)}
-              aria-label={
-                show ? 'Sembunyikan password' : 'Tampilkan password'
-              }
-              style={{
-                position: 'absolute',
-                right: 12,
-                top: 10,
-                border: 0,
-                background: 'transparent',
-                color: '#001a66',
-              }}
-            >
-              <i
-                className={`bi ${
-                  show ? 'bi-eye' : 'bi-eye-slash-fill'
-                }`}
+            <div className="login-brand">
+              <img
+                src="https://lintas-dataset.ruli-andaru.workers.dev/assets/jogja.png"
+                alt="Logo Pemerintah Kota Yogyakarta"
+                className="login-logo-jogja"
               />
-            </button>
+
+              <img
+                src="https://lintas-dataset.ruli-andaru.workers.dev/assets/logo.png"
+                alt="Logo DPUPKP"
+                className="login-logo-dpupkp"
+              />
+            </div>
+
+            <h1>Selamat Datang</h1>
+
+            <p>
+              Silakan masuk untuk mengakses
+              Layanan Informasi Jembatan Kota Yogyakarta
+            </p>
+
           </div>
 
-          <button type="submit" disabled={busy}>
-            {busy ? 'MEMERIKSA...' : 'SIGN IN'}
-          </button>
-        </form>
+          {/* PESAN ERROR */}
+          {error && (
+            <div className="login-error" role="alert">
+              <span className="error-icon">!</span>
+              <span>{error}</span>
+            </div>
+          )}
 
-        <p
-          style={{
-            textAlign: 'center',
-            margin: '18px 0 0',
-            fontSize: 13,
-          }}
-        >
-          <Link href="/" style={{ color: '#003366' }}>
-            Kembali ke beranda
-          </Link>
-        </p>
+          {/* FORM LOGIN */}
+          <form onSubmit={submit} className="login-form">
+
+            <div className="login-field">
+              <label htmlFor="username">
+                Username
+              </label>
+
+              <div className="input-wrapper">
+                <input
+                  id="username"
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Masukkan username"
+                  autoComplete="username"
+                  required
+                  disabled={busy}
+                />
+              </div>
+            </div>
+
+            <div className="login-field">
+              <label htmlFor="password">
+                Password
+              </label>
+
+              <div className="password-wrapper">
+                <input
+                  id="password"
+                  type={show ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Masukkan password"
+                  autoComplete="current-password"
+                  required
+                  disabled={busy}
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShow((current) => !current)}
+                  aria-label={
+                    show
+                      ? 'Sembunyikan password'
+                      : 'Tampilkan password'
+                  }
+                  disabled={busy}
+                >
+                  <i
+                    className={`bi ${
+                      show ? 'bi-eye' : 'bi-eye-slash'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            </div>
+
+            {/* TOMBOL MASUK */}
+            <button
+              type="submit"
+              className="login-button"
+              disabled={busy}
+            >
+              <span>
+                {busy ? 'MEMERIKSA...' : 'MASUK'}
+              </span>
+
+              {!busy && (
+                <span className="button-arrow">→</span>
+              )}
+            </button>
+
+          </form>
+
+          {/* FOOTER */}
+          <div className="login-footer">
+            <span className="footer-line" />
+
+            <p>
+              LINTAS — Layanan Informasi Jembatan
+              <br />
+              Dinas PUPKP Kota Yogyakarta
+            </p>
+
+            <Link href="/" className="back-home">
+              ← Kembali ke Beranda
+            </Link>
+          </div>
+
+        </section>
       </div>
     </main>
   );
@@ -137,7 +195,17 @@ export default function LoginPage() {
     <>
       <Header />
 
-      <Suspense fallback={<div className="login-page" />}>
+      <Suspense
+        fallback={
+          <main className="login-page">
+            <div className="login-container">
+              <div className="login-box">
+                Memuat halaman login...
+              </div>
+            </div>
+          </main>
+        }
+      >
         <LoginForm />
       </Suspense>
     </>
