@@ -127,41 +127,88 @@ const homeContent = `
     </div>
   </section>
 
-  <footer class="footer-custom">
-    <div class="footer-top">
+ 
+<footer class="footer-custom">
+  <div class="footer-top">
+    <div class="footer-container">
+
       <div class="footer-left">
-  <div class="footer-logos">
-    <img
-      src="assets/logo.png"
-      alt="Logo DPUPKP Kota Yogyakarta"
-      class="footer-logo footer-logo-dpupkp"
-    >
+        <div class="footer-logos">
+          <img
+            src="assets/logo.png"
+            alt="Logo DPUPKP Kota Yogyakarta"
+            class="footer-logo footer-logo-dpupkp"
+          />
 
-    <img
-      src="assets/jogja.png"
-      alt="Logo Pemerintah Kota Yogyakarta"
-      class="footer-logo footer-logo-jogja"
-    >
-  </div>
+          <img
+            src="assets/jogja.png"
+            alt="Logo Pemerintah Kota Yogyakarta"
+            class="footer-logo footer-logo-jogja"
+          />
+        </div>
 
-  <div class="footer-agency">
-    <strong>Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman</strong>
-    <p>Kota Yogyakarta</p>
-  </div>
-</div>
-        <div class="footer-right">
-          <div><span class="footer-kicker">TERHUBUNG DENGAN KAMI</span><h3>Kontak & Informasi</h3></div>
-          <div class="social-links">
-            <a href="https://youtube.com/@dinaspupkpkotayogyakarta" class="social-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-            <a href="https://www.instagram.com/dpupkpkotajogja" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="https://pu.jogjakota.go.id/" class="social-icon" aria-label="Website DPUPKP"><i class="bi bi-globe"></i></a>
-            <a href="mailto:puperkim@jogjakota.go.id" class="social-icon" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
-          </div>
+        <div class="footer-agency">
+          <strong>
+            Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman
+          </strong>
+          <p>Kota Yogyakarta</p>
         </div>
       </div>
+
+      <div class="footer-right">
+        <div>
+          <span class="footer-kicker">TERHUBUNG DENGAN KAMI</span>
+          <h3>Kontak & Informasi</h3>
+        </div>
+
+        <div class="social-links">
+          <a
+            href="https://youtube.com/@dinaspupkpkotayogyakarta"
+            class="social-icon"
+            aria-label="YouTube"
+          >
+            <i class="bi bi-youtube"></i>
+          </a>
+
+          <a
+            href="https://www.instagram.com/dpupkpkotajogja"
+            class="social-icon"
+            aria-label="Instagram"
+          >
+            <i class="bi bi-instagram"></i>
+          </a>
+
+          <a
+            href="https://pu.jogjakota.go.id/"
+            class="social-icon"
+            aria-label="Website DPUPKP"
+          >
+            <i class="bi bi-globe"></i>
+          </a>
+
+          <a
+            href="mailto:puperkim@jogjakota.go.id"
+            class="social-icon"
+            aria-label="Email"
+          >
+            <i class="bi bi-envelope-fill"></i>
+          </a>
+        </div>
+      </div>
+
     </div>
-    <div class="footer-bottom"><span>© 2025 Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman Kota Yogyakarta</span><span class="footer-bottom-tag">LINTAS · INFORMASI GEOSPASIAL</span></div>
-  </footer>
+  </div>
+
+  <div class="footer-bottom">
+    <span>
+      © 2025 Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman Kota Yogyakarta
+    </span>
+    <span class="footer-bottom-tag">
+      LINTAS · INFORMASI GEOSPASIAL
+    </span>
+  </div>
+</footer>
+
 </div>
 `;
 
