@@ -1231,12 +1231,6 @@ body {
   background: var(--bg);
   isolation: isolate;
 }
-
-/* Header tetap berada di atas workspace */
-.lintas-persebaran-page > .lintas-header {
-  z-index: 10000;
-}
-
 /* Workspace tidak lagi dimulai dari y = 0 */
 .lintas-persebaran-page > .lintas-workspace {
   position: absolute;
@@ -1287,12 +1281,6 @@ body {
   width: 100% !important;
   height: 100% !important;
 }
-
-/* Fullscreen: header disembunyikan agar tidak menutupi peta */
-.lintas-persebaran-page.is-fullscreen > .lintas-header {
-  display: none;
-}
-
 .lintas-persebaran-page.is-fullscreen {
   --header-space: 0px;
 }
@@ -1367,38 +1355,6 @@ body {
   .lintas-kelurahan-summary { top: 10px; left: 10px; width: min(240px, calc(100% - 78px)); padding: 11px 12px; }
   .lintas-kelurahan-summary-head strong { font-size: 14px; }
 }
-
-/* PAGE: header di atas, workspace mengisi sisa layar */
-.lintas-persebaran-page {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100dvh;
-  overflow: hidden;
-  background: #edf2f6;
-}
-
-/* Header tetap memiliki ruang sendiri */
-.lintas-persebaran-page > header {
-  position: relative;
-  z-index: 100;
-  flex: 0 0 auto;
-}
-
-/* Workspace tidak lagi menimpa header */
-.lintas-persebaran-page > .lintas-workspace {
-  position: relative;
-  inset: auto;
-  display: block;
-  flex: 1 1 auto;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  overflow: hidden;
-}
-
 /* Peta memenuhi seluruh workspace */
 .lintas-map-stage {
   position: absolute;
@@ -1438,11 +1394,6 @@ body {
   color: var(--ink);
   font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
-
-.lintas-persebaran-page > header {
-  flex: 0 0 auto;
-}
-
 .lintas-persebaran-page > .lintas-workspace {
   flex: 1 1 auto;
   min-height: 0;
@@ -1718,12 +1669,6 @@ body {
   box-shadow: 0 10px 30px rgba(0, 30, 65, .18);
   backdrop-filter: blur(12px);
 }
-
-/* Fullscreen mode: map only */
-.lintas-persebaran-page.is-fullscreen > header {
-  display: none;
-}
-
 .lintas-persebaran-page.is-fullscreen > .lintas-workspace {
   position: absolute;
   inset: 0;
@@ -1821,5 +1766,95 @@ body {
 
   .lintas-kelurahan-breakdown > div {
     font-size: 11px;
+  }
+}
+.lintas-persebaran-page > .lintas-workspace {
+  position: relative;
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.lintas-persebaran-page .lintas-sidebar {
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.lintas-persebaran-page .lintas-map-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.lintas-persebaran-page .lintas-map-stage > div:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.lintas-persebaran-page .lintas-map-stage .cesium-viewer,
+.lintas-persebaran-page .lintas-map-stage .cesium-viewer-cesiumWidgetContainer,
+.lintas-persebaran-page .lintas-map-stage .cesium-widget,
+.lintas-persebaran-page .lintas-map-stage .cesium-widget canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.lintas-persebaran-page .lintas-map-stage .cesium-viewer,
+.lintas-persebaran-page .lintas-map-stage .cesium-widget {
+  overflow: hidden;
+}
+
+.lintas-persebaran-page .lintas-map-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #dce6ed;
+  color: #24465f;
+}
+
+@media (max-width: 760px) {
+  .lintas-persebaran-page {
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .lintas-persebaran-page > .lintas-workspace {
+    position: relative;
+    display: block;
+    height: auto;
+    min-height: 0;
+  }
+
+  .lintas-persebaran-page .lintas-map-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 }
