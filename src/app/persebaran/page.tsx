@@ -226,6 +226,7 @@ export default function PersebaranPage() {
 const [basemap, setBasemap] = useState<"esri" | "osm">("esri");
 const [basemapOpen, setBasemapOpen] = useState(false);
 const [showInspector, setShowInspector] = useState(false);
+const [showSidebar, setShowSidebar] = useState(true);
 const [fullscreen, setFullscreen] = useState(false);
 const [compassSignal, setCompassSignal] = useState(0);
 const [measurementMode, setMeasurementMode] =
@@ -394,9 +395,9 @@ const handleFlyTo = (bridge: BridgeMapItem) => {
     >
       <Header />
 
-      <main className="lintas-workspace">
-        {/* SIDEBAR */}
-        <aside className="lintas-sidebar">
+      <main className={`lintas-workspace ${showSidebar ? "sidebar-open" : "sidebar-closed"}`}>
+        {/* SIDEBAR MENGAMBANG */}
+        <aside className="lintas-sidebar" aria-hidden={!showSidebar}>
           <div className="lintas-sidebar-top">
             <h1>Persebaran Jembatan</h1>
 
@@ -563,8 +564,18 @@ const handleFlyTo = (bridge: BridgeMapItem) => {
           </div>
         </aside>
 
-        {/* CESIUM MAP */}
+        {/* PETA MENJADI KANVAS UTAMA */}
         <section className="lintas-map-stage">
+          <button
+            type="button"
+            className="lintas-sidebar-toggle"
+            onClick={() => setShowSidebar((value) => !value)}
+            aria-label={showSidebar ? "Sembunyikan panel inventaris" : "Tampilkan panel inventaris"}
+            title={showSidebar ? "Sembunyikan panel" : "Tampilkan inventaris jembatan"}
+          >
+            <span aria-hidden="true">{showSidebar ? "‹" : "☰"}</span>
+            {!showSidebar && <span>Inventaris jembatan</span>}
+          </button>
 <CesiumViewer
   bridges={bridges}
   selectedKelurahan={selectedKelurahan?.nama ?? null}
