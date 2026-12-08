@@ -79,10 +79,6 @@ const homeContent = `
         <div class="about-image-frame">
           <img src="assets/background.jpg" alt="Jembatan dan kawasan Kota Yogyakarta" class="about-image">
         </div>
-        <div class="about-image-caption">
-          <span class="caption-icon"><i class="bi bi-pin-map-fill"></i></span>
-          <span><strong>Infrastruktur Jembatan</strong><small>Kota Yogyakarta</small></span>
-        </div>
         <div class="about-coordinate" aria-hidden="true"><i class="bi bi-crosshair2"></i> GEO-INFORMATION</div>
       </div>
 
@@ -133,11 +129,26 @@ const homeContent = `
 
   <footer class="footer-custom">
     <div class="footer-top">
-      <div class="footer-container">
-        <div class="footer-left">
-          <img src="assets/logo.png" alt="Logo DPUPKP Kota Yogyakarta" class="footer-logo">
-          <div><strong>Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman</strong><p>Kota Yogyakarta</p></div>
-        </div>
+      <div class="footer-left">
+  <div class="footer-logos">
+    <img
+      src="assets/logo.png"
+      alt="Logo DPUPKP Kota Yogyakarta"
+      class="footer-logo footer-logo-dpupkp"
+    >
+
+    <img
+      src="assets/logo-jogja.png"
+      alt="Logo Pemerintah Kota Yogyakarta"
+      class="footer-logo footer-logo-jogja"
+    >
+  </div>
+
+  <div class="footer-agency">
+    <strong>Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman</strong>
+    <p>Kota Yogyakarta</p>
+  </div>
+</div>
         <div class="footer-right">
           <div><span class="footer-kicker">TERHUBUNG DENGAN KAMI</span><h3>Kontak & Informasi</h3></div>
           <div class="social-links">
