@@ -397,3 +397,109 @@
     font-size: 12px;
   }
 }
+
+/* =========================================
+   LOGIN BOX - REDUCED HEIGHT
+========================================= */
+
+.login-box {
+  height: auto;
+  min-height: 0;
+
+  padding: 20px 30px;
+
+  max-width: 400px;
+}
+
+/* Heading */
+.login-heading {
+  margin-bottom: 18px;
+}
+
+.login-heading h1 {
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.login-heading p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Logo */
+.login-brand {
+  height: 58px;
+  margin-bottom: 9px;
+  gap: 12px;
+}
+
+.login-brand img {
+  width: 48px;
+  height: 54px;
+}
+
+/* Form */
+.login-form {
+  gap: 13px;
+}
+
+.login-field {
+  gap: 6px;
+}
+
+.login-field > label {
+  font-size: 13px;
+}
+
+/* Username */
+.input-wrapper input {
+  height: 44px;
+  font-size: 13px;
+}
+
+/* Password */
+.password-wrapper input {
+  height: 44px;
+  font-size: 13px;
+}
+
+.password-wrapper button {
+  height: 44px;
+  min-width: 48px;
+}
+
+/* Login button */
+.login-form .login-button {
+  height: 44px;
+  margin-top: 0;
+}
+
+/* Footer */
+.login-footer {
+  margin-top: 17px;
+}
+
+.footer-line {
+  margin-bottom: 9px;
+}
+
+.login-footer p {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.back-home {
+  margin-top: 9px;
+  font-size: 11px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .login-box {
+    padding: 22px 23px;
+  }
+
+  .login-heading {
+    margin-bottom: 17px;
+  }
+}
