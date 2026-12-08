@@ -375,6 +375,7 @@
   text-decoration: underline;
 }
 
+
 /* =========================================
    RESPONSIVE
 ========================================= */
@@ -386,8 +387,12 @@
   }
 
   .login-box {
-    padding: 30px 23px;
+    padding: 16px 23px;
     border-radius: 15px;
+  }
+
+  .login-heading {
+    margin-bottom: 17px;
   }
 
   .login-heading h1 {
@@ -398,6 +403,7 @@
     font-size: 12px;
   }
 }
+
 
 
   .login-heading {
