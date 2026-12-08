@@ -1422,3 +1422,404 @@ body {
   border-radius: 14px;
   box-shadow: 0 8px 28px rgba(0, 30, 65, .18);
 }
+
+/* =========================================================
+   VISUAL REFINEMENT — PERSEBARAN JEMBATAN
+   Mempertahankan struktur dan seluruh kontrol Cesium yang ada
+========================================================= */
+
+.lintas-persebaran-page {
+  --navy: #073a65;
+  --blue: #0b6596;
+  --gold: #f2b705;
+  --ink: #183b55;
+  --muted: #74899a;
+  background: #eaf0f5;
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.lintas-persebaran-page > header {
+  flex: 0 0 auto;
+}
+
+.lintas-persebaran-page > .lintas-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+/* Sidebar floating panel */
+.lintas-sidebar {
+  top: 14px;
+  left: 14px;
+  bottom: 14px;
+  width: 356px;
+  max-width: calc(100% - 28px);
+  border: 1px solid rgba(7, 58, 101, .12);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 12px 34px rgba(15, 43, 66, .18);
+  overflow: hidden;
+}
+
+.lintas-sidebar-top {
+  padding: 19px 18px 15px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(242, 183, 5, .24), transparent 38%),
+    linear-gradient(135deg, #062f55 0%, #075487 100%);
+}
+
+.lintas-sidebar-top h1 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  letter-spacing: -.45px;
+}
+
+.lintas-sidebar-top p {
+  color: rgba(235, 244, 250, .82);
+  font-size: 11px;
+}
+
+/* Compact live summary */
+.lintas-sidebar-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.lintas-sidebar-stats > div {
+  min-width: 0;
+  padding: 9px 9px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .10);
+}
+
+.lintas-sidebar-stats strong {
+  color: #fff;
+  font-size: 19px;
+  line-height: 1.1;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.lintas-sidebar-stats span {
+  color: rgba(238, 246, 251, .78);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.lintas-search-box {
+  min-height: 40px;
+  margin: 13px 14px 10px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border-color: #e1e9ef;
+}
+
+.lintas-search-box:focus-within {
+  border-color: #7daac7;
+  box-shadow: 0 0 0 3px rgba(11, 101, 150, .09);
+}
+
+.lintas-filter-row {
+  padding: 0 14px 11px;
+  gap: 6px;
+}
+
+.lintas-filter-row button {
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 9px;
+}
+
+.lintas-list-toolbar {
+  min-height: 43px;
+  padding: 7px 14px;
+  background: #fbfcfd;
+}
+
+.lintas-list-toolbar > span {
+  font-size: 10px;
+}
+
+.lintas-asset-list {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd8e2 transparent;
+}
+
+.lintas-asset-card {
+  padding: 11px 12px;
+}
+
+.lintas-asset-card.active {
+  background: #f0f7fc;
+  border-left-color: var(--gold);
+}
+
+.lintas-asset-main img,
+.lintas-asset-placeholder {
+  width: 62px;
+  height: 56px;
+  flex-basis: 62px;
+  border-radius: 9px;
+}
+
+.lintas-asset-info strong {
+  color: #173d5b;
+  font-size: 11px;
+}
+
+.lintas-asset-info small {
+  color: #7c8f9e;
+  font-size: 9px;
+}
+
+.lintas-status-pill {
+  padding: 4px 8px;
+  font-size: 8px;
+  letter-spacing: .1px;
+}
+
+.lintas-asset-actions {
+  margin-top: 8px;
+  gap: 6px;
+}
+
+.lintas-asset-actions button {
+  min-height: 27px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 9px;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.lintas-asset-actions .lintas-fly-button:hover {
+  background: #edf6fb;
+  border-color: #9fc3d9;
+}
+
+.lintas-asset-actions .lintas-load-button:hover:not(:disabled) {
+  background: #fff9e7;
+  border-color: #e7cc6a;
+}
+
+.lintas-sidebar-footer {
+  min-height: 35px;
+  padding: 8px 13px;
+  background: #fbfcfd;
+  font-size: 9px;
+}
+
+/* Map overlays and tools */
+.lintas-map-stage {
+  background: #dce6ed;
+}
+
+.lintas-map-toolbar {
+  right: 17px;
+  gap: 8px;
+}
+
+.lintas-map-tool {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  box-shadow: 0 5px 16px rgba(0, 30, 65, .17);
+}
+
+.lintas-map-tool:hover,
+.lintas-map-tool.active {
+  background: #073a65;
+  border-color: #073a65;
+}
+
+.lintas-tool-icon {
+  font-size: 20px;
+}
+
+.lintas-basemap-panel {
+  border-radius: 12px;
+}
+
+.lintas-map-instruction,
+.lintas-map-bottom {
+  border-color: rgba(7, 58, 101, .10);
+  border-radius: 9px;
+  box-shadow: 0 4px 15px rgba(0, 30, 65, .12);
+  backdrop-filter: blur(10px);
+}
+
+.lintas-map-instruction {
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(430px, calc(100% - 430px));
+  padding: 9px 13px;
+  font-size: 9px;
+}
+
+.lintas-map-bottom {
+  left: 385px;
+  bottom: 15px;
+  padding: 8px 11px;
+  font-size: 9px;
+}
+
+/* Inspector and thematic kelurahan summary */
+.lintas-inspector {
+  top: 16px;
+  right: 72px;
+  width: 290px;
+  border-radius: 13px;
+  border-color: rgba(7, 58, 101, .12);
+  box-shadow: 0 10px 30px rgba(0, 30, 65, .17);
+}
+
+.lintas-inspector h2 {
+  color: #123d5d;
+  letter-spacing: -.2px;
+}
+
+.lintas-inspector-grid > div {
+  border-radius: 8px;
+  background: #f7fafc;
+}
+
+.lintas-inspector-load {
+  border-radius: 8px;
+  background: linear-gradient(135deg, #073a65, #0b6596);
+}
+
+.lintas-kelurahan-summary {
+  top: 16px;
+  left: 386px;
+  border-radius: 13px;
+  box-shadow: 0 10px 30px rgba(0, 30, 65, .16);
+}
+
+.lintas-kelurahan-summary-head strong {
+  font-size: 15px;
+}
+
+.lintas-kelurahan-total strong {
+  font-size: 27px;
+}
+
+/* Measurement panel */
+.lintas-measure-panel {
+  border: 1px solid rgba(7, 58, 101, .12);
+  border-radius: 13px;
+  box-shadow: 0 10px 30px rgba(0, 30, 65, .18);
+  backdrop-filter: blur(12px);
+}
+
+/* Fullscreen mode: map only */
+.lintas-persebaran-page.is-fullscreen > header {
+  display: none;
+}
+
+.lintas-persebaran-page.is-fullscreen > .lintas-workspace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+  .lintas-sidebar {
+    width: 330px;
+  }
+
+  .lintas-map-bottom {
+    left: 350px;
+  }
+
+  .lintas-kelurahan-summary {
+    left: 350px;
+  }
+}
+
+@media (max-width: 760px) {
+  .lintas-persebaran-page {
+    --header-space: 0px;
+  }
+
+  .lintas-persebaran-page > .lintas-workspace {
+    margin-top: 0;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .lintas-sidebar {
+    display: none;
+  }
+
+  .lintas-map-stage {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lintas-map-toolbar {
+    top: auto;
+    right: 10px;
+    bottom: 74px;
+    transform: none;
+    gap: 7px;
+  }
+
+  .lintas-map-tool {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+  }
+
+  .lintas-map-instruction {
+    bottom: 15px;
+    left: 10px;
+    transform: none;
+    max-width: calc(100% - 80px);
+    text-align: left;
+  }
+
+  .lintas-map-bottom {
+    left: 10px;
+    bottom: 53px;
+    gap: 8px;
+    padding: 7px 9px;
+    font-size: 8px;
+  }
+
+  .lintas-inspector {
+    top: 12px;
+    right: 58px;
+    width: min(270px, calc(100% - 76px));
+    max-height: calc(100% - 120px);
+  }
+
+  .lintas-kelurahan-summary {
+    top: 12px;
+    left: 10px;
+    width: min(245px, calc(100% - 76px));
+    padding: 11px 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .lintas-map-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .lintas-kelurahan-breakdown > div {
+    font-size: 11px;
+  }
+}
