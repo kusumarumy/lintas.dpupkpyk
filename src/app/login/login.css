@@ -1,16 +1,12 @@
 
-/* =========================================
-   LINTAS LOGIN PAGE - COMPACT VERSION
-========================================= */
-
 .login-page {
-  min-height: calc(100dvh - 110px);
+  min-height: calc(100vh - 110px);
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  padding: 24px 20px;
+  padding: 45px 20px;
   box-sizing: border-box;
 
   background:
@@ -38,15 +34,11 @@
   justify-content: center;
 }
 
-/* =========================================
-   LOGIN CARD
-========================================= */
-
 .login-box {
   width: 100%;
-  max-width: 420px;
+  max-width: 400px;
 
-  padding: 30px 34px;
+  padding: 26px 30px;
 
   background: #ffffff;
   border: 1px solid #e7edf3;
