@@ -1,7 +1,3 @@
-/* LINTAS HOMEPAGE REDESIGN
-   Semua komponen visual dibatasi pada .lintas-home-content,
-   kecuali pengaturan scroll dan shell halaman yang memang diperlukan. */
-
 .lintas-home-content {
   --lintas-navy: #073568;
   --lintas-blue: #0b5596;
@@ -157,7 +153,57 @@ html:has(.lintas-home-content) { scroll-behavior: smooth; }
 .lintas-home-content .social-icon:hover { transform: translateY(-3px); border-color: var(--lintas-yellow); background: var(--lintas-yellow); color: var(--lintas-navy); }
 .lintas-home-content .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 13px max(6%,calc((100% - 1190px)/2)); background: #052747; color: rgba(255,255,255,.63); font-size: 9px; }
 .lintas-home-content .footer-bottom-tag { color: #e6b52a; font-size: 8px; font-weight: 800; letter-spacing: 1.2px; white-space: nowrap; }
+.lintas-home-content .footer-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: #fff;
+}
 
+.lintas-home-content .footer-logos {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.lintas-home-content .footer-logo {
+  width: auto;
+  height: 58px;
+  max-width: 100px;
+  object-fit: contain;
+}
+
+.lintas-home-content .footer-logo-jogja {
+  max-width: 85px;
+}
+
+.lintas-home-content .footer-agency {
+  max-width: 380px;
+}
+
+.lintas-home-content .footer-agency strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lintas-home-content .footer-agency p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: rgba(255,255,255,.8);
+}
+
+@media (max-width: 680px) {
+  .lintas-home-content .footer-left {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .lintas-home-content .footer-logos {
+    justify-content: center;
+  }
+}
 /* RESPONSIVE */
 @media (max-width: 1050px) {
   .lintas-home-content .hero-inner { grid-template-columns: minmax(0,1fr) 300px; gap: 35px; width: 90%; }
