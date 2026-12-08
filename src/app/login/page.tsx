@@ -174,14 +174,8 @@ function LoginForm() {
             <span className="footer-line" />
 
             <p>
-              LINTAS — Layanan Informasi Jembatan
-              <br />
               Dinas PUPKP Kota Yogyakarta
             </p>
-
-            <Link href="/" className="back-home">
-              ← Kembali ke Beranda
-            </Link>
           </div>
 
         </section>
