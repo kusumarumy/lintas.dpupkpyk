@@ -401,6 +401,21 @@ const handleFlyTo = (bridge: BridgeMapItem) => {
             <h1>Persebaran Jembatan</h1>
 
             <p>Inventarisasi dan pemantauan aset jembatan</p>
+
+            <div className="lintas-sidebar-stats">
+              <div>
+                <strong>{bridges.length}</strong>
+                <span>Total aset</span>
+              </div>
+              <div>
+                <strong>{mappedCount}</strong>
+                <span>Terpetakan</span>
+              </div>
+              <div>
+                <strong>{bridges.filter((bridge) => hasBridge3DModel(bridge)).length}</strong>
+                <span>Model 3D</span>
+              </div>
+            </div>
           </div>
 
           <div className="lintas-search-box">
