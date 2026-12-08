@@ -174,7 +174,7 @@ function LoginForm() {
             <span className="footer-line" />
 
             <p>
-              Dinas PUPKP Kota Yogyakarta
+              Layanan Informasi Jembatan Kota Yogyakarta
             </p>
           </div>
 
