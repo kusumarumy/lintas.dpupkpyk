@@ -226,7 +226,7 @@ export default function PersebaranPage() {
 const [basemap, setBasemap] = useState<"esri" | "osm">("esri");
 const [basemapOpen, setBasemapOpen] = useState(false);
 const [showInspector, setShowInspector] = useState(false);
-const [showSidebar, setShowSidebar] = useState(true);
+const [activeTool, setActiveTool] = useState<string | null>("inventory");
 const [fullscreen, setFullscreen] = useState(false);
 const [compassSignal, setCompassSignal] = useState(0);
 const [measurementMode, setMeasurementMode] =
@@ -387,552 +387,216 @@ const handleFlyTo = (bridge: BridgeMapItem) => {
     setModelSignal((value) => value + 1);
   };
 
+  const modelBridges = useMemo(
+    () => bridges.filter((bridge) => hasBridge3DModel(bridge)),
+    [bridges]
+  );
+
+  const conditionStats = useMemo(() => {
+    const counts = CONDITION_LABELS.map((label, code) => ({
+      label,
+      count: bridges.filter((bridge) => conditionCode(bridge.kondisi) === code).length,
+    }));
+    const unknown = bridges.filter((bridge) => conditionCode(bridge.kondisi) === null).length;
+    return [...counts, { label: "Belum terklasifikasi", count: unknown }];
+  }, [bridges]);
+  const maxConditionCount = Math.max(1, ...conditionStats.map((item) => item.count));
+
+  const openTool = (tool: string) => {
+    setActiveTool((current) => current === tool ? null : tool);
+  };
+
   return (
-    <div
-      className={`lintas-persebaran-page ${
-        fullscreen ? "is-fullscreen" : ""
-      }`}
-    >
+    <div className={`lintas-persebaran-page ${fullscreen ? "is-fullscreen" : ""}`}>
       <Header />
-
-      <main className={`lintas-workspace ${showSidebar ? "sidebar-open" : "sidebar-closed"}`}>
-        {/* SIDEBAR MENGAMBANG */}
-        <aside className="lintas-sidebar" aria-hidden={!showSidebar}>
-          <div className="lintas-sidebar-top">
-            <h1>Persebaran Jembatan</h1>
-
-            <p>Inventarisasi dan pemantauan aset jembatan</p>
-
-            <div className="lintas-sidebar-stats">
-              <div>
-                <strong>{bridges.length}</strong>
-                <span>Total aset</span>
-              </div>
-              <div>
-                <strong>{mappedCount}</strong>
-                <span>Terpetakan</span>
-              </div>
-              <div>
-                <strong>{bridges.filter((bridge) => hasBridge3DModel(bridge)).length}</strong>
-                <span>Model 3D</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="lintas-search-box">
-            <span>⌕</span>
-
-            <input
-              type="search"
-              placeholder="Cari nama atau lokasi jembatan..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-
-            {search && (
-              <button onClick={() => setSearch("")} aria-label="Hapus pencarian">
-                ×
-              </button>
-            )}
-          </div>
-
-          <div className="lintas-filter-row">
-            {["Semua", "Beroperasi", "Tidak Beroperasi"].map((item) => (
-              <button
-                key={item}
-                className={filter === item ? "active" : ""}
-                onClick={() => setFilter(item)}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-
-          <div className="lintas-list-toolbar">
-            <span>
-              {loading
-                ? "Memuat aset..."
-                : `${filteredBridges.length} aset`}
-            </span>
-
-            <div>
-              <select
-                value={sort}
-                onChange={(event) => setSort(event.target.value)}
-                aria-label="Urutkan aset"
-              >
-                <option value="nama">Nama</option>
-                <option value="kondisi">Kondisi</option>
-              </select>
-
-              <button
-                onClick={() => void loadData()}
-                disabled={loading}
-                title="Refresh data"
-              >
-                ↻
-              </button>
-            </div>
-          </div>
-
-          {error && (
-            <div className="lintas-error-box">
-              <strong>Data gagal dimuat</strong>
-              <span>{error}</span>
-              <button onClick={() => void loadData()}>Coba lagi</button>
-            </div>
-          )}
-
-          <div className="lintas-asset-list">
-            {filteredBridges.map((bridge) => (
-              <article
-                key={bridge.id}
-                className={`lintas-asset-card ${
-                  selectedBridge?.id === bridge.id ? "active" : ""
-                }`}
-              >
-                <button
-                  className="lintas-asset-main"
-                  onClick={() => handleFlyTo(bridge)}
-                >
-                  {bridge.photoUrl ? (
-                    <img
-                      src={bridge.photoUrl}
-                      alt={bridge.nama}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="lintas-asset-placeholder">
-                      <span>▤</span>
-                    </div>
-                  )}
-
-                  <div className="lintas-asset-info">
-                    <strong>{bridge.nama}</strong>
-                    <small>
-                      {bridge.kelurahan !== "Belum diisi"
-                        ? `${bridge.kelurahan}, `
-                        : ""}
-                      {bridge.kemantren}
-                    </small>
-                    <span className="lintas-status-pill">
-                      {bridge.status}
-                    </span>
-                  </div>
-                </button>
-
-                <div className="lintas-asset-actions">
-                  <span className="lintas-condition">
-                    {bridge.kondisi}
-                  </span>
-
-                  <button
-                    className="lintas-fly-button"
-                    onClick={() => handleFlyTo(bridge)}
-                  >
-                    ↗ Fly To
-                  </button>
-
-                  <button
-  className="lintas-load-button"
-  onClick={() => handleLoadModel(bridge)}
-  disabled={!hasBridge3DModel(bridge)}
-  title={
-    hasBridge3DModel(bridge)
-      ? "Muat model 3D"
-      : "Model 3D belum tersedia untuk jembatan ini"
-  }
->
-  ◈ Load 3D
-</button>
-                </div>
-              </article>
-            ))}
-
-            {!loading && filteredBridges.length === 0 && (
-              <div className="lintas-empty">
-                Tidak ada aset yang cocok dengan pencarian.
-              </div>
-            )}
-          </div>
-
-          <div className="lintas-sidebar-footer">
-            <span>
-              {updated ? `Update: ${updated}` : "Menunggu data"}
-            </span>
-            <span>Cloudflare R2</span>
-          </div>
-        </aside>
-
-        {/* PETA MENJADI KANVAS UTAMA */}
+      <main className="lintas-workspace">
         <section className="lintas-map-stage">
-          <button
-            type="button"
-            className="lintas-sidebar-toggle"
-            onClick={() => setShowSidebar((value) => !value)}
-            aria-label={showSidebar ? "Sembunyikan panel inventaris" : "Tampilkan panel inventaris"}
-            title={showSidebar ? "Sembunyikan panel" : "Tampilkan inventaris jembatan"}
-          >
-            <span aria-hidden="true">{showSidebar ? "‹" : "☰"}</span>
-            {!showSidebar && <span>Inventaris jembatan</span>}
-          </button>
-<CesiumViewer
-  bridges={bridges}
-  selectedKelurahan={selectedKelurahan?.nama ?? null}
-  onSelectKelurahan={handleSelectKelurahan}
-  selectedBridge={selectedBridge}
-  flyToSignal={flyToSignal}
-  modelSignal={modelSignal}
-  onSelect={handleFlyTo}
-  basemap={basemap}
-  compassSignal={compassSignal}
-  measurementMode={measurementMode}
-  clearMeasurementSignal={clearMeasurementSignal}
-  onMeasurementUpdate={handleMeasurementUpdate}
-/>
-{selectedKelurahan && selectedKelurahanStats && (
-  <aside className="lintas-kelurahan-summary">
-    <div className="lintas-kelurahan-summary-head">
-      <div>
-        <strong>{selectedKelurahan.nama}</strong>
-        <span>{selectedKelurahan.kemantren || "Kota Yogyakarta"}</span>
-      </div>
-      <button type="button" onClick={() => setSelectedKelurahan(null)} aria-label="Tutup statistik kelurahan">×</button>
-    </div>
-    <div className="lintas-kelurahan-total">
-      <strong>{selectedKelurahanStats.total}</strong>
-      <span>Jumlah jembatan</span>
-    </div>
-    <div className="lintas-kelurahan-breakdown">
-      {selectedKelurahanStats.counts.map((item) => (
-        <div key={item.label}>
-          <span>{item.label}</span>
-          <strong>{item.count}</strong>
-        </div>
-      ))}
-      {selectedKelurahanStats.unknown > 0 && (
-        <div><span>Kondisi belum terklasifikasi</span><strong>{selectedKelurahanStats.unknown}</strong></div>
-      )}
-    </div>
-  </aside>
-)}
-<div className="lintas-map-toolbar">
+          <CesiumViewer
+            bridges={bridges}
+            selectedKelurahan={selectedKelurahan?.nama ?? null}
+            onSelectKelurahan={handleSelectKelurahan}
+            selectedBridge={selectedBridge}
+            flyToSignal={flyToSignal}
+            modelSignal={modelSignal}
+            onSelect={handleFlyTo}
+            basemap={basemap}
+            compassSignal={compassSignal}
+            measurementMode={measurementMode}
+            clearMeasurementSignal={clearMeasurementSignal}
+            onMeasurementUpdate={handleMeasurementUpdate}
+          />
 
-  {/* KOMPAS */}
-  <button
-    type="button"
-    className="lintas-map-tool"
-    title="Reset orientasi kompas"
-    aria-label="Reset orientasi kompas"
-    onClick={() =>
-      setCompassSignal((value) => value + 1)
-    }
-  >
-    <span className="lintas-tool-icon">🧭</span>
-  </button>
-{/* PENGUKURAN JARAK */}
-<button
-  type="button"
-  className={`lintas-map-tool ${
-    measurementMode === "distance" ? "active" : ""
-  }`}
-  title="Ukur jarak"
-  aria-label="Ukur jarak"
-  onClick={() =>
-    startMeasurement(
-      measurementMode === "distance" ? "none" : "distance"
-    )
-  }
->
-  <span className="lintas-tool-icon">↔</span>
-</button>
+          {/* Navigasi fitur */}
+          <nav className="lintas-rail" aria-label="Navigasi fitur peta">
+            <div className="lintas-rail-brand">L</div>
+            {[
+              ["overview", "⌂", "Overview"],
+              ["inventory", "▤", "Inventaris"],
+              ["layers", "◫", "Layer peta"],
+              ["models", "⬡", "Model 3D"],
+              ["analytics", "▥", "Analitik"],
+              ["settings", "⚙", "Pengaturan"],
+            ].map(([key, icon, label]) => (
+              <button key={key} type="button" className={activeTool === key ? "active" : ""}
+                onClick={() => openTool(key)} title={label} aria-label={label} aria-pressed={activeTool === key}>
+                <span>{icon}</span><small>{label}</small>
+              </button>
+            ))}
+            <div className="lintas-rail-spacer" />
+            <button type="button" onClick={() => setFullscreen((value) => !value)} title={fullscreen ? "Keluar layar penuh" : "Layar penuh"}>
+              <span>{fullscreen ? "⊡" : "⛶"}</span><small>Layar penuh</small>
+            </button>
+          </nav>
 
-{/* PENGUKURAN LUAS */}
-<button
-  type="button"
-  className={`lintas-map-tool ${
-    measurementMode === "area" ? "active" : ""
-  }`}
-  title="Ukur luas"
-  aria-label="Ukur luas"
-  onClick={() =>
-    startMeasurement(
-      measurementMode === "area" ? "none" : "area"
-    )
-  }
->
-  <span className="lintas-tool-icon">⬠</span>
-</button>
-
-{/* IDENTIFIKASI KOORDINAT DAN ELEVASI */}
-<button
-  type="button"
-  className={`lintas-map-tool ${
-    measurementMode === "identify" ? "active" : ""
-  }`}
-  title="Identifikasi koordinat dan elevasi"
-  aria-label="Identifikasi koordinat dan elevasi"
-  onClick={() =>
-    startMeasurement(
-      measurementMode === "identify" ? "none" : "identify"
-    )
-  }
->
-  <span className="lintas-tool-icon">⌖</span>
-</button>
-  {/* BASEMAP */}
-  <div className="lintas-tool-wrapper">
-    <button
-      type="button"
-      className={`lintas-map-tool ${
-        basemapOpen ? "active" : ""
-      }`}
-      title="Pilih basemap"
-      aria-label="Pilih basemap"
-      aria-expanded={basemapOpen}
-      onClick={() => setBasemapOpen((value) => !value)}
-    >
-      <span className="lintas-tool-icon">▱</span>
-    </button>
-
-    {basemapOpen && (
-      <div className="lintas-basemap-panel">
-        <strong>Pilih Basemap</strong>
-
-        <button
-          type="button"
-          className={basemap === "esri" ? "active" : ""}
-          onClick={() => {
-            setBasemap("esri");
-            setBasemapOpen(false);
-          }}
-        >
-          <span className="lintas-basemap-thumb satellite" />
-          <span>
-            <b>Satellite</b>
-            <small>Esri World Imagery</small>
-          </span>
-          {basemap === "esri" && <span>✓</span>}
-        </button>
-
-        <button
-          type="button"
-          className={basemap === "osm" ? "active" : ""}
-          onClick={() => {
-            setBasemap("osm");
-            setBasemapOpen(false);
-          }}
-        >
-          <span className="lintas-basemap-thumb street" />
-          <span>
-            <b>Street Map</b>
-            <small>OpenStreetMap</small>
-          </span>
-          {basemap === "osm" && <span>✓</span>}
-        </button>
-      </div>
-    )}
-  </div>
-
-  {/* INFORMASI JEMBATAN */}
-  <button
-    type="button"
-    className={`lintas-map-tool ${
-      showInspector ? "active" : ""
-    }`}
-    title="Informasi jembatan"
-    aria-label="Tampilkan informasi jembatan"
-    onClick={() => setShowInspector((value) => !value)}
-  >
-    <span className="lintas-tool-icon">ⓘ</span>
-  </button>
-
-</div>
-          <div className="lintas-map-instruction">
-            Pilih aset di sidebar atau marker untuk melihat lokasi jembatan.
-          </div>
-
-          {showInspector && (
-            <aside className="lintas-inspector">
-              <div className="lintas-inspector-heading">
-                <span>ASSET INFORMATION</span>
-                <button
-                  onClick={() => setShowInspector(false)}
-                  aria-label="Tutup panel"
-                >
-                  ×
-                </button>
+          {/* Panel fitur kiri */}
+          {activeTool && (
+            <aside className="lintas-feature-panel">
+              <div className="lintas-feature-head">
+                <div>
+                  <span className="lintas-eyebrow">LINTAS · DIGITAL TWIN</span>
+                  <h1>{({ overview: "Ringkasan", inventory: "Inventaris Jembatan", layers: "Layer Peta", models: "Katalog Model 3D", analytics: "Analitik Infrastruktur", settings: "Pengaturan Peta" } as Record<string, string>)[activeTool]}</h1>
+                  <p>Informasi dan pemantauan aset jembatan Kota Yogyakarta</p>
+                </div>
+                <button type="button" className="lintas-panel-close" onClick={() => setActiveTool(null)} aria-label="Tutup panel">×</button>
               </div>
 
-              {selectedBridge ? (
-                <>
-                  <h2>{selectedBridge.nama}</h2>
-                  <p>
-                    {selectedBridge.kelurahan},{" "}
-                    {selectedBridge.kemantren}
-                  </p>
-
-                  <div className="lintas-inspector-grid">
-                    <div>
-                      <span>Kondisi</span>
-                      <strong>{selectedBridge.kondisi}</strong>
-                    </div>
-                    <div>
-                      <span>Status</span>
-                      <strong>{selectedBridge.status}</strong>
-                    </div>
-                    <div>
-                      <span>Kemantapan</span>
-                      <strong>{selectedBridge.kemantapan}</strong>
-                    </div>
-                    <div>
-                      <span>Kabupaten/Kota</span>
-                      <strong>{selectedBridge.kabupaten}</strong>
-                    </div>
+              {activeTool === "overview" && (
+                <div className="lintas-feature-content">
+                  <div className="lintas-overview-grid">
+                    <div><strong>{bridges.length}</strong><span>Total aset</span></div>
+                    <div><strong>{mappedCount}</strong><span>Titik terpetakan</span></div>
+                    <div><strong>{modelBridges.length}</strong><span>Aset dengan model 3D</span></div>
                   </div>
-
-                  <button
-  className="lintas-inspector-load"
-  onClick={() => handleLoadModel(selectedBridge)}
-  disabled={!hasBridge3DModel(selectedBridge)}
->
-  ◈ Load 3D Model
-</button>
-                </>
-              ) : (
-                <div className="lintas-inspector-empty">
-                  <span>◎</span>
-                  <strong>Belum ada aset dipilih</strong>
-                  <p>
-                    Pilih marker atau jembatan dari daftar untuk melihat
-                    informasi aset.
-                  </p>
+                  <div className="lintas-section-title">Kondisi aset</div>
+                  {conditionStats.map((item) => (
+                    <div className="lintas-analytics-row" key={item.label}>
+                      <div><span>{item.label}</span><b>{item.count}</b></div>
+                      <div className="lintas-bar-track"><i style={{ width: `${(item.count / maxConditionCount) * 100}%` }} /></div>
+                    </div>
+                  ))}
+                  <div className="lintas-data-note"><span className="lintas-live-dot" /> Data inventaris terhubung <b>{updated ? `Diperbarui ${updated}` : "Menunggu data"}</b></div>
                 </div>
               )}
 
-              <div className="lintas-inspector-layers">
-                <strong>LAYERS</strong>
-                <div>
-                  <span className="layer-dot" />
-                  Inventaris jembatan
-                  <span className="layer-state">ON</span>
+              {activeTool === "inventory" && (
+                <div className="lintas-feature-content lintas-inventory-content">
+                  <div className="lintas-overview-grid compact">
+                    <div><strong>{bridges.length}</strong><span>Total aset</span></div>
+                    <div><strong>{mappedCount}</strong><span>Terpetakan</span></div>
+                    <div><strong>{modelBridges.length}</strong><span>Model 3D</span></div>
+                  </div>
+                  <label className="lintas-search-box"><span>⌕</span><input type="search" placeholder="Cari nama, ruas, kelurahan..." value={search} onChange={(event) => setSearch(event.target.value)} />{search && <button onClick={() => setSearch("")} aria-label="Hapus pencarian">×</button>}</label>
+                  <div className="lintas-filter-row">
+                    {["Semua", "Beroperasi", "Tidak Beroperasi"].map((item) => <button key={item} className={filter === item ? "active" : ""} onClick={() => setFilter(item)}>{item}</button>)}
+                  </div>
+                  <div className="lintas-list-toolbar"><strong>{loading ? "Memuat aset..." : `${filteredBridges.length} aset ditemukan`}</strong><div><select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Urutkan aset"><option value="nama">Nama</option><option value="kondisi">Kondisi</option></select><button onClick={() => void loadData()} disabled={loading} title="Muat ulang">↻</button></div></div>
+                  {error && <div className="lintas-error-box"><b>Data gagal dimuat</b><span>{error}</span><button onClick={() => void loadData()}>Coba lagi</button></div>}
+                  <div className="lintas-asset-list">
+                    {filteredBridges.map((bridge) => (
+                      <article key={bridge.id} className={`lintas-asset-card ${selectedBridge?.id === bridge.id ? "active" : ""}`}>
+                        <button className="lintas-asset-main" onClick={() => handleFlyTo(bridge)}>
+                          {bridge.photoUrl ? <img src={bridge.photoUrl} alt={bridge.nama} loading="lazy" /> : <div className="lintas-asset-placeholder"><span>▤</span></div>}
+                          <div className="lintas-asset-info"><strong>{bridge.nama}</strong><small>{bridge.kelurahan !== "Belum diisi" ? `${bridge.kelurahan}, ` : ""}{bridge.kemantren}</small><span className="lintas-status-pill">{bridge.status}</span></div>
+                        </button>
+                        <div className="lintas-asset-actions"><span className="lintas-condition">{bridge.kondisi}</span><button className="lintas-fly-button" onClick={() => handleFlyTo(bridge)}>Fly to ↗</button><button className="lintas-load-button" onClick={() => handleLoadModel(bridge)} disabled={!hasBridge3DModel(bridge)} title={hasBridge3DModel(bridge) ? "Muat model 3D" : "Model 3D belum tersedia"}>3D</button></div>
+                      </article>
+                    ))}
+                    {!loading && filteredBridges.length === 0 && <div className="lintas-empty">Tidak ada aset yang cocok dengan pencarian.</div>}
+                  </div>
+                  <div className="lintas-sidebar-footer"><span>{updated ? `Update: ${updated}` : "Menunggu data"}</span><span>GeoJSON · Cloudflare R2</span></div>
                 </div>
-                <div>
-                  <span className="layer-dot terrain" />
-                  Terrain
-                  <span className="layer-state">DEFAULT</span>
+              )}
+
+              {activeTool === "layers" && (
+                <div className="lintas-feature-content">
+                  <div className="lintas-section-title">Peta dasar</div>
+                  <button className={`lintas-layer-choice ${basemap === "esri" ? "active" : ""}`} onClick={() => setBasemap("esri")}><span className="lintas-layer-preview satellite"/><span><b>Satellite imagery</b><small>Esri World Imagery</small></span><i>{basemap === "esri" ? "✓" : "○"}</i></button>
+                  <button className={`lintas-layer-choice ${basemap === "osm" ? "active" : ""}`} onClick={() => setBasemap("osm")}><span className="lintas-layer-preview street"/><span><b>Street map</b><small>OpenStreetMap</small></span><i>{basemap === "osm" ? "✓" : "○"}</i></button>
+                  <div className="lintas-section-title">Layer tematik</div>
+                  <div className="lintas-layer-status"><span className="lintas-layer-dot"/><div><b>Inventaris jembatan</b><small>{mappedCount} titik koordinat valid</small></div><em>Aktif</em></div>
+                  <div className="lintas-layer-status"><span className="lintas-layer-dot area"/><div><b>Batas administrasi kelurahan</b><small>Area referensi pada peta</small></div><em>Aktif</em></div>
+                  <p className="lintas-panel-hint">Layer tematik mengikuti konfigurasi data pada viewer. Pengaturan visibilitas lanjutan dapat ditambahkan setelah sumber layer terpisah tersedia.</p>
                 </div>
-              </div>
+              )}
+
+              {activeTool === "models" && (
+                <div className="lintas-feature-content">
+                  <div className="lintas-model-summary"><strong>{modelBridges.length}</strong><span>aset memiliki referensi model 3D</span></div>
+                  <p className="lintas-panel-hint">Pilih aset untuk memusatkan kamera dan memuat model 3D yang tersedia.</p>
+                  <div className="lintas-model-list">
+                    {modelBridges.map((bridge) => <div className="lintas-model-item" key={bridge.id}><div className="lintas-model-icon">⬡</div><div><b>{bridge.nama}</b><small>{bridge.kelurahan}, {bridge.kemantren}</small><span>Model tersedia</span></div><button onClick={() => { handleFlyTo(bridge); handleLoadModel(bridge); }} title={`Tampilkan model ${bridge.nama}`}>Muat 3D ↗</button></div>)}
+                    {modelBridges.length === 0 && <div className="lintas-empty">Belum ada referensi model 3D yang tersedia.</div>}
+                  </div>
+                  <div className="lintas-model-foot">Ketersediaan model mengikuti katalog aset 3D yang terdaftar.</div>
+                </div>
+              )}
+
+              {activeTool === "analytics" && (
+                <div className="lintas-feature-content">
+                  <div className="lintas-overview-grid"><div><strong>{bridges.length}</strong><span>Total aset</span></div><div><strong>{bridges.filter((b) => b.status.toLowerCase() === "beroperasi").length}</strong><span>Beroperasi</span></div><div><strong>{bridges.filter((b) => b.status.toLowerCase() === "tidak beroperasi").length}</strong><span>Tidak beroperasi</span></div></div>
+                  <div className="lintas-section-title">Distribusi kondisi jembatan</div>
+                  {conditionStats.map((item) => <div className="lintas-analytics-row" key={item.label}><div><span>{item.label}</span><b>{item.count}</b></div><div className="lintas-bar-track"><i style={{ width: `${(item.count / maxConditionCount) * 100}%` }} /></div></div>)}
+                  <p className="lintas-panel-hint">Ringkasan dihitung langsung dari atribut kondisi dan status pada GeoJSON yang sedang dimuat.</p>
+                </div>
+              )}
+
+              {activeTool === "settings" && (
+                <div className="lintas-feature-content">
+                  <div className="lintas-section-title">Tampilan peta</div>
+                  <div className="lintas-setting-row"><div><b>Basemap aktif</b><small>{basemap === "esri" ? "Esri World Imagery" : "OpenStreetMap"}</small></div><button onClick={() => setBasemap(basemap === "esri" ? "osm" : "esri")}>Ganti</button></div>
+                  <div className="lintas-setting-row"><div><b>Mode layar</b><small>Perluas area visualisasi</small></div><button onClick={() => setFullscreen((value) => !value)}>{fullscreen ? "Normal" : "Layar penuh"}</button></div>
+                  <div className="lintas-setting-row"><div><b>Sinkronisasi data</b><small>{updated || "Belum ada pembaruan"}</small></div><button onClick={() => void loadData()} disabled={loading}>{loading ? "Memuat..." : "Refresh"}</button></div>
+                  <div className="lintas-section-title">Informasi sistem</div>
+                  <div className="lintas-system-card"><span>Koordinat</span><b>WGS 84 · EPSG:4326</b><span>Sumber data</span><b>GeoJSON / Cloudflare R2</b><span>Engine visualisasi</span><b>CesiumJS</b></div>
+                </div>
+              )}
             </aside>
           )}
 
-          <div className="lintas-map-bottom">
-            <span>WGS 84 · EPSG:4326</span>
-            <span>{mappedCount} titik terpetakan</span>
+          {/* Ringkasan wilayah terpilih */}
+          {selectedKelurahan && selectedKelurahanStats && (
+            <aside className="lintas-kelurahan-summary">
+              <div className="lintas-kelurahan-summary-head"><div><strong>{selectedKelurahan.nama}</strong><span>{selectedKelurahan.kemantren || "Kota Yogyakarta"}</span></div><button type="button" onClick={() => setSelectedKelurahan(null)} aria-label="Tutup statistik kelurahan">×</button></div>
+              <div className="lintas-kelurahan-total"><strong>{selectedKelurahanStats.total}</strong><span>Jumlah jembatan</span></div>
+              <div className="lintas-kelurahan-breakdown">{selectedKelurahanStats.counts.map((item) => <div key={item.label}><span>{item.label}</span><strong>{item.count}</strong></div>)}{selectedKelurahanStats.unknown > 0 && <div><span>Kondisi belum terklasifikasi</span><strong>{selectedKelurahanStats.unknown}</strong></div>}</div>
+            </aside>
+          )}
+
+          {/* Kontrol spasial */}
+          <div className="lintas-map-toolbar">
+            <button type="button" className="lintas-map-tool" title="Reset orientasi kompas" onClick={() => setCompassSignal((value) => value + 1)}><span>🧭</span></button>
+            <button type="button" className={`lintas-map-tool ${measurementMode === "distance" ? "active" : ""}`} title="Ukur jarak" onClick={() => startMeasurement(measurementMode === "distance" ? "none" : "distance")}><span>↔</span></button>
+            <button type="button" className={`lintas-map-tool ${measurementMode === "area" ? "active" : ""}`} title="Ukur luas" onClick={() => startMeasurement(measurementMode === "area" ? "none" : "area")}><span>⬠</span></button>
+            <button type="button" className={`lintas-map-tool ${measurementMode === "identify" ? "active" : ""}`} title="Identifikasi koordinat dan elevasi" onClick={() => startMeasurement(measurementMode === "identify" ? "none" : "identify")}><span>⌖</span></button>
+            <button type="button" className="lintas-map-tool" title="Kembali ke inventaris" onClick={() => openTool("inventory")}><span>ⓘ</span></button>
           </div>
+
+          {/* Inspector kontekstual hanya muncul setelah aset dipilih */}
+          {showInspector && selectedBridge && (
+            <aside className="lintas-inspector">
+              <div className="lintas-inspector-heading"><span>BRIDGE ASSET · DETAIL</span><button onClick={() => setShowInspector(false)} aria-label="Tutup panel">×</button></div>
+              <h2>{selectedBridge.nama}</h2><p>{selectedBridge.kelurahan}, {selectedBridge.kemantren}</p>
+              {selectedBridge.photoUrl && <img className="lintas-inspector-photo" src={selectedBridge.photoUrl} alt={selectedBridge.nama} />}
+              <div className="lintas-inspector-grid"><div><span>Kondisi</span><strong>{selectedBridge.kondisi}</strong></div><div><span>Status</span><strong>{selectedBridge.status}</strong></div><div><span>Kemantapan</span><strong>{selectedBridge.kemantapan}</strong></div><div><span>Kabupaten/Kota</span><strong>{selectedBridge.kabupaten}</strong></div><div><span>Ruas jalan</span><strong>{selectedBridge.ruasJalan}</strong></div><div><span>Koordinat</span><strong>{selectedBridge.longitude !== null && selectedBridge.latitude !== null ? `${selectedBridge.longitude.toFixed(6)}, ${selectedBridge.latitude.toFixed(6)}` : "Belum tersedia"}</strong></div></div>
+              <button className="lintas-inspector-load" onClick={() => handleLoadModel(selectedBridge)} disabled={!hasBridge3DModel(selectedBridge)}>{hasBridge3DModel(selectedBridge) ? "Muat model 3D" : "Model 3D belum tersedia"}</button>
+            </aside>
+          )}
+
+          <div className="lintas-map-bottom"><span>WGS 84 · EPSG:4326</span><span>{mappedCount} / {bridges.length} titik terpetakan</span><span>{basemap === "esri" ? "Satellite" : "OpenStreetMap"}</span></div>
+
           {(measurementMode !== "none" || measurementResult !== null) && (
-  <div className="lintas-measure-panel">
-    <div className="lintas-measure-heading">
-      <strong>
-        {measurementMode === "distance"
-          ? "PENGUKURAN JARAK"
-          : measurementMode === "area"
-            ? "PENGUKURAN LUAS"
-            : "IDENTIFIKASI TITIK"}
-      </strong>
-
-      <button
-        type="button"
-        onClick={finishMeasurement}
-        title="Selesai"
-      >
-        ×
-      </button>
-    </div>
-
-    <p>
-      {measurementMode === "distance"
-        ? "Klik beberapa titik pada peta untuk mengukur jarak."
-        : measurementMode === "area"
-          ? "Klik minimal tiga titik untuk membentuk area."
-          : "Klik satu titik pada peta untuk melihat koordinat dan elevasi."}
-    </p>
-
-    {measurementResult && (
-      <div className="lintas-measure-result">
-        {measurementMode === "distance" &&
-          measurementResult.distanceM !== undefined && (
-            <div>
-              <span>Total jarak</span>
-              <strong>
-                {measurementResult.distanceM >= 1000
-                  ? `${(measurementResult.distanceM / 1000).toFixed(3)} km`
-                  : `${measurementResult.distanceM.toFixed(2)} m`}
-              </strong>
+            <div className="lintas-measure-panel">
+              <div className="lintas-measure-heading"><strong>{measurementMode === "distance" ? "PENGUKURAN JARAK" : measurementMode === "area" ? "PENGUKURAN LUAS" : "IDENTIFIKASI TITIK"}</strong><button type="button" onClick={finishMeasurement} title="Selesai">×</button></div>
+              <p>{measurementMode === "distance" ? "Klik beberapa titik pada peta untuk mengukur jarak." : measurementMode === "area" ? "Klik minimal tiga titik untuk membentuk area." : "Klik satu titik pada peta untuk melihat koordinat dan elevasi."}</p>
+              {measurementResult && <div className="lintas-measure-result">
+                {measurementMode === "distance" && measurementResult.distanceM !== undefined && <div><span>Total jarak</span><strong>{measurementResult.distanceM >= 1000 ? `${(measurementResult.distanceM / 1000).toFixed(3)} km` : `${measurementResult.distanceM.toFixed(2)} m`}</strong></div>}
+                {measurementMode === "area" && measurementResult.areaM2 !== undefined && <div><span>Luas area</span><strong>{measurementResult.areaM2 >= 10000 ? `${(measurementResult.areaM2 / 10000).toFixed(4)} ha` : `${measurementResult.areaM2.toFixed(2)} m²`}</strong></div>}
+                {measurementMode === "identify" && <>{measurementResult.longitude !== undefined && <div><span>Longitude</span><strong>{measurementResult.longitude.toFixed(7)}</strong></div>}{measurementResult.latitude !== undefined && <div><span>Latitude</span><strong>{measurementResult.latitude.toFixed(7)}</strong></div>}{measurementResult.elevationM !== undefined && <div><span>Elevasi DTM</span><strong>{measurementResult.elevationM.toFixed(2)} m</strong></div>}</>}
+                {measurementMode !== "identify" && <div><span>Jumlah titik</span><strong>{measurementResult.pointCount}</strong></div>}
+              </div>}
+              <div className="lintas-measure-actions"><button type="button" onClick={clearMeasurement}>Hapus hasil</button>{measurementMode !== "identify" && <button type="button" onClick={finishMeasurement}>Selesai</button>}</div>
             </div>
           )}
-
-        {measurementMode === "area" &&
-          measurementResult.areaM2 !== undefined && (
-            <div>
-              <span>Luas area</span>
-              <strong>
-                {measurementResult.areaM2 >= 10000
-                  ? `${(measurementResult.areaM2 / 10000).toFixed(4)} ha`
-                  : `${measurementResult.areaM2.toFixed(2)} m²`}
-              </strong>
-            </div>
-          )}
-
-        {measurementMode === "identify" && (
-          <>
-            {measurementResult.longitude !== undefined && (
-              <div>
-                <span>Longitude</span>
-                <strong>{measurementResult.longitude.toFixed(7)}</strong>
-              </div>
-            )}
-
-            {measurementResult.latitude !== undefined && (
-              <div>
-                <span>Latitude</span>
-                <strong>{measurementResult.latitude.toFixed(7)}</strong>
-              </div>
-            )}
-
-            {measurementResult.elevationM !== undefined && (
-              <div>
-                <span>Elevasi DTM</span>
-                <strong>
-                  {measurementResult.elevationM.toFixed(2)} m
-                </strong>
-              </div>
-            )}
-          </>
-        )}
-
-        {measurementMode !== "identify" && (
-          <div>
-            <span>Jumlah titik</span>
-            <strong>{measurementResult.pointCount}</strong>
-          </div>
-        )}
-      </div>
-    )}
-
-    <div className="lintas-measure-actions">
-      <button type="button" onClick={clearMeasurement}>
-        Hapus
-      </button>
-
-      {measurementMode !== "identify" && (
-        <button type="button" onClick={finishMeasurement}>
-          Selesai
-        </button>
-      )}
-    </div>
-  </div>
-)}
         </section>
       </main>
     </div>
