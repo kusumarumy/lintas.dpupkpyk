@@ -2257,3 +2257,204 @@ body {
   .lintas-kelurahan-summary { left: 70px !important; bottom: 56px !important; }
   .lintas-measure-panel { left: 70px !important; bottom: 9px !important; width: min(300px,calc(100vw - 80px)) !important; }
 }
+
+/* =========================================================
+   LINTAS FINAL LAYOUT — full-viewport backdrop + floating header
+   Header tetap tampil; peta tetap full canvas; panel di bawah header.
+   ========================================================= */
+.lintas-persebaran-page {
+  --lintas-header-clearance: 132px;
+  --lintas-panel-bottom: 18px;
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  background: linear-gradient(145deg, #071f38 0%, #0b3b60 42%, #12658a 100%) !important;
+}
+
+/* Background tetap tampak di sela area header yang tidak menutup layar. */
+.lintas-persebaran-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(242, 190, 28, .22), transparent 24%),
+    radial-gradient(ellipse at 92% 5%, rgba(49, 151, 194, .24), transparent 28%),
+    linear-gradient(135deg, #071f38 0%, #0b3b60 48%, #12658a 100%);
+}
+
+/* Header mengambang di atas background, tanpa mengubah isi komponennya. */
+.lintas-persebaran-page > header {
+  position: absolute !important;
+  top: 26px !important;
+  left: 4% !important;
+  right: 4% !important;
+  z-index: 1000 !important;
+  width: auto !important;
+  flex: none !important;
+  margin: 0 !important;
+}
+
+/* Workspace dan Cesium tetap menutup seluruh viewport. */
+.lintas-persebaran-page > .lintas-workspace {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+.lintas-workspace > .lintas-map-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Navigasi dan panel fitur mulai tepat setelah header. */
+.lintas-rail {
+  top: var(--lintas-header-clearance) !important;
+  bottom: var(--lintas-panel-bottom) !important;
+  left: 18px !important;
+}
+
+.lintas-feature-panel {
+  top: var(--lintas-header-clearance) !important;
+  bottom: var(--lintas-panel-bottom) !important;
+  left: 96px !important;
+  max-height: none !important;
+}
+
+/* Drawer detail di kanan mengikuti batas header yang sama. */
+.lintas-inspector {
+  top: var(--lintas-header-clearance) !important;
+  bottom: var(--lintas-panel-bottom) !important;
+  right: 76px !important;
+}
+
+/* Kontrol peta tetap di area kosong, tidak masuk ke bawah header. */
+.lintas-map-toolbar {
+  top: calc(var(--lintas-header-clearance) + (100% - var(--lintas-header-clearance) - var(--lintas-panel-bottom)) / 2) !important;
+}
+
+/* Mode layar penuh hanya menyembunyikan panel fitur, bukan Header. */
+.lintas-persebaran-page.is-fullscreen > header {
+  display: block !important;
+  visibility: visible !important;
+}
+
+.lintas-persebaran-page.is-fullscreen .lintas-rail,
+.lintas-persebaran-page.is-fullscreen .lintas-feature-panel,
+.lintas-persebaran-page.is-fullscreen .lintas-inspector {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .lintas-persebaran-page {
+    --lintas-header-clearance: 116px;
+    --lintas-panel-bottom: 10px;
+  }
+
+  .lintas-persebaran-page > header {
+    top: 10px !important;
+    left: 12px !important;
+    right: 12px !important;
+  }
+
+  .lintas-rail {
+    top: var(--lintas-header-clearance) !important;
+    left: 8px !important;
+    bottom: var(--lintas-panel-bottom) !important;
+  }
+
+  .lintas-feature-panel {
+    top: var(--lintas-header-clearance) !important;
+    left: 70px !important;
+    bottom: var(--lintas-panel-bottom) !important;
+    width: min(360px, calc(100vw - 80px)) !important;
+  }
+
+  .lintas-inspector {
+    top: var(--lintas-header-clearance) !important;
+    right: 52px !important;
+    bottom: var(--lintas-panel-bottom) !important;
+    width: min(300px, calc(100vw - 62px)) !important;
+  }
+
+  .lintas-map-toolbar {
+    right: 8px !important;
+  }
+}
+
+
+/* =========================================================
+   LINTAS HEADER CLEARANCE + TOP BACKDROP REFINEMENT
+   Header tetap utuh; background tampak pada ruang kiri/kanan
+   header. Panel dimulai di bawah batas header.
+   ========================================================= */
+.lintas-persebaran-page {
+  --lintas-header-clearance: 142px;
+}
+
+/* Strip visual di belakang header, di atas kanvas peta.
+   Hanya area atas yang diberi warna agar peta tidak tertutup overlay. */
+.lintas-persebaran-page::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 132px;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 8% 15%, rgba(244, 196, 55, .22), transparent 24%),
+    radial-gradient(ellipse at 94% 8%, rgba(77, 165, 205, .22), transparent 28%),
+    linear-gradient(112deg, #071f38 0%, #0b3b60 48%, #12658a 100%);
+}
+
+/* Header diletakkan di atas strip backdrop tanpa mengubah isi/ukurannya. */
+.lintas-persebaran-page > :first-child {
+  z-index: 1000 !important;
+}
+
+/* Sidebar navigasi, panel fitur, dan inspector selalu berada di bawah header. */
+.lintas-persebaran-page .lintas-rail {
+  top: var(--lintas-header-clearance) !important;
+}
+.lintas-persebaran-page .lintas-feature-panel {
+  top: var(--lintas-header-clearance) !important;
+}
+.lintas-persebaran-page .lintas-inspector {
+  top: var(--lintas-header-clearance) !important;
+}
+
+/* Peta tetap full viewport di belakang semua panel. */
+.lintas-persebaran-page .lintas-map-stage {
+  position: absolute !important;
+  inset: 0 !important;
+}
+
+@media (max-width: 700px) {
+  .lintas-persebaran-page {
+    --lintas-header-clearance: 124px;
+  }
+  .lintas-persebaran-page::after {
+    height: 116px;
+  }
+}
