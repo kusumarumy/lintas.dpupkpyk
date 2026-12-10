@@ -1985,3 +1985,275 @@ body {
     left: auto; right: 18px; top: 18px;
   }
 }
+/* =========================================================
+   LINTAS DIGITAL TWIN — NAVY / BLUE / PU YELLOW
+   Header global tetap menggunakan komponen dan styling aslinya.
+   ========================================================= */
+:root {
+  --lintas-navy: #082b4a;
+  --lintas-blue: #0b5d91;
+  --lintas-blue-2: #147eaf;
+  --lintas-blue-soft: #eaf4fa;
+  --lintas-yellow: #f4c21b;
+  --lintas-ink: #18364e;
+  --lintas-muted: #718496;
+}
+.lintas-persebaran-page {
+  height: 100dvh !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  background: #eaf0f5;
+}
+.lintas-persebaran-page > header { flex: 0 0 auto !important; }
+.lintas-workspace {
+  position: relative !important;
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  background: #dbe6ee;
+}
+.lintas-map-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.lintas-map-stage > div:first-child {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+/* Floating feature rail */
+.lintas-rail {
+  position: absolute;
+  z-index: 30;
+  top: 18px;
+  left: 18px;
+  bottom: 18px;
+  width: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 8px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 19px;
+  background: linear-gradient(180deg, rgba(7,43,73,.97), rgba(9,83,128,.96) 58%, rgba(8,48,81,.98));
+  box-shadow: 0 16px 42px rgba(4,29,51,.25);
+  backdrop-filter: blur(16px);
+}
+.lintas-rail-brand {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  margin: 1px 0 12px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #f8d64d, #e9ad08);
+  color: #092d4b;
+  font: 900 21px/1 Arial, sans-serif;
+  box-shadow: 0 5px 15px rgba(0,0,0,.18);
+}
+.lintas-rail button {
+  width: 48px;
+  min-height: 53px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(255,255,255,.76);
+  cursor: pointer;
+  transition: .18s ease;
+}
+.lintas-rail button > span { font-size: 20px; line-height: 1; }
+.lintas-rail button small { font: 600 8px/1.1 Arial,sans-serif; letter-spacing: .1px; }
+.lintas-rail button:hover { background: rgba(255,255,255,.12); color: #fff; }
+.lintas-rail button.active {
+  color: #fff;
+  border-color: rgba(255,211,54,.5);
+  background: linear-gradient(145deg, rgba(20,126,175,.9), rgba(9,81,129,.95));
+  box-shadow: inset 3px 0 0 var(--lintas-yellow), 0 6px 15px rgba(0,0,0,.14);
+}
+.lintas-rail-spacer { flex: 1 1 auto; }
+/* Contextual tool panel */
+.lintas-feature-panel {
+  position: absolute;
+  z-index: 29;
+  top: 18px;
+  bottom: 18px;
+  left: 94px;
+  width: min(390px, calc(100vw - 125px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 18px;
+  background: rgba(250,252,254,.97);
+  box-shadow: 0 18px 48px rgba(5,35,59,.2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: lintas-panel-in .2s ease-out;
+}
+@keyframes lintas-panel-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+.lintas-feature-head {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 21px 20px 18px;
+  color: white;
+  background: linear-gradient(120deg, #082b4a 0%, #0b5687 58%, #147eaf 100%);
+  border-bottom: 3px solid var(--lintas-yellow);
+}
+.lintas-eyebrow { display: block; margin-bottom: 7px; color: #f6d34c; font: 800 9px/1 Arial,sans-serif; letter-spacing: 1.4px; }
+.lintas-feature-head h1 { margin: 0; color: #fff; font: 800 19px/1.25 "Plus Jakarta Sans",Arial,sans-serif; letter-spacing: -.45px; }
+.lintas-feature-head p { margin: 7px 0 0; color: rgba(255,255,255,.72); font: 500 10px/1.5 "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-panel-close {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 9px;
+  background: rgba(255,255,255,.1);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+.lintas-feature-content { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 17px; color: var(--lintas-ink); }
+.lintas-overview-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-bottom: 20px; }
+.lintas-overview-grid > div { min-width: 0; padding: 13px 11px; border: 1px solid #dce8f0; border-radius: 12px; background: linear-gradient(145deg,#fff,#f1f7fb); }
+.lintas-overview-grid strong { display: block; color: var(--lintas-navy); font: 800 23px/1.1 "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-overview-grid span { display: block; margin-top: 5px; color: #71879a; font: 600 9px/1.3 "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-overview-grid.compact { margin: 0 0 14px; }
+.lintas-overview-grid.compact > div { padding: 10px; }
+.lintas-overview-grid.compact strong { font-size: 20px; }
+.lintas-section-title { margin: 18px 0 11px; color: #23445f; font: 800 10px/1.2 "Plus Jakarta Sans",Arial,sans-serif; letter-spacing: .75px; text-transform: uppercase; }
+.lintas-data-note { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 20px; padding: 12px; border: 1px solid #dcebe7; border-radius: 11px; background: #f2faf7; color: #426d62; font: 600 10px/1.4 "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-data-note b { width: 100%; padding-left: 14px; color: #718b83; font-size: 9px; font-weight: 500; }
+.lintas-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #20a477; box-shadow: 0 0 0 4px rgba(32,164,119,.12); }
+/* Inventory */
+.lintas-search-box { min-height: 42px; display: flex; align-items: center; gap: 9px; margin: 0 0 12px; padding: 0 12px; border: 1px solid #dce6ed; border-radius: 10px; background: #fff; color: #7890a2; }
+.lintas-search-box input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #193c56; font: 500 11px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-search-box input::placeholder { color: #9aaab6; }
+.lintas-search-box button { border: 0; background: transparent; color: #688095; cursor: pointer; font-size: 18px; }
+.lintas-filter-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 13px; }
+.lintas-filter-row button { padding: 7px 10px; border: 1px solid #dce6ed; border-radius: 20px; background: #fff; color: #60788b; font: 700 9px "Plus Jakarta Sans",Arial,sans-serif; cursor: pointer; }
+.lintas-filter-row button.active { border-color: #0b5d91; background: #0b5d91; color: #fff; }
+.lintas-list-toolbar { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid #e7edf2; border-bottom: 1px solid #e7edf2; color: #34536c; font: 700 10px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-list-toolbar > div { display: flex; gap: 6px; }
+.lintas-list-toolbar select,.lintas-list-toolbar button { height: 30px; padding: 0 9px; border: 1px solid #dce6ed; border-radius: 8px; background: #fff; color: #536f84; font-size: 10px; cursor: pointer; }
+.lintas-asset-list { overflow: visible !important; }
+.lintas-asset-card { padding: 12px 0 !important; border-bottom: 1px solid #e9eff3 !important; }
+.lintas-asset-main { display: flex; width: 100%; gap: 11px; align-items: center; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.lintas-asset-main img,.lintas-asset-placeholder { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 10px; object-fit: cover; }
+.lintas-asset-placeholder { display: grid; place-items: center; background: #eaf2f7; color: #66869e; font-size: 21px; }
+.lintas-asset-info { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.lintas-asset-info strong { color: #173b56; font: 800 11px/1.35 "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-asset-info small { color: #8193a1; font: 500 9px/1.3 "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-status-pill { padding: 4px 7px; border-radius: 20px; background: #e9f7f1; color: #23835f; font: 700 8px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-asset-actions { display: flex; align-items: center; gap: 6px; margin: 8px 0 0 63px; }
+.lintas-condition { flex: 1; color: #8294a1; font: 500 9px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-fly-button,.lintas-load-button { padding: 6px 8px !important; border: 1px solid #d4e1e9 !important; border-radius: 7px !important; background: #fff !important; color: #245778 !important; font: 700 9px "Plus Jakarta Sans",Arial,sans-serif !important; cursor: pointer; }
+.lintas-load-button:not(:disabled) { border-color: #e9ca54 !important; background: #fff9df !important; color: #8a6900 !important; }
+.lintas-load-button:disabled { opacity: .42; cursor: not-allowed; }
+.lintas-asset-card.active { margin: 0 -9px; padding: 12px 9px !important; border-radius: 11px; background: #edf6fb; }
+.lintas-sidebar-footer { display: flex; justify-content: space-between; gap: 8px; padding: 11px 0 2px; color: #91a1ad; font: 500 8px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-error-box { display: grid; gap: 6px; margin: 10px 0; padding: 12px; border-radius: 10px; background: #fff2f0; color: #9a443a; font-size: 10px; }
+.lintas-error-box button { width: max-content; border: 0; background: transparent; color: #0b5d91; cursor: pointer; font-weight: 700; }
+.lintas-empty { padding: 24px 12px; color: #8193a1; text-align: center; font: 500 10px/1.5 "Plus Jakarta Sans",Arial,sans-serif; }
+/* Analytics */
+.lintas-analytics-row { margin: 0 0 13px; }
+.lintas-analytics-row > div:first-child { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; color: #536d80; font: 600 10px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-analytics-row b { color: #173e5c; font-weight: 800; }
+.lintas-bar-track { height: 7px; overflow: hidden; border-radius: 9px; background: #e7eef3; }
+.lintas-bar-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#0b5d91,#27a0c9 75%,#f2c21b); }
+/* Layer and settings controls */
+.lintas-layer-choice { width: 100%; display: flex; align-items: center; gap: 11px; margin-bottom: 9px; padding: 10px; border: 1px solid #dfe8ee; border-radius: 11px; background: #fff; text-align: left; cursor: pointer; }
+.lintas-layer-choice.active { border-color: #79b3d2; background: #f0f8fc; box-shadow: inset 3px 0 #f1c21b; }
+.lintas-layer-preview { flex: 0 0 48px; width: 48px; height: 38px; border-radius: 7px; background: linear-gradient(135deg,#1e5269,#a2b9a0); }
+.lintas-layer-preview.street { background: linear-gradient(135deg,#e7e5dc,#d5e6ed 48%,#a9c7b0); }
+.lintas-layer-choice > span:nth-child(2) { flex: 1; display: grid; gap: 4px; }
+.lintas-layer-choice b,.lintas-setting-row b { color: #244760; font: 800 10px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-layer-choice small,.lintas-setting-row small { color: #8597a4; font: 500 9px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-layer-choice i { color: #0b6a9e; font-style: normal; }
+.lintas-layer-status { display: flex; align-items: center; gap: 9px; padding: 11px 0; border-bottom: 1px solid #e9eff3; }
+.lintas-layer-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: #f0bd18; box-shadow: 0 0 0 4px #fff5d2; }
+.lintas-layer-dot.area { background: #4c9ec2; box-shadow: 0 0 0 4px #e3f2f8; }
+.lintas-layer-status div { flex: 1; display: grid; gap: 4px; }
+.lintas-layer-status b { color: #34546c; font: 700 10px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-layer-status small { color: #899aa7; font: 500 9px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-layer-status em { color: #23835f; font: 800 8px "Plus Jakarta Sans",Arial,sans-serif; font-style: normal; }
+.lintas-panel-hint { margin: 14px 0; color: #8395a2; font: 500 9px/1.6 "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e8eef2; }
+.lintas-setting-row > div { display: grid; gap: 4px; }
+.lintas-setting-row button { padding: 7px 10px; border: 1px solid #cbdde8; border-radius: 8px; background: #f5fafc; color: #0b5d91; font: 700 9px "Plus Jakarta Sans",Arial,sans-serif; cursor: pointer; }
+.lintas-system-card { display: grid; grid-template-columns: 1fr; gap: 5px; padding: 13px; border-radius: 10px; background: #f0f6fa; }
+.lintas-system-card span { margin-top: 5px; color: #8395a2; font: 600 8px "Plus Jakarta Sans",Arial,sans-serif; text-transform: uppercase; letter-spacing: .5px; }
+.lintas-system-card b { color: #35566e; font: 700 10px "Plus Jakarta Sans",Arial,sans-serif; }
+/* 3D model catalogue */
+.lintas-model-summary { display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid #d8e7ef; border-radius: 12px; background: linear-gradient(120deg,#edf7fc,#fff9e5); }
+.lintas-model-summary strong { color: #0b5d91; font: 900 28px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-model-summary span { color: #647e90; font: 600 10px/1.4 "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-model-list { display: grid; gap: 8px; }
+.lintas-model-item { display: flex; align-items: center; gap: 9px; padding: 11px 9px; border: 1px solid #e1eaf0; border-radius: 11px; background: #fff; }
+.lintas-model-icon { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: #eaf4fa; color: #0b679c; font-size: 18px; }
+.lintas-model-item > div:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.lintas-model-item b { overflow: hidden; color: #254760; font: 800 9px "Plus Jakarta Sans",Arial,sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.lintas-model-item small { overflow: hidden; color: #899aa7; font: 500 8px "Plus Jakarta Sans",Arial,sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.lintas-model-item span { color: #27916b; font: 700 8px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-model-item button { padding: 7px 8px; border: 1px solid #ebd36e; border-radius: 7px; background: #fff9df; color: #826400; font: 800 8px "Plus Jakarta Sans",Arial,sans-serif; cursor: pointer; }
+.lintas-model-foot { margin-top: 15px; padding-top: 12px; border-top: 1px solid #e7edf1; color: #8999a5; font: 500 8px/1.5 "Plus Jakarta Sans",Arial,sans-serif; }
+/* Map controls and contextual inspector */
+.lintas-map-toolbar { position: absolute !important; z-index: 24 !important; top: 50% !important; right: 17px !important; bottom: auto !important; transform: translateY(-50%) !important; display: flex; flex-direction: column; gap: 8px; }
+.lintas-map-tool { width: 43px !important; height: 43px !important; display: grid !important; place-items: center; border: 1px solid rgba(255,255,255,.9) !important; border-radius: 12px !important; background: rgba(255,255,255,.96) !important; color: #174b6d !important; box-shadow: 0 5px 18px rgba(7,36,59,.16) !important; cursor: pointer; }
+.lintas-map-tool span { font-size: 18px; }
+.lintas-map-tool:hover,.lintas-map-tool.active { border-color: #f1c21b !important; background: #fff8d9 !important; color: #0b5d91 !important; }
+.lintas-inspector { position: absolute !important; z-index: 28 !important; top: 18px !important; right: 76px !important; bottom: 18px !important; width: min(330px,calc(100vw - 110px)) !important; max-height: none !important; overflow: auto !important; padding: 18px !important; border: 1px solid rgba(255,255,255,.85) !important; border-radius: 17px !important; background: rgba(250,252,254,.97) !important; box-shadow: 0 16px 44px rgba(5,35,59,.2) !important; backdrop-filter: blur(16px); }
+.lintas-inspector-heading { display: flex; justify-content: space-between; align-items: center; color: #0b679c; font: 800 9px "Plus Jakarta Sans",Arial,sans-serif; letter-spacing: 1px; }
+.lintas-inspector-heading button { width: 28px; height: 28px; border: 1px solid #dce7ed; border-radius: 8px; background: #fff; color: #59758a; cursor: pointer; font-size: 18px; }
+.lintas-inspector h2 { margin: 15px 0 5px; color: #123b58; font: 800 17px/1.3 "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-inspector > p { margin: 0 0 14px; color: #8294a1; font: 500 10px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-inspector-photo { width: 100%; max-height: 145px; margin-bottom: 12px; border-radius: 10px; object-fit: cover; }
+.lintas-inspector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lintas-inspector-grid > div { min-width: 0; padding: 10px; border: 1px solid #e2eaf0; border-radius: 9px; background: #fff; }
+.lintas-inspector-grid span { display: block; margin-bottom: 5px; color: #8b9ba7; font: 600 8px "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-inspector-grid strong { display: block; overflow-wrap: anywhere; color: #34566e; font: 800 9px/1.4 "Plus Jakarta Sans",Arial,sans-serif; }
+.lintas-inspector-load { width: 100%; margin-top: 13px; padding: 11px; border: 0; border-radius: 9px; background: linear-gradient(100deg,#0b5d91,#147eaf); color: #fff; font: 800 10px "Plus Jakarta Sans",Arial,sans-serif; cursor: pointer; }
+.lintas-inspector-load:disabled { background: #e7edf1; color: #91a0aa; cursor: not-allowed; }
+.lintas-map-bottom { position: absolute !important; z-index: 20 !important; left: 18px !important; bottom: 14px !important; display: flex; gap: 7px !important; padding: 8px 11px !important; border: 1px solid rgba(255,255,255,.8); border-radius: 9px !important; background: rgba(255,255,255,.93) !important; color: #587186 !important; box-shadow: 0 5px 16px rgba(7,36,59,.12); font: 700 8px "Plus Jakarta Sans",Arial,sans-serif !important; }
+.lintas-map-instruction { display: none !important; }
+.lintas-kelurahan-summary { z-index: 26 !important; left: 94px !important; top: auto !important; bottom: 62px !important; width: min(290px,calc(100vw - 125px)) !important; }
+.lintas-measure-panel { z-index: 32 !important; left: 94px !important; bottom: 18px !important; }
+.lintas-measure-heading strong { color: #0b5d91 !important; }
+.lintas-measure-actions button:last-child { background: #0b5d91 !important; }
+@media (max-width: 700px) {
+  .lintas-rail { top: 9px; left: 8px; bottom: 9px; width: 55px; padding: 8px 5px; gap: 4px; border-radius: 15px; }
+  .lintas-rail-brand { width: 34px; height: 34px; margin-bottom: 8px; }
+  .lintas-rail button { width: 43px; min-height: 47px; }
+  .lintas-rail button > span { font-size: 17px; }
+  .lintas-rail button small { font-size: 7px; }
+  .lintas-feature-panel { top: 9px; bottom: 9px; left: 70px; width: min(360px,calc(100vw - 80px)); border-radius: 14px; }
+  .lintas-feature-head { padding: 15px 14px 13px; }
+  .lintas-feature-head h1 { font-size: 16px; }
+  .lintas-feature-content { padding: 12px; }
+  .lintas-map-toolbar { right: 8px !important; gap: 6px; }
+  .lintas-map-tool { width: 36px !important; height: 36px !important; border-radius: 10px !important; }
+  .lintas-inspector { top: 9px !important; right: 52px !important; bottom: 9px !important; width: min(300px,calc(100vw - 62px)) !important; padding: 13px !important; }
+  .lintas-map-bottom { left: 70px !important; bottom: 8px !important; flex-wrap: wrap; max-width: calc(100% - 125px); }
+  .lintas-kelurahan-summary { left: 70px !important; bottom: 56px !important; }
+  .lintas-measure-panel { left: 70px !important; bottom: 9px !important; width: min(300px,calc(100vw - 80px)) !important; }
+}
