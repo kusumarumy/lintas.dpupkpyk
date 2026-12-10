@@ -10,15 +10,41 @@ export function normalizeBridgeText(value: unknown): string {
 }
 
 export function getBridgeAssetIds(bridge: BridgeMapItem): number[] {
-  // Identifikasi hanya berdasarkan NAMA JEMBATAN.
   const nama = normalizeBridgeText(bridge.nama);
 
-  if (nama.includes("kewek")) return [4203746, 4203751];
-  if (nama.includes("kleringan")) return [4203750, 4203751];
-  if (nama.includes("mujamuju")) return [4204004];
+  // Winong Utara dan Winong Selatan
   if (nama.includes("winong")) return [4203737];
 
-  // Jembatan lain tidak memiliki model 3D.
+  // Kewek
+  if (nama.includes("kewek")) return [4203746, 4203751];
+
+  // Kleringan
+  if (nama.includes("kleringan")) return [4203750, 4203751];
+
+  // Muja Muju Utara dan Muja Muju Selatan
+  if (nama.includes("mujamuju")) return [4204004];
+
+  // Sardjito
+  if (nama.includes("sardjito")) return [6194239];
+
+  // Taman Sari Baru
+  if (nama.includes("tamansaribaru")) return [6194297];
+
+  // Serangan
+  if (nama.includes("serangan")) return [6195655];
+
+  // Tungkak
+  if (nama.includes("tungkak")) return [6204253];
+
+  // Sudirman
+  if (nama.includes("sudirman")) return [6204263];
+
+  // Pingit
+  if (nama.includes("pingit")) return [6204297];
+
+  // Juminahan
+  if (nama.includes("juminahan")) return [6247959];
+
   return [];
 }
 
