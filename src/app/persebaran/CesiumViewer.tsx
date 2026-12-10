@@ -1037,31 +1037,33 @@ localViewer.screenSpaceEventHandler.setInputAction(
 
     void initializeCesium();
 
-    return () => {
+return () => {
   cancelled = true;
 
-  if (
-    localViewer &&
-    !localViewer.isDestroyed()
-  ) {
+  modelLoadSequenceRef.current += 1;
+
+  if (localViewer && !localViewer.isDestroyed()) {
     localViewer.destroy();
   }
 
   hoverTooltipRef.current?.remove();
   hoverTooltipRef.current = null;
   hoveredKelurahanRef.current = null;
+
   viewerRef.current = null;
   imageryLayerRef.current = null;
   dataSourceRef.current = null;
   kelurahanDataSourceRef.current = null;
   cesiumRef.current = null;
+
   loadedTilesetsRef.current = [];
-  modelLoadSequenceRef.current += 1;
+
   terrainLoadedRef.current = false;
   terrainPromiseRef.current = null;
-measurementPositionsRef.current = [];
-measurementPointEntitiesRef.current = [];
-measurementShapeEntityRef.current = null;
+
+  measurementPositionsRef.current = [];
+  measurementPointEntitiesRef.current = [];
+  measurementShapeEntityRef.current = null;
 };
   }, []);
   // =========================================================
@@ -1212,94 +1214,130 @@ useEffect(() => {
 
 
 
+
+// =========================================================
+// DIGITAL TWIN - MODEL 3D LIFECYCLE
+// =========================================================
+
 useEffect(() => {
   const viewer = viewerRef.current;
   const Cesium = cesiumRef.current;
-  const selected = selectedBridge;
+  const activeBridge = selectedBridge;
 
   if (
     !viewer ||
     viewer.isDestroyed() ||
     !Cesium ||
-    selected === null ||
+    !activeBridge ||
     modelSignal <= 0
   ) {
     return;
   }
 
-  const activeBridge: BridgeMapItem = selected;
   const requestId = ++modelLoadSequenceRef.current;
   let cancelled = false;
-  const isCurrentRequest = () =>
-    !cancelled &&
-    modelLoadSequenceRef.current === requestId &&
-    !viewer.isDestroyed();
+  const newTilesets: any[] = [];
 
-  // Pastikan tidak ada tileset dari pilihan sebelumnya yang tertinggal.
-  for (const oldTileset of loadedTilesetsRef.current) {
-    if (oldTileset && !oldTileset.isDestroyed?.()) {
-      viewer.scene.primitives.remove(oldTileset);
-    }
-  }
-  loadedTilesetsRef.current = [];
+  const isRequestActive = () =>
+    !cancelled &&
+    requestId === modelLoadSequenceRef.current &&
+    !viewer.isDestroyed();
 
   async function loadBridge3D() {
     try {
+      // 1. Validasi koordinat jembatan.
       if (
         activeBridge.longitude === null ||
         activeBridge.latitude === null
       ) {
-        console.warn("Koordinat tidak tersedia:", activeBridge.nama);
+        console.warn(
+          "[Digital Twin] Koordinat tidak tersedia:",
+          activeBridge.nama
+        );
         return;
       }
 
+      // 2. Ambil ID model dari bridgeAssets.ts.
       const assetIds = getBridgeAssetIds(activeBridge);
+
       if (assetIds.length === 0) {
-        console.info("Jembatan belum memiliki model 3D:", activeBridge.nama);
+        console.info(
+          "[Digital Twin] Model 3D belum tersedia:",
+          activeBridge.nama
+        );
         return;
       }
 
-      console.info("Memuat model 3D:", activeBridge.nama, assetIds);
+      console.info(
+        "[Digital Twin] Memulai pemuatan:",
+        activeBridge.nama,
+        assetIds
+      );
 
-      // DTM disiapkan lebih dahulu agar permukaan dan pengukuran elevasi konsisten.
+      // 3. Siapkan DTM.
+      // Jika DTM gagal, model tetap boleh ditampilkan.
       if (!terrainLoadedRef.current) {
-        await ensureTerrainLoaded(Cesium, viewer);
-        if (!isCurrentRequest()) return;
+        try {
+          await ensureTerrainLoaded(Cesium, viewer);
+
+          console.info("[Digital Twin] DTM berhasil disiapkan.");
+        } catch (terrainError) {
+          console.warn(
+            "[Digital Twin] DTM belum tersedia:",
+            terrainError
+          );
+        }
       }
 
-      const newTilesets: any[] = [];
+      if (!isRequestActive()) return;
 
+      // 4. Muat tileset dari Cesium Ion.
       for (const assetId of assetIds) {
-        if (!isCurrentRequest()) return;
+        if (!isRequestActive()) return;
 
-        console.info("Mengambil Cesium Ion asset:", assetId);
-        const tileset = await Cesium.Cesium3DTileset.fromIonAssetId(assetId);
+        console.info(
+          "[Digital Twin] Memuat asset:",
+          assetId
+        );
 
-        // Jika pengguna berpindah pilihan saat asset masih diunduh,
-        // jangan masukkan tileset lama ke scene.
-        if (!isCurrentRequest()) {
-          if (tileset && !tileset.isDestroyed?.()) tileset.destroy();
+        const tileset =
+          await Cesium.Cesium3DTileset.fromIonAssetId(
+            assetId
+          );
+
+        // Jangan tampilkan model dari request yang sudah kedaluwarsa.
+        if (!isRequestActive()) {
+          if (tileset && !tileset.isDestroyed?.()) {
+            tileset.destroy();
+          }
           return;
         }
 
-        // Pengaturan kualitas yang seimbang untuk detail model dan performa.
+        // Pengaturan performa dan kualitas visual.
         tileset.maximumScreenSpaceError = 8;
-        if ("dynamicScreenSpaceError" in tileset) {
-          tileset.dynamicScreenSpaceError = true;
-        }
+        tileset.maximumNumberOfLoadedTiles = 1000;
+        tileset.dynamicScreenSpaceError = true;
 
         viewer.scene.primitives.add(tileset);
+
         newTilesets.push(tileset);
         loadedTilesetsRef.current = [...newTilesets];
+
         viewer.scene.requestRender();
 
-        console.info("Model 3D masuk ke scene:", assetId);
+        console.info(
+          "[Digital Twin] Asset berhasil ditambahkan:",
+          assetId
+        );
       }
 
-      if (!isCurrentRequest() || newTilesets.length === 0) return;
+      if (!isRequestActive() || newTilesets.length === 0) {
+        return;
+      }
 
-      // Kamera menyesuaikan ukuran bounding sphere model, bukan jarak statis.
+      // 5. Sesuaikan kamera dengan ukuran model.
       const primaryTileset = newTilesets[0];
+
       const radius = Math.max(
         primaryTileset.boundingSphere?.radius ?? 0,
         40
@@ -1314,11 +1352,39 @@ useEffect(() => {
         ),
       });
 
-      if (!isCurrentRequest()) return;
-      console.info("Model 3D selesai ditampilkan:", activeBridge.nama);
+      if (!isRequestActive()) return;
+
+      console.info(
+        "[Digital Twin] Model selesai ditampilkan:",
+        activeBridge.nama
+      );
     } catch (error) {
-      if (isCurrentRequest()) {
-        console.error("Gagal memuat model 3D:", activeBridge.nama, error);
+      if (isRequestActive()) {
+        console.error(
+          "[Digital Twin] Gagal memuat model:",
+          activeBridge.nama,
+          error
+        );
+      }
+
+      // Bersihkan tileset yang sempat ditambahkan
+      // jika proses pemuatan mengalami kegagalan.
+      if (!viewer.isDestroyed()) {
+        for (const tileset of newTilesets) {
+          if (
+            tileset &&
+            !tileset.isDestroyed?.() &&
+            viewer.scene.primitives.contains(tileset)
+          ) {
+            viewer.scene.primitives.remove(tileset);
+          }
+        }
+
+        viewer.scene.requestRender();
+      }
+
+      if (requestId === modelLoadSequenceRef.current) {
+        loadedTilesetsRef.current = [];
       }
     }
   }
@@ -1327,12 +1393,13 @@ useEffect(() => {
 
   return () => {
     cancelled = true;
-    // Invalidasi hanya request ini; request yang lebih baru tetap aktif.
+
     if (modelLoadSequenceRef.current === requestId) {
       modelLoadSequenceRef.current += 1;
     }
   };
 }, [modelSignal]);
+
 
 
   // =========================================================
