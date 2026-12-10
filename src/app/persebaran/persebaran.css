@@ -1,9 +1,3 @@
-/* =========================================================
-   LINTAS — PERSEBARAN DATA / ADVANCED DIGITAL TWIN
-   Replace seluruh isi: src/app/persebaran/persebaran.css
-   Header global tidak diubah.
-   ========================================================= */
-
 .lintas-persebaran-page {
   --lintas-navy: #082b46;
   --lintas-navy-2: #0d3d60;
@@ -42,7 +36,6 @@
   z-index: 1000;
 }
 
-/* Peta menjadi kanvas penuh; panel mengambang di atasnya. */
 .lintas-workspace {
   position: absolute;
   inset: 0;
@@ -118,7 +111,6 @@
 
 @keyframes lintas-spin { to { transform: rotate(360deg); } }
 
-/* Left navigation rail */
 .lintas-rail {
   position: absolute;
   z-index: 35;
@@ -193,7 +185,6 @@
 
 .lintas-rail-spacer { flex: 1 1 auto; }
 
-/* Contextual feature panel */
 .lintas-feature-panel {
   position: absolute;
   z-index: 32;
