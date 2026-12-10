@@ -79,6 +79,7 @@ const cesiumRef = useRef<any>(null);
 const dataSourceRef = useRef<any>(null);
 const kelurahanDataSourceRef = useRef<any>(null);
 const loadedTilesetsRef = useRef<any[]>([]);
+const modelLoadSequenceRef = useRef(0);
 const terrainLoadedRef = useRef(false);
 const imageryLayerRef = useRef<any>(null);
 const basemapRef = useRef<BasemapType>(basemap);
@@ -185,7 +186,7 @@ function drawMeasurement(Cesium: any) {
       polyline: {
         positions,
         width: 4,
-        material: Cesium.Color.fromCssColorString("#FF1744"),
+        material: Cesium.Color.fromCssColorString("#FFD166"),
         clampToGround: true,
       },
     });
@@ -622,17 +623,25 @@ function styleKelurahanEntities(
   }
 }
 
-// HAPUS MODEL LAMA KETIKA PENGGUNA BERPINDAH JEMBATAN
+// Bersihkan model aktif ketika pilihan jembatan berubah.
+// Sequence dinaikkan agar proses pemuatan lama tidak dapat memasang tileset terlambat.
 useEffect(() => {
+  modelLoadSequenceRef.current += 1;
   const viewer = viewerRef.current;
 
-  if (!viewer || viewer.isDestroyed()) return;
+  if (!viewer || viewer.isDestroyed()) {
+    loadedTilesetsRef.current = [];
+    return;
+  }
 
   for (const tileset of loadedTilesetsRef.current) {
-    viewer.scene.primitives.remove(tileset);
+    if (tileset && !tileset.isDestroyed?.()) {
+      viewer.scene.primitives.remove(tileset);
+    }
   }
 
   loadedTilesetsRef.current = [];
+  viewer.scene.requestRender();
 }, [selectedBridge?.id]);
   // =========================================================
   // 1. INISIALISASI CESIUM
@@ -641,15 +650,9 @@ useEffect(() => {
   useEffect(() => {
     let cancelled = false;
     let localViewer: any = null;
-    let resizeObserver: ResizeObserver | null = null;
-    let resizeHandler: (() => void) | null = null;
 
     async function initializeCesium() {
       try {
-        // Tetapkan lokasi aset Cesium sebelum modul Cesium diimpor,
-        // agar worker, widget, dan resource statis memakai base URL yang benar.
-        (window as any).CESIUM_BASE_URL = "/cesium/";
-
         const Cesium = await import("cesium");
 
         if (cancelled || !containerRef.current) return;
@@ -662,6 +665,8 @@ useEffect(() => {
         if (token) {
           Cesium.Ion.defaultAccessToken = token;
         }
+
+        (window as any).CESIUM_BASE_URL = "/cesium/";
 
         localViewer = new Cesium.Viewer(containerRef.current, {
   animation: false,
@@ -686,41 +691,6 @@ useEffect(() => {
         }
 
         viewerRef.current = localViewer;
-
-        // Sinkronkan ukuran canvas Cesium dengan ukuran panel peta.
-        // Ini penting ketika tinggi Header/sidebar berubah setelah render.
-        const resizeCesium = () => {
-          if (
-            cancelled ||
-            !localViewer ||
-            localViewer.isDestroyed() ||
-            !containerRef.current
-          ) {
-            return;
-          }
-
-          const rect = containerRef.current.getBoundingClientRect();
-          if (rect.width <= 0 || rect.height <= 0) return;
-
-          localViewer.resize();
-          localViewer.scene.requestRender();
-        };
-
-        resizeCesium();
-        requestAnimationFrame(resizeCesium);
-
-        if (typeof ResizeObserver !== "undefined") {
-          resizeObserver = new ResizeObserver(resizeCesium);
-          if (containerRef.current) {
-            resizeObserver.observe(containerRef.current);
-          }
-          if (containerRef.current?.parentElement) {
-            resizeObserver.observe(containerRef.current.parentElement);
-          }
-        }
-
-        resizeHandler = resizeCesium;
-        window.addEventListener("resize", resizeHandler);
 
         // Pastikan kontrol kamera Cesium tetap menerima input pengguna.
         localViewer.scene.screenSpaceCameraController.enableInputs = true;
@@ -1069,11 +1039,6 @@ localViewer.screenSpaceEventHandler.setInputAction(
 
     return () => {
   cancelled = true;
-  resizeObserver?.disconnect();
-
-  if (typeof window !== "undefined" && resizeHandler) {
-    window.removeEventListener("resize", resizeHandler);
-  }
 
   if (
     localViewer &&
@@ -1091,6 +1056,7 @@ localViewer.screenSpaceEventHandler.setInputAction(
   kelurahanDataSourceRef.current = null;
   cesiumRef.current = null;
   loadedTilesetsRef.current = [];
+  modelLoadSequenceRef.current += 1;
   terrainLoadedRef.current = false;
   terrainPromiseRef.current = null;
 measurementPositionsRef.current = [];
@@ -1148,6 +1114,7 @@ useEffect(() => {
   );
 
   imageryLayerRef.current = newLayer;
+  viewer.scene.requestRender();
 }, [basemap]);
 useEffect(() => {
   const viewer = viewerRef.current;
@@ -1261,111 +1228,97 @@ useEffect(() => {
   }
 
   const activeBridge: BridgeMapItem = selected;
+  const requestId = ++modelLoadSequenceRef.current;
   let cancelled = false;
+  const isCurrentRequest = () =>
+    !cancelled &&
+    modelLoadSequenceRef.current === requestId &&
+    !viewer.isDestroyed();
+
+  // Pastikan tidak ada tileset dari pilihan sebelumnya yang tertinggal.
+  for (const oldTileset of loadedTilesetsRef.current) {
+    if (oldTileset && !oldTileset.isDestroyed?.()) {
+      viewer.scene.primitives.remove(oldTileset);
+    }
+  }
+  loadedTilesetsRef.current = [];
 
   async function loadBridge3D() {
     try {
-      // A. HAPUS MODEL JEMBATAN SEBELUMNYA
-      for (const oldTileset of loadedTilesetsRef.current) {
-        viewer.scene.primitives.remove(oldTileset);
-      }
-
-      loadedTilesetsRef.current = [];
-
-      if (cancelled || viewer.isDestroyed()) return;
-
-      // B. VALIDASI KOORDINAT
       if (
         activeBridge.longitude === null ||
         activeBridge.latitude === null
       ) {
-        console.warn(
-          "Koordinat tidak tersedia:",
-          activeBridge.nama
-        );
+        console.warn("Koordinat tidak tersedia:", activeBridge.nama);
         return;
       }
 
-      // C. PERIKSA KETERSEDIAAN MODEL
       const assetIds = getBridgeAssetIds(activeBridge);
-
       if (assetIds.length === 0) {
-        console.log(
-          "Jembatan tidak memiliki model 3D:",
-          activeBridge.nama
-        );
+        console.info("Jembatan belum memiliki model 3D:", activeBridge.nama);
         return;
       }
 
-      console.log("Jembatan:", activeBridge.nama);
-      console.log("Asset IDs:", assetIds);
+      console.info("Memuat model 3D:", activeBridge.nama, assetIds);
 
-      // D. LOAD DTM
+      // DTM disiapkan lebih dahulu agar permukaan dan pengukuran elevasi konsisten.
       if (!terrainLoadedRef.current) {
-  console.log("Memastikan DTM tersedia:", DTM_ASSET_ID);
+        await ensureTerrainLoaded(Cesium, viewer);
+        if (!isCurrentRequest()) return;
+      }
 
-  await ensureTerrainLoaded(Cesium, viewer);
-
-  if (cancelled || viewer.isDestroyed()) return;
-}
-
-      if (cancelled || viewer.isDestroyed()) return;
-
-      // E. LOAD SEMUA MODEL 3D
       const newTilesets: any[] = [];
 
       for (const assetId of assetIds) {
-        if (cancelled || viewer.isDestroyed()) return;
+        if (!isCurrentRequest()) return;
 
-        console.log("Memuat Asset ID:", assetId);
+        console.info("Mengambil Cesium Ion asset:", assetId);
+        const tileset = await Cesium.Cesium3DTileset.fromIonAssetId(assetId);
 
-        const tileset =
-          await Cesium.Cesium3DTileset.fromIonAssetId(
-            assetId
-          );
-
-        if (cancelled || viewer.isDestroyed()) {
-          tileset.destroy();
+        // Jika pengguna berpindah pilihan saat asset masih diunduh,
+        // jangan masukkan tileset lama ke scene.
+        if (!isCurrentRequest()) {
+          if (tileset && !tileset.isDestroyed?.()) tileset.destroy();
           return;
+        }
+
+        // Pengaturan kualitas yang seimbang untuk detail model dan performa.
+        tileset.maximumScreenSpaceError = 8;
+        if ("dynamicScreenSpaceError" in tileset) {
+          tileset.dynamicScreenSpaceError = true;
         }
 
         viewer.scene.primitives.add(tileset);
         newTilesets.push(tileset);
-
         loadedTilesetsRef.current = [...newTilesets];
+        viewer.scene.requestRender();
 
-        console.log("Model berhasil dimuat:", assetId);
+        console.info("Model 3D masuk ke scene:", assetId);
       }
 
-      // F. ARAHKAN KAMERA KE MODEL
-      if (
-        newTilesets.length > 0 &&
-        !cancelled &&
-        !viewer.isDestroyed()
-      ) {
-        await viewer.flyTo(newTilesets[0], {
-          duration: 2,
-          offset: new Cesium.HeadingPitchRange(
-            0,
-            Cesium.Math.toRadians(-30),
-            350
-          ),
-        });
-      }
+      if (!isCurrentRequest() || newTilesets.length === 0) return;
 
-      console.log(
-        "Load 3D selesai:",
-        activeBridge.nama,
-        assetIds
+      // Kamera menyesuaikan ukuran bounding sphere model, bukan jarak statis.
+      const primaryTileset = newTilesets[0];
+      const radius = Math.max(
+        primaryTileset.boundingSphere?.radius ?? 0,
+        40
       );
 
+      await viewer.flyTo(primaryTileset, {
+        duration: 2,
+        offset: new Cesium.HeadingPitchRange(
+          0,
+          Cesium.Math.toRadians(-28),
+          Math.max(140, radius * 2.6)
+        ),
+      });
+
+      if (!isCurrentRequest()) return;
+      console.info("Model 3D selesai ditampilkan:", activeBridge.nama);
     } catch (error) {
-      if (!cancelled) {
-        console.error(
-          "Gagal memuat model 3D:",
-          activeBridge.nama,
-          error
-        );
+      if (isCurrentRequest()) {
+        console.error("Gagal memuat model 3D:", activeBridge.nama, error);
       }
     }
   }
@@ -1374,6 +1327,10 @@ useEffect(() => {
 
   return () => {
     cancelled = true;
+    // Invalidasi hanya request ini; request yang lebih baru tetap aktif.
+    if (modelLoadSequenceRef.current === requestId) {
+      modelLoadSequenceRef.current += 1;
+    }
   };
 }, [modelSignal]);
 
@@ -1388,8 +1345,7 @@ useEffect(() => {
       style={{
         width: "100%",
         height: "100%",
-        minWidth: 0,
-        minHeight: 0,
+        minHeight: "400px",
         background: "#dce6ed",
         position: "absolute",
         inset: 0,
