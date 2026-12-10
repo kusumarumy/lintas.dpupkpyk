@@ -1245,20 +1245,23 @@ useEffect(() => {
 
   async function loadBridge3D() {
     try {
-      // 1. Validasi koordinat jembatan.
-      if (
-        activeBridge.longitude === null ||
-        activeBridge.latitude === null
-      ) {
-        console.warn(
-          "[Digital Twin] Koordinat tidak tersedia:",
-          activeBridge.nama
-        );
-        return;
-      }
+// 1. Validasi koordinat jembatan.
+const bridge = activeBridge;
+
+if (
+  !bridge ||
+  bridge.longitude === null ||
+  bridge.latitude === null
+) {
+  console.warn(
+    "[Digital Twin] Koordinat tidak tersedia:",
+    bridge?.nama ?? "Jembatan tidak dipilih"
+  );
+  return;
+}
 
       // 2. Ambil ID model dari bridgeAssets.ts.
-      const assetIds = getBridgeAssetIds(activeBridge);
+      const assetIds = getBridgeAssetIds(bridge);
 
       if (assetIds.length === 0) {
         console.info(
