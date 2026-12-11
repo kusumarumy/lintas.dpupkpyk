@@ -13,7 +13,7 @@ const MODEL_3D = [
   { name: "Muja Muju Selatan", id: "48" },
   { name: "Winong Utara", id: "50" },
   { name: "Winong Selatan", id: "51" },
-  { name: "Sugeng Jeroni", id: null },
+  { name: "Taman Sari Baru", id: "16" },
   { name: "Sarjito", id: "19" },
   { name: "Pingit", id: "10" },
   { name: "Serangan", id: "14" },
@@ -21,8 +21,6 @@ const MODEL_3D = [
   { name: "Juminahan", id: "24" },
   { name: "Tungkak", id: "29" },
 ] as const;
-
-const MANUAL_STATUS: Record<string, string> = { "22": "Tidak Beroperasi" };
 
 const COMPONENTS = [
   { name: "Struktur atas", type: "tipe_sa", condition: "kondisi_sa" },
@@ -62,7 +60,7 @@ function normalize(feature: any, index: number): Bridge {
     kemantren: getText(p, "kemantren") || "Belum diisi",
     kelurahan: getText(p, "kelurahan") || "Belum diisi",
     tahun: getText(p, "tahun") || "Belum diisi",
-    status: MANUAL_STATUS[id] || getText(p, "status_op") || "Belum diisi",
+    status: getText(p, "status_op") || "Belum diisi",
     kondisi: getText(p, "kondisi") || "Belum diisi",
     kemantapan: getText(p, "kemantapan") || "Belum diisi",
     panjang: getNumber(p.panjang), lebar: getNumber(p.lebar), bentang: getNumber(p.bentang),
@@ -109,7 +107,7 @@ function DonutChart({ data, total }: { data: { label: string; count: number }[];
   return (
     <div className="st-donut-layout">
       <div className="st-donut" style={{ background: total ? `conic-gradient(${stops})` : "#e8eef4" }}>
-        <div><strong>{total}</strong><span>Jembatan</span></div>
+        <div><strong>{total}</strong></div>
       </div>
       <div className="st-donut-legend">
         {data.map(item => <div key={item.label}>
@@ -219,20 +217,22 @@ export default function StatistikaPage() {
       <Header />
       <main className="statistika-main">
         <header className="st-hero">
-          <div>
-            <div className="st-eyebrow"><span /> LINTAS / BRIDGE INTELLIGENCE</div>
-            <h1>Statistik <em>Jembatan.</em></h1>
-            <p>Ringkasan inventarisasi, kondisi konstruksi, operasional, dan cakupan model digital jembatan Kota Yogyakarta.</p>
-          </div>
-          <div className="st-hero-side">
-            <span className="st-live"><i />{loading ? "Memuat GeoJSON" : `${filtered.length} aset dianalisis`}</span>
-            <small>{updated ? `Diperbarui ${updated}` : "DATA INVENTARISASI LINTAS"}</small>
-          </div>
-        </header>
+  <div className="st-hero-side">
+    <span className="st-live">
+      <i />
+      {loading ? "Memuat Data" : `${filtered.length} Jembatan Terintegrasi`}
+    </span>
+
+    <small className="st-updated">
+      <span className="st-updated-icon">◷</span>
+      {updated ? `Diperbarui ${updated}` : "Menunggu pembaruan data"}
+    </small>
+  </div>
+</header>
 
         <section className="st-filter-panel">
           <div className="st-filter-title">
-            <div><strong>Filter data</strong><span>Filter berlaku untuk seluruh tab</span></div>
+            <div><strong>Filter data</strong></div>
             <button className="st-text-button" onClick={resetFilters} type="button">Reset filter</button>
           </div>
           <div className="st-filter-controls">
@@ -257,65 +257,184 @@ export default function StatistikaPage() {
           </button>)}
         </nav>
 
-        {activeTab === "overview" && <section className="st-tab-content">
-          <div className="st-kpis">
-            <article className="st-kpi st-kpi-primary"><span>Total aset jembatan</span><strong>{loading ? "…" : filtered.length}</strong><small>Record inventarisasi</small></article>
-            <article className="st-kpi"><span>Kemantapan mantap</span><strong>{loading ? "…" : `${fmt(pct(mantap, filtered.length))}%`}</strong><small>{mantap} dari {filtered.length} aset</small></article>
-            <article className="st-kpi"><span>Tidak beroperasi</span><strong>{loading ? "…" : notOperating}</strong><small>{fmt(pct(notOperating, filtered.length))}% dari aset</small></article>
-            <article className="st-kpi st-kpi-yellow"><span>Model 3D terdaftar</span><strong>{MODEL_3D.length}</strong><small>{matchedModelCount} nama cocok dengan GeoJSON</small></article>
+        {activeTab === "overview" && <section className="st-tab-content st-executive-overview">
+          <div className="st-exec-kpis">
+            <article className="st-exec-card st-exec-total">
+              <span>Total Jembatan</span>
+              <strong>{loading ? "…" : filtered.length}</strong>
+              <small>Jembatan berdasarkan filter data</small>
+            </article>
+            <article className="st-exec-card st-exec-risk">
+              <span>Perlu Peninjauan</span>
+              <strong>{loading ? "…" : attention.length}</strong>
+              <small>Jembatan berstatus kritis & rusak berat</small>
+            </article>
+            <article className="st-exec-card st-exec-stable">
+              <span>Jembatan Berkondisi Mantap</span>
+              <strong>{loading ? "…" : `${fmt(pct(mantap, filtered.length))}%`}</strong>
+              <small>{mantap} dari {filtered.length} jembatan</small>
+            </article>
+            <article className="st-exec-card st-exec-spatial">
+              <span>Jembatan 2D Terpetakan</span>
+              <strong>{loading ? "…" : `${fmt(pct(mapped, filtered.length), 0)}%`}</strong>
+              <small>{mapped} dari {filtered.length} jembatan</small>
+            </article>
+            <article className="st-exec-card st-exec-model">
+              <span>Jembatan 3D Tervisualisasi</span>
+              <strong>{loading ? "…" : modelInFilter}</strong>
+              <small>Dari {MODEL_3D.length} model terdaftar</small>
+            </article>
           </div>
 
-          <div className="st-overview-grid">
-            <article className="st-panel">
-              <div className="st-panel-heading"><div><span className="st-panel-kicker">DISTRIBUSI KONDISI</span><h2>Kondisi umum jembatan</h2></div><span className="st-panel-number">{filtered.length} aset</span></div>
-              <DonutChart data={conditions} total={filtered.length} />
-            </article>
-            <article className="st-panel">
-              <div className="st-panel-heading"><div><span className="st-panel-kicker">DISTRIBUSI WILAYAH</span><h2>Inventarisasi per Kemantren</h2></div><span className="st-panel-number">{regions.length} wilayah</span></div>
-              <div className="st-region-list">
-                {regions.map((item, index) => <div key={item.label}><span className="st-region-rank">{String(index + 1).padStart(2, "0")}</span><strong>{item.label}</strong><span>{item.count} jembatan</span><b>{fmt(pct(item.count, filtered.length))}%</b></div>)}
-                {!regions.length && <p className="st-empty-inline">Belum ada data wilayah.</p>}
+          <div className="st-exec-grid">
+            <article className="st-panel st-exec-condition-panel">
+              <div className="st-panel-heading">
+                <div><span className="st-panel-kicker">KONDISI JEMBATAN</span></div>
+                <span className="st-panel-number">{filtered.length} jembatan</span>
               </div>
-              <p className="st-footnote">Jumlah aset per wilayah menunjukkan distribusi inventarisasi, bukan tingkat risiko wilayah.</p>
+              <DonutChart data={conditions} total={filtered.length} />
+              <div className="st-exec-condition-summary">
+                <span><i className="is-risk" />Rusak berat + kritis</span>
+                <strong>{conditions.filter(x => ["Rusak Berat", "Kritis"].includes(x.label)).reduce((sum, x) => sum + x.count, 0)} jembatan</strong>
+              </div>
+            </article>
+
+            <article className="st-panel st-exec-region-panel">
+              <div className="st-panel-heading">
+                <div><span className="st-panel-kicker">DISTRIBUSI JEMBATAN</span></div>
+                <span className="st-panel-number">{regions.length} wilayah</span>
+              </div>
+
+<div className="st-exec-region-list">
+  {regions.map((item, index) => (
+    <div className="st-exec-region-row" key={item.label}>
+      <div className="st-exec-region-meta">
+        <span>{String(index + 1).padStart(2, "0")}</span>
+        <strong>{item.label}</strong>
+        <b>
+          {item.count} jembatan{" "}
+          <em>{fmt(pct(item.count, filtered.length), 1)}%</em>
+        </b>
+      </div>
+      <div className="st-exec-region-track">
+        <i style={{ width: `${pct(item.count, filtered.length)}%` }} />
+      </div>
+    </div>
+  ))}
+  {!regions.length && (
+    <p className="st-empty-inline">Belum ada data wilayah.</p>
+  )}
+</div>
+
+            </article>
+
+            <article className="st-panel st-exec-attention-panel">
+              <div className="st-panel-heading">
+                <div><span className="st-panel-kicker">TINDAK LANJUT JEMBATAN</span></div>
+                <span className="st-panel-number st-exec-alert-number">{attention.length} jembatan</span>
+              </div>
+<div className="st-exec-attention-list">
+  {attention.map(b => (
+    <div key={b.id}>
+      <span className="st-exec-alert-dot" />
+      <div>
+        <strong>{b.nama}</strong>
+        <small>{b.kemantren} · {b.kondisi}</small>
+      </div>
+      <em>
+        {b.status.toLowerCase() === "tidak beroperasi"
+          ? "Tidak beroperasi"
+          : b.kondisi}
+      </em>
+    </div>
+  ))}
+
+  {!attention.length && (
+    <p className="st-empty-inline">
+      Tidak ada jembatan yang memenuhi indikator perhatian pada filter ini.
+    </p>
+  )}
+</div>
             </article>
           </div>
-          <div className="st-summary-strip">
-            <div><span>Beroperasi</span><strong>{operating}</strong></div><div><span>Tidak beroperasi</span><strong>{notOperating}</strong></div><div><span>Koordinat tersedia</span><strong>{mapped}/{filtered.length}</strong></div><div><span>Perlu ditinjau</span><strong>{attention.length}</strong></div>
-          </div>
+
         </section>}
 
         {activeTab === "structure" && <section className="st-tab-content">
-          <div className="st-tab-intro"><span className="st-index">02 / CONDITION & STRUCTURE</span><h2>Kondisi operasional dan komponen</h2><p>Ringkasan status aset serta kelengkapan atribut kondisi komponen konstruksi.</p></div>
           <div className="st-two-column">
+
+<article className="st-panel st-operational-panel">
+  <div className="st-panel-heading">
+    <div>
+      <span className="st-panel-kicker">STATUS OPERASIONAL</span>
+      <h2>Status jembatan</h2>
+    </div>
+    <span className="st-panel-number">
+      {filtered.length} jembatan
+    </span>
+  </div>
+
+  <div className="st-status-cards">
+    <div>
+      <strong>{operating}</strong>
+      <span>Beroperasi</span>
+      <small>{fmt(pct(operating, filtered.length), 1)}% dari total</small>
+    </div>
+
+    <div className="is-warning">
+      <strong>{notOperating}</strong>
+      <span>Tidak beroperasi</span>
+      <small>{fmt(pct(notOperating, filtered.length), 1)}% dari total</small>
+    </div>
+  </div>
+
+  <div
+    className="st-stacked-track"
+    role="img"
+    aria-label={`${operating} jembatan beroperasi dan ${notOperating} tidak beroperasi`}
+  >
+    <i style={{ width: `${pct(operating, filtered.length)}%` }} />
+    <b style={{ width: `${pct(notOperating, filtered.length)}%` }} />
+  </div>
+
+  <div className="st-operational-legend">
+    <span><i className="is-operating" />Beroperasi</span>
+    <span><i className="is-not-operating" />Tidak beroperasi</span>
+  </div>
+
+  <div className="st-operational-summary">
+    <span>Ringkasan operasional</span>
+    <strong>
+      {operating} dari {filtered.length} jembatan beroperasi
+    </strong>
+    <p>
+      {notOperating > 0
+        ? `${notOperating} jembatan tercatat tidak beroperasi dan memerlukan perhatian.`
+        : "Seluruh jembatan dalam filter tercatat beroperasi."}
+    </p>
+  </div>
+</article>
+
             <article className="st-panel">
-              <div className="st-panel-heading"><div><span className="st-panel-kicker">STATUS OPERASIONAL</span><h2>Status jembatan</h2></div></div>
-              <div className="st-status-cards"><div><strong>{operating}</strong><span>Beroperasi</span></div><div className="is-warning"><strong>{notOperating}</strong><span>Tidak beroperasi</span></div></div>
-              <div className="st-stacked-track"><i style={{ width: `${pct(operating, filtered.length)}%` }} /><b style={{ width: `${pct(notOperating, filtered.length)}%` }} /></div>
-              <p className="st-footnote">Status Jembatan Kewek menggunakan override manual. Status aset lainnya mengikuti atribut <code>status_op</code> pada GeoJSON.</p>
-              <div className="st-status-list">{groupData(filtered.map(b => b.status)).map(x => <div key={x.label}><span>{x.label}</span><strong>{x.count}</strong></div>)}</div>
-            </article>
-            <article className="st-panel">
-              <div className="st-panel-heading"><div><span className="st-panel-kicker">INDIKATOR PERHATIAN</span><h2>Aset yang perlu ditinjau</h2></div><span className="st-panel-number">{attention.length} aset</span></div>
-              {attention.length ? <div className="st-attention-list">{attention.map(b => <div key={b.id}><strong>{b.nama}</strong><span>{b.kemantren}</span><em>{b.kondisi}</em></div>)}</div> : <p className="st-empty-inline">Tidak ada aset yang memenuhi indikator pada filter ini.</p>}
-              <p className="st-footnote">Penyaringan statistik, bukan rekomendasi teknis penanganan atau hasil inspeksi keselamatan jembatan.</p>
+              <div className="st-panel-heading"><div><span className="st-panel-kicker">INDIKATOR PERHATIAN</span><h2>Jembatan yang perlu ditinjau</h2></div><span className="st-panel-number">{attention.length} jembatan</span></div>
+              {attention.length ? <div className="st-attention-list">{attention.map(b => <div key={b.id}><strong>{b.nama}</strong><span>{b.kemantren}</span><em>{b.kondisi}</em></div>)}</div> : <p className="st-empty-inline">Tidak ada jembatan yang memenuhi indikator pada filter ini.</p>}
             </article>
           </div>
           <article className="st-panel st-table-panel">
-            <div className="st-panel-heading"><div><span className="st-panel-kicker">KONDISI KOMPONEN</span><h2>Rekap kondisi konstruksi</h2></div><span className="st-panel-number">{filtered.length} aset</span></div>
-            <div className="st-table-wrap"><table className="st-table"><thead><tr><th>Komponen</th><th>Baik (0)</th><th>Kode 1</th><th>Kode 2</th><th>Terisi</th><th>Kosong</th><th>Kelengkapan</th></tr></thead><tbody>
+            <div className="st-panel-heading"><div><span className="st-panel-kicker">KONDISI KOMPONEN</span><h2>Rekap kondisi konstruksi</h2></div><span className="st-panel-number">{filtered.length} jembatan</span></div>
+            <div className="st-table-wrap"><table className="st-table"><thead><tr><th>Komponen</th><th>Kode 0</th><th>Kode 1</th><th>Kode 2</th><th>Terisi</th><th>Kosong</th><th>Kelengkapan</th></tr></thead><tbody>
               {componentStats.map(item => <tr key={item.name}><td><strong>{item.name}</strong></td><td>{item.good}</td><td>{item.code1}</td><td>{item.code2}</td><td>{item.filled}</td><td>{item.missing}</td><td><div className="st-completion"><span><i style={{ width: `${pct(item.filled, filtered.length)}%` }} /></span>{fmt(pct(item.filled, filtered.length), 0)}%</div></td></tr>)}
             </tbody></table></div>
-            <p className="st-footnote">Kode 0 ditampilkan sebagai Baik sesuai pemetaan saat ini. Kode 1 dan 2 belum diberi label kondisi karena kamus interpretasinya belum dikonfirmasi. Nilai kosong tidak dihitung sebagai kondisi.</p>
+            <p className="st-footnote">
+  Rekap ditampilkan berdasarkan kode kondisi yang tersimpan pada data inventaris.
+  Interpretasi kode 0, 1, dan 2 perlu mengikuti kamus data resmi.
+  Nilai kosong tidak dihitung sebagai kondisi.
+</p>
           </article>
         </section>}
 
         {activeTab === "spatial" && <section className="st-tab-content">
-          <div className="st-tab-intro"><span className="st-index">03 / SPATIAL & DIGITAL TWIN</span><h2>Cakupan geospasial dan model 3D</h2><p>Ringkasan koordinat, dimensi inventarisasi, serta pencocokan daftar model 3D dengan data GeoJSON.</p></div>
-          <div className="st-kpis st-kpis-three">
-            <article className="st-kpi st-kpi-primary"><span>Koordinat tersedia</span><strong>{mapped}/{filtered.length}</strong><small>{fmt(pct(mapped, filtered.length))}% memiliki longitude & latitude</small></article>
-            <article className="st-kpi"><span>Model 3D terdaftar</span><strong>{MODEL_3D.length}</strong><small>Daftar model yang dikonfigurasi</small></article>
-            <article className="st-kpi st-kpi-yellow"><span>Terhubung ke GeoJSON</span><strong>{modelInFilter}</strong><small>{matchedModelCount} cocok pada seluruh data</small></article>
-          </div>
+
           <div className="st-two-column st-spatial-grid">
             <article className="st-panel">
               <div className="st-panel-heading"><div><span className="st-panel-kicker">DIMENSI INVENTARISASI</span><h2>Karakteristik dimensi jembatan</h2></div></div>
@@ -326,19 +445,19 @@ export default function StatistikaPage() {
               </div>
             </article>
             <article className="st-panel">
-              <div className="st-panel-heading"><div><span className="st-panel-kicker">DAFTAR MODEL 3D</span><h2>Pencocokan model dengan GeoJSON</h2></div><span className="st-panel-number">{MODEL_3D.length} model</span></div>
+              <div className="st-panel-heading"><div><span className="st-panel-kicker">DAFTAR MODEL 3D</span><h2>Pencocokan model</h2></div><span className="st-panel-number">{MODEL_3D.length} model</span></div>
               <div className="st-model-list">{MODEL_3D.map((item, index) => {
                 const matched = item.id !== null && bridges.some(b => b.id === item.id);
                 const bridge = bridges.find(b => b.id === item.id);
                 return <div key={item.name}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item.name}</strong><small>{bridge?.nama ?? "Belum cocok dengan GeoJSON"}</small><em className={matched ? "is-matched" : "is-pending"}>{matched ? "Terhubung" : "Perlu cocok"}</em></div>;
               })}</div>
-              <p className="st-footnote">Daftar ini mengikuti konfigurasi model 3D pada halaman statistik. Model tanpa ID pasangan tidak dihitung sebagai aset yang telah terhubung.</p>
+              <p className="st-footnote">Daftar ini mengikuti konfigurasi model 3D pada halaman statistik. Model tanpa ID pasangan tidak dihitung sebagai jembatan yang telah terhubung.</p>
             </article>
           </div>
         </section>}
 
         {activeTab === "inventory" && <section className="st-tab-content">
-          <div className="st-tab-intro"><span className="st-index">04 / ASSET REGISTER</span><h2>Inventarisasi jembatan</h2><p>Cari nama jembatan atau wilayah, lalu urutkan data sesuai kebutuhan.</p></div>
+        
           <article className="st-panel st-register-panel">
             <div className="st-register-toolbar">
               <label className="st-search"><span>⌕</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Cari nama jembatan, kelurahan, atau Kemantren..." /></label>
@@ -348,11 +467,11 @@ export default function StatistikaPage() {
               {sortedBridges.map(b => <tr key={b.id}><td><strong>{b.nama}</strong><small>ID {b.id}</small></td><td>{b.kemantren}</td><td>{b.kelurahan}</td><td><span className="st-condition-pill" data-condition={b.kondisi}>{b.kondisi}</span></td><td>{b.status}</td><td>{b.kemantapan}</td><td>{fmt(b.panjang)} m</td><td><span className={`st-model-pill ${modelIds.has(b.id as never) ? "is-matched" : "is-pending"}`}>{modelIds.has(b.id as never) ? "Tersedia" : "—"}</span></td></tr>)}
               {!sortedBridges.length && <tr><td colSpan={8} className="st-no-data">Tidak ada data yang sesuai dengan filter.</td></tr>}
             </tbody></table></div>
-            <div className="st-register-footer">Menampilkan {sortedBridges.length} dari {bridges.length} aset GeoJSON</div>
+            <div className="st-register-footer">Menampilkan {sortedBridges.length} dari {bridges.length} jembatan</div>
           </article>
         </section>}
 
-        <footer className="st-footer"><span>{updated ? `Terakhir diperbarui ${updated}` : "Menunggu data"}</span><span>Sumber: GeoJSON Inventarisasi LINTAS · Cloudflare R2</span></footer>
+        <footer className="st-footer"><span>{updated ? `Terakhir diperbarui ${updated}` : "Menunggu data"}</span><span>Sumber: Inventarisasi LINTAS</span></footer>
       </main>
     </div>
   );

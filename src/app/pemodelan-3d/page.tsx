@@ -2,10 +2,7 @@
 "use client";
 
 import Header from "@/components/Header";
-import {
-  bridges,
-  getBridgeConditionLabel,
-} from "@/data/bridges";
+import { bridges } from "@/data/bridges";
 import type { BridgeData } from "@/data/bridges/types";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -191,44 +188,6 @@ export default function Pemodelan3DPage() {
     ).sort();
   }, []);
 
-  const statistics = useMemo(() => {
-    const values = bridges.map((bridge) => ({
-      bridge,
-      latest: getLatestCondition(bridge),
-    }));
-
-    const good = values.filter(
-      ({ latest }) => latest?.value === 0
-    ).length;
-
-    const damaged = values.filter(
-      ({ latest }) =>
-        latest?.value !== null &&
-        latest?.value !== undefined &&
-        latest.value >= 1 &&
-        latest.value <= 3
-    ).length;
-
-    const critical = values.filter(
-      ({ latest }) =>
-        latest?.value !== null &&
-        latest?.value !== undefined &&
-        latest.value >= 4
-    ).length;
-
-    const unavailable = values.filter(
-      ({ latest }) => !latest
-    ).length;
-
-    return {
-      total: bridges.length,
-      good,
-      damaged,
-      critical,
-      unavailable,
-    };
-  }, []);
-
   const filteredBridges = useMemo(() => {
     const keyword = search.trim().toLowerCase();
 
@@ -272,294 +231,143 @@ export default function Pemodelan3DPage() {
     setConditionFilter("all");
   };
 
-  return (
-    <>
-      <Header />
 
-      <main className="lintas-directory">
-        <section className="directory-hero">
-          <div className="directory-hero-background" />
+return (
+  <>
+    <Header />
 
-          <div className="directory-container directory-hero-content">
-            <div className="hero-eyebrow">
-              <span className="hero-live-dot" />
-              LAYANAN INFORMASI JEMBATAN KOTA YOGYAKARTA
+    <main className="lintas-directory">
+      <div className="directory-container">
+        <section className="directory-section" id="direktori">
+          <div className="directory-heading">
+            <div>
+            </div>
+          </div>
+
+          <div className="directory-toolbar">
+            <div className="search-box">
+              <span className="search-icon">⌕</span>
+              <input
+                type="search"
+                placeholder="Cari nama jembatan, ruas jalan, atau lokasi..."
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  aria-label="Hapus pencarian"
+                >
+                  ×
+                </button>
+              )}
             </div>
 
-            <div className="hero-main">
-              <div className="hero-text">
-                <h1>
-                  3D Visualization <br />
-                  <span>Infrastruktur Jembatan</span>
-                </h1>
+            <div className="filter-control">
+              <select
+                id="district-filter"
+                value={districtFilter}
+                onChange={(event) =>
+                  setDistrictFilter(event.target.value)
+                }
+              >
+                <option value="all">Semua Kecamatan</option>
+                {districts.map((district) => (
+                  <option key={district} value={district}>
+                    {district}
+                  </option>
+                ))}
+              </select>
+            </div>
 
+            <div className="filter-control">
+              <select
+                id="condition-filter"
+                value={conditionFilter}
+                onChange={(event) =>
+                  setConditionFilter(
+                    event.target.value as ConditionFilter
+                  )
+                }
+              >
+                <option value="all">Semua Kondisi</option>
+                <option value="good">Baik</option>
+                <option value="damaged">Rusak Ringan–Berat</option>
+                <option value="critical">Kritis / Runtuh</option>
+              </select>
+            </div>
+
+            <button
+              className="reset-filter"
+              type="button"
+              onClick={resetFilters}
+            >
+              ↺ Reset
+            </button>
+          </div>
+
+          <div className="directory-results">
+            {filteredBridges.length > 0 ? (
+              <div className="bridge-directory-grid">
+                {filteredBridges.map((bridge) => (
+                  <BridgeCard
+                    key={bridge.slug}
+                    bridge={bridge}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="directory-empty">
+                <div>⌕</div>
+                <h3>Jembatan tidak ditemukan</h3>
                 <p>
-                  Platform informasi dan visualisasi infrastruktur
-                  jembatan berbasis data spasial dan model tiga dimensi
-                  untuk mendukung pemantauan kondisi serta pengelolaan
-                  aset infrastruktur.
+                  Coba gunakan kata kunci atau filter yang berbeda.
                 </p>
-
-                <div className="hero-actions">
-                  <a href="#direktori" className="hero-primary-button">
-                    Jelajahi Jembatan
-                    <span>↓</span>
-                  </a>
-
-                  <div className="hero-data-label">
-                    <span className="hero-data-icon">◈</span>
-                    <span>
-                      <strong>Spatial Data Platform</strong>
-                      <small>3D Visualization & Asset Information</small>
-                    </span>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                >
+                  Tampilkan Semua Jembatan
+                </button>
               </div>
-
-              <div className="hero-visual">
-                <div className="hero-visual-frame">
-                  <div className="hero-visual-grid" />
-
-                  <div className="hero-visual-orbit orbit-one" />
-                  <div className="hero-visual-orbit orbit-two" />
-
-                  <div className="hero-visual-center">
-                    <span className="hero-visual-symbol">⌘</span>
-                    <strong>LINTAS</strong>
-                    <small>DIGITAL INFRASTRUCTURE</small>
-                  </div>
-
-                  <div className="hero-floating-tag tag-top">
-                    <span className="floating-dot" />
-                    SPATIAL INFORMATION
-                  </div>
-
-                  <div className="hero-floating-tag tag-bottom">
-                    <span>3D</span>
-                    VISUALIZATION
-                  </div>
-
-                  <div className="hero-coordinate-label">
-                    YOGYAKARTA · INDONESIA
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="hero-bottom">
-              <span>INTEGRATED BRIDGE INFORMATION SYSTEM</span>
-              <span>EXPLORE · MONITOR · ANALYZE</span>
-            </div>
+            )}
           </div>
         </section>
 
-        <div className="directory-container">
-          <section className="statistics-section">
-            <div className="statistics-heading">
-              <div>
-                <span className="section-eyebrow">
-                  INFRASTRUCTURE OVERVIEW
-                </span>
-                <h2>Ringkasan Data Jembatan</h2>
-              </div>
+        <section className="directory-information">
+          <div className="information-icon">◈</div>
+          <div>
+            <strong>Informasi Infrastruktur Terintegrasi</strong>
+            <p>
+              Setiap aset jembatan memiliki halaman informasi
+              tersendiri yang mengintegrasikan profil aset, data
+              kondisi, dokumentasi lapangan, dokumen teknis, serta
+              visualisasi model tiga dimensi.
+            </p>
+          </div>
+        </section>
 
-              <span className="statistics-period">
-                DATA TERSEDIA DALAM SISTEM
-              </span>
-            </div>
-
-            <div className="statistics-grid">
-              <div className="stat-card stat-total">
-                <div className="stat-icon">▦</div>
-                <div className="stat-content">
-                  <span>Total Jembatan</span>
-                  <strong>{statistics.total}</strong>
-                  <small>Aset terdaftar</small>
-                </div>
-              </div>
-
-              <div className="stat-card">
-                <div className="stat-icon stat-green">✓</div>
-                <div className="stat-content">
-                  <span>Kondisi Baik</span>
-                  <strong>{statistics.good}</strong>
-                  <small>Skor kondisi 0</small>
-                </div>
-              </div>
-
-              <div className="stat-card">
-                <div className="stat-icon stat-orange">◈</div>
-                <div className="stat-content">
-                  <span>Perlu Penanganan</span>
-                  <strong>{statistics.damaged}</strong>
-                  <small>Rusak ringan hingga berat</small>
-                </div>
-              </div>
-
-              <div className="stat-card">
-                <div className="stat-icon stat-red">!</div>
-                <div className="stat-content">
-                  <span>Kritis / Runtuh</span>
-                  <strong>{statistics.critical}</strong>
-                  <small>Skor kondisi 4–5</small>
-                </div>
-              </div>
-
-              <div className="stat-card">
-                <div className="stat-icon stat-gray">—</div>
-                <div className="stat-content">
-                  <span>Belum Ada Data</span>
-                  <strong>{statistics.unavailable}</strong>
-                  <small>Riwayat kondisi kosong</small>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="directory-section" id="direktori">
-            <div className="directory-heading">
-              <div>
-                <span className="section-eyebrow">
-                  BRIDGE ASSET DIRECTORY
-                </span>
-                <h2>Direktori Jembatan</h2>
-                <p>
-                  Pilih jembatan untuk melihat informasi teknis,
-                  riwayat kondisi, dokumentasi, dan model 3D.
-                </p>
-              </div>
-
-              <div className="directory-total">
-                <strong>{filteredBridges.length}</strong>
-                <span>dari {bridges.length} jembatan</span>
-              </div>
-            </div>
-
-            <div className="directory-toolbar">
-              <div className="search-box">
-                <span className="search-icon">⌕</span>
-                <input
-                  type="search"
-                  placeholder="Cari nama jembatan, ruas jalan, atau lokasi..."
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                />
-
-                {search && (
-                  <button
-                    type="button"
-                    onClick={() => setSearch("")}
-                    aria-label="Hapus pencarian"
-                  >
-                    ×
-                  </button>
-                )}
-              </div>
-
-              <div className="filter-control">
-                <label htmlFor="district-filter">Kecamatan</label>
-                <select
-                  id="district-filter"
-                  value={districtFilter}
-                  onChange={(event) =>
-                    setDistrictFilter(event.target.value)
-                  }
-                >
-                  <option value="all">Semua Kecamatan</option>
-                  {districts.map((district) => (
-                    <option key={district} value={district}>
-                      {district}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="filter-control">
-                <label htmlFor="condition-filter">Kondisi</label>
-                <select
-                  id="condition-filter"
-                  value={conditionFilter}
-                  onChange={(event) =>
-                    setConditionFilter(
-                      event.target.value as ConditionFilter
-                    )
-                  }
-                >
-                  <option value="all">Semua Kondisi</option>
-                  <option value="good">Baik</option>
-                  <option value="damaged">Rusak Ringan–Berat</option>
-                  <option value="critical">Kritis / Runtuh</option>
-                </select>
-              </div>
-
-              <button
-                className="reset-filter"
-                type="button"
-                onClick={resetFilters}
-              >
-                ↺ Reset
-              </button>
-            </div>
-
-            <div className="directory-results">
-              {filteredBridges.length > 0 ? (
-                <div className="bridge-directory-grid">
-                  {filteredBridges.map((bridge) => (
-                    <BridgeCard
-                      key={bridge.slug}
-                      bridge={bridge}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div className="directory-empty">
-                  <div>⌕</div>
-                  <h3>Jembatan tidak ditemukan</h3>
-                  <p>
-                    Coba gunakan kata kunci atau filter yang berbeda.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={resetFilters}
-                  >
-                    Tampilkan Semua Jembatan
-                  </button>
-                </div>
-              )}
-            </div>
-          </section>
-
-          <section className="directory-information">
-            <div className="information-icon">◈</div>
-            <div>
-              <strong>Informasi Infrastruktur Terintegrasi</strong>
-              <p>
-                Setiap aset jembatan memiliki halaman informasi
-                tersendiri yang mengintegrasikan profil aset, data
-                kondisi, dokumentasi lapangan, dokumen teknis, serta
-                visualisasi model tiga dimensi.
-              </p>
-            </div>
-          </section>
-
-          <footer className="directory-footer">
-            <div>
-              <strong>LINTAS</strong>
-              <span>
-                Layanan Informasi Jembatan Kota Yogyakarta
-              </span>
-            </div>
-
+        <footer className="directory-footer">
+          <div>
+            <strong>LINTAS</strong>
             <span>
-              DIGITAL INFRASTRUCTURE INFORMATION PLATFORM
+              Layanan Informasi Jembatan Kota Yogyakarta
             </span>
-          </footer>
-        </div>
-      </main>
+          </div>
 
-      <DirectoryStyles />
-    </>
-  );
+          <span>
+            DIGITAL INFRASTRUCTURE INFORMATION PLATFORM
+          </span>
+        </footer>
+      </div>
+    </main>
+
+    <DirectoryStyles />
+  </>
+);
+
 }
 
 function DirectoryStyles() {
@@ -991,7 +799,7 @@ function DirectoryStyles() {
       }
 
       .directory-section {
-        padding-top: 48px;
+        padding-top: 75px;
         scroll-margin-top: 90px;
       }
 

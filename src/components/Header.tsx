@@ -164,11 +164,7 @@ export default function Header() {
               </span>
 
               <span className="lintas-brand-subtitle">
-                Layanan Informasi Jembatan
-              </span>
-
-              <span className="lintas-brand-agency">
-                Kota Yogyakarta
+                Layanan Informasi Jembatan Kota Yogyakarta
               </span>
             </div>
           </Link>

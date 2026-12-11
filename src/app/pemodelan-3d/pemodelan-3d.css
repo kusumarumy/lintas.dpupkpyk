@@ -671,3 +671,82 @@
     display: none;
   }
 }
+
+.lintas-directory {
+  min-height: calc(100vh - 70px);
+  padding-top: 175px;
+  padding-bottom: 20px;
+  background: #edf3f8;
+  color: #183b59;
+  font-family: inherit;
+}
+
+.directory-container {
+  width: min(1440px, calc(100% - 56px));
+  margin: 0 auto;
+}
+
+/* JUDUL HALAMAN */
+.directory-section {
+  padding-top: 12px;
+  scroll-margin-top: 100px;
+}
+
+.directory-heading {
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.directory-heading h2 {
+  margin: 7px 0 0;
+  color: #0b365b;
+  font-size: 27px;
+  font-weight: 850;
+  letter-spacing: -0.7px;
+}
+
+.directory-heading p {
+  max-width: 750px;
+  margin: 8px 0 0;
+  color: #687f94;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.section-eyebrow {
+  color: #71869a;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+}
+
+.directory-total strong {
+  color: #0b365b;
+}
+
+/* FILTER */
+.directory-toolbar {
+  background: #ffffff;
+  border: 1px solid #dce5ed;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(11, 54, 91, 0.035);
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .lintas-directory {
+    padding-top: 78px;
+  }
+
+  .directory-container {
+    width: calc(100% - 28px);
+  }
+
+  .directory-section {
+    padding-top: 8px;
+  }
+
+  .directory-heading h2 {
+    font-size: 23px;
+  }
+}
