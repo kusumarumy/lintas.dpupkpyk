@@ -49,7 +49,7 @@ export interface BridgeData {
     longitude: number;
     latitudeText: string;
     longitudeText: string;
-    yearBuilt: number | null;
+    yearBuilt: number | string;
     operationalStatus: string;
     riverValue: number | null;
     riverCondition: string;
