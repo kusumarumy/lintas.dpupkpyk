@@ -108,9 +108,9 @@ export const tungkak: BridgeData = {
 
   model: {
     terrainAssetId: 6247607,
-    mainAssetId: 6204253,
-    areaAssetId: 6252495,
-    riverAssetId: 6252491,
+    mainAssetId: 6253340,
+    areaAssetId: 6253360,
+    riverAssetId: 6253369,
   },
 
   photos: [
