@@ -63,7 +63,7 @@ export const tungkak: BridgeData = {
     condition: "Rusak Sedang",
     stability: "Mantap",
     handlingPlan: "Memerlukan Perbaikan Berkala",
-    construction: "Rangka Baja",
+    construction: "Struktur Baja Komposit",
     damage: ["Struktur Baja Mulai Terjadi Korosi"],
     recommendations: ["Pengecatan Ulang Struktur Baja"],
   },
