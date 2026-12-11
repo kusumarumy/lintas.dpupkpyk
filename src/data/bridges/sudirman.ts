@@ -4,13 +4,13 @@ import { r2Asset } from "@/lib/assets";
 export const sudirman: BridgeData = {
   id: null,
   slug: "sudirman",
-  name: "Jembatan Sudirman",
+  name: "Jembatan Jendral Sudirman",
 
   identity: {
-    roadNumber: "N_2051",
-    roadName: "Jalan Kol. Sugiyono",
-    village: "Keparakan",
-    district: "Mergangsan",
+    roadNumber: "N_1105",
+    roadName: "Jalan Jend. Sudirman",
+    village: "Cokrodiningratan",
+    district: "Jetis",
     city: "Kota Yogyakarta",
 
     // Titik tengah bounding envelope CityGML
@@ -20,15 +20,15 @@ export const sudirman: BridgeData = {
     latitudeText: `7°48'55.97" LS`,
     longitudeText: `110°22'28.78" BT`,
 
-    yearBuilt: 1981,
+    yearBuilt: "1958 & 2002",
     operationalStatus: "Beroperasi",
     riverValue: 1,
     riverCondition: "Baik",
   },
 
   dimensions: {
-    length: 29,
-    width: 15.3,
+    length: 72,
+    width: 22.15,
     spans: 1,
   },
 
@@ -63,27 +63,27 @@ export const sudirman: BridgeData = {
     condition: "Rusak Sedang",
     stability: "Mantap",
     handlingPlan: "Memerlukan Perbaikan Berkala",
-    construction: "Rangka Baja",
-    damage: ["Struktur Baja Mulai Terjadi Korosi"],
-    recommendations: ["Pengecatan Ulang Struktur Baja"],
+    construction: "Balok Lengkung & Girder Prategang",
+    damage: ["Aspal Aus"],
+    recommendations: ["Pelapisan Ulang Aspal"],
   },
 
   components: {
     superstructure: [
       {
         name: "Struktur Atas",
-        type: "Struktur Baja Komposit",
-        value: 2,
+        type: "Balok Lengkung & Girder Prategang",
+        value: 0,
       },
       {
         name: "Sistem Lantai",
         type: "Aspal",
-        value: 1,
+        value: 2,
       },
       {
         name: "Perlengkapan (Sandaran, Railing, Pipa Cucuran)",
-        type: "Beton dan Pas. Bata",
-        value: 1,
+        type: "Beton",
+        value: 0,
       },
     ],
 
@@ -91,7 +91,7 @@ export const sudirman: BridgeData = {
       {
         name: "Abutmen/Pilar",
         type: "Beton Bertulang",
-        value: 2,
+        value: 0,
       },
       {
         name: "Pondasi",
@@ -108,40 +108,40 @@ export const sudirman: BridgeData = {
 
   model: {
     terrainAssetId: 6247607,
-    mainAssetId: 6204253,
-    areaAssetId: 6252495,
-    riverAssetId: 6252491,
+    mainAssetId: 6253438,
+    areaAssetId: 6251991,
+    riverAssetId: 6251900,
   },
 
   photos: [
     {
-    title: "Foto Jembatan Tungkak 1",
-    url: r2Asset("landscape/tungkak 1.JPG"),
+    title: "Foto Jembatan Sudirman 1",
+    url: r2Asset("landscape/sudirman 1.JPG"),
   },
     {
-    title: "Foto Jembatan Tungkak 2",
-    url: r2Asset("landscape/tungkak 2.jpeg"),
+    title: "Foto Jembatan Sudirman 2",
+    url: r2Asset("landscape/sudirman 2.jpeg"),
   },
     {
-    title: "Foto Jembatan Tungkak 3",
-    url: r2Asset("landscape/tungkak 3.jpeg"),
+    title: "Foto Jembatan Sudirman 3",
+    url: r2Asset("landscape/sudirman 3.jpeg"),
   },
     {
-    title: "Foto Jembatan Tungkak 4",
-    url: r2Asset("landscape/tungkak 4.jpeg"),
+    title: "Foto Jembatan Sudirman 4",
+    url: r2Asset("landscape/sudirman 4.jpeg"),
   },
   ],
 
   documents: [
     {
-      title: "Dokumen Teknis Jembatan Tungkak",
+      title: "Dokumen Teknis Jembatan Sudirman",
       type: "pdf",
-      url: r2Asset("Jembatan Tungkak.pdf", "data"),
+      url: r2Asset("Jembatan Sudirman.pdf", "data"),
     },
     {
-      title: "Data DWG Jembatan Tungkak",
+      title: "Data DWG Jembatan Sudirman",
       type: "zip",
-      url: r2Asset("jembatan_tungkak.zip", "data"),
+      url: r2Asset("jembatan_sudirman.zip", "data"),
     },
   ],
 };
