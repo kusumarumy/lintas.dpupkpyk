@@ -20,10 +20,10 @@ export const tungkak: BridgeData = {
     latitudeText: `7°48'55.97" LS`,
     longitudeText: `110°22'28.78" BT`,
 
-    yearBuilt: 0,
-    operationalStatus: "-",
-    riverValue: 0,
-    riverCondition: "0",
+    yearBuilt: 1981,
+    operationalStatus: "Beroperasi",
+    riverValue: 1,
+    riverCondition: "Baik",
   },
 
   dimensions: {
@@ -34,28 +34,28 @@ export const tungkak: BridgeData = {
 
   history: [{
       year: 2020,
-      value: 3,
-      note: "Rusak Berat",
+      value: 2,
+      note: "Rusak Sedang",
     },
     {
       year: 2021,
-      value: 3,
-      note: "Rusak Berat",
+      value: 2,
+      note: "Rusak Sedang",
     },
     {
       year: 2022,
-      value: 3,
-      note: "Rusak Berat",
+      value: 2,
+      note: "Rusak Sedang",
     },
     {
       year: 2023,
-      value: 3,
-      note: "Rusak Berat",
+      value: 2,
+      note: "Rusak Sedang",
     },
     {
       year: 2024,
-      value: 3,
-      note: "Rusak Berat",
+      value: 2,
+      note: "Rusak Sedang",
     },],
 
   currentCondition: {
@@ -64,8 +64,8 @@ export const tungkak: BridgeData = {
     stability: "Mantap",
     handlingPlan: "Memerlukan Perbaikan Berkala",
     construction: "Rangka Baja",
-    damage: ["Cat Rangka Baja Secara Keseluruhan Sudah Mengelupas, Baja Penopang Lantai Jembatan Sudah Mengalami Krosi, Baja Tulangan Plat Lantai Sudah Terlihat dan Korosi"],
-    recommendations: ["Pengecatan Kembali Rangka Baja, Membongkar Lantai Jembatan, Memperbaiki Rangka Baja Penopang Lantai (Dibangun Sejak 184,  Secara Umur Jembatan Sudah 40 Tahun, Umur Jembatan Rata-Rata Diprediksi 50 Tahun)"],
+    damage: ["Struktur Baja Mulai Terjadi Korosi"],
+    recommendations: ["Pengecatan Ulang Struktur Baja"],
   },
 
   components: {
