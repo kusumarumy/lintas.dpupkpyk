@@ -1,7 +1,7 @@
 import type { BridgeData } from "./types";
 import { r2Asset } from "@/lib/assets";
 
-export const sardjito: BridgeData = {
+export const tungkak: BridgeData = {
   id: null,
   slug: "tungkak",
   name: "Jembatan Tungkak",
