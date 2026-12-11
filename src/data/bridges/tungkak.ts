@@ -112,33 +112,33 @@ export const tungkak: BridgeData = {
 
   photos: [
     {
-    title: "Foto Jembatan Sardjito 1",
-    url: r2Asset("landscape/sardjito.JPG"),
+    title: "Foto Jembatan Tungkak 1",
+    url: r2Asset("landscape/tungkak 1.JPG"),
   },
     {
-    title: "Foto Jembatan Sardjito 2",
-    url: r2Asset("landscape/sardjito 2.jpeg"),
+    title: "Foto Jembatan Tungkak 2",
+    url: r2Asset("landscape/tungkak 2.jpeg"),
   },
     {
-    title: "Foto Jembatan Sardjito 3",
-    url: r2Asset("landscape/sardjito 3.jpeg"),
+    title: "Foto Jembatan Tungkak 3",
+    url: r2Asset("landscape/tungkak 3.jpeg"),
   },
     {
-    title: "Foto Jembatan Sardjito 4",
-    url: r2Asset("landscape/sardjito4.jpeg"),
+    title: "Foto Jembatan Tungkak 4",
+    url: r2Asset("landscape/tungkak 4.jpeg"),
   },
   ],
 
   documents: [
     {
-      title: "Dokumen Teknis Jembatan Sardjito",
+      title: "Dokumen Teknis Jembatan Tungkak",
       type: "pdf",
-      url: r2Asset("Jembatan Sardjito.pdf", "data"),
+      url: r2Asset("Jembatan Tungkak.pdf", "data"),
     },
     {
-      title: "Data DWG Jembatan Sardjito",
+      title: "Data DWG Jembatan Tungkak",
       type: "zip",
-      url: r2Asset("jembatan_sardjito.zip", "data"),
+      url: r2Asset("jembatan_tungkak.zip", "data"),
     },
   ],
 };
