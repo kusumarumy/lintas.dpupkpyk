@@ -11,6 +11,7 @@ import { tamansariBaru } from "./tamansari-baru";
 import { serangan } from "./serangan";
 import { tungkak } from "./tungkak";
 import { sudirman } from "./sudirman";
+import { pingit } from "./pingit";
 
 export const bridges: BridgeData[] = [
   kewek,
@@ -24,6 +25,7 @@ export const bridges: BridgeData[] = [
   serangan,
   tungkak,
   sudirman,
+  pingit,
 ];
 
 export function getBridgeBySlug(slug: string) {
