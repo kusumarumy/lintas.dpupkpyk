@@ -9,6 +9,7 @@ import { winongUtara } from "./winong-utara";
 import { sardjito } from "./sardjito";
 import { tamansariBaru } from "./tamansari-baru";
 import { serangan } from "./serangan";
+import { tungkak } from "./tungkak";
 
 export const bridges: BridgeData[] = [
   kewek,
@@ -20,6 +21,7 @@ export const bridges: BridgeData[] = [
   sardjito,
   tamansariBaru,
   serangan,
+  tungkak,
 ];
 
 export function getBridgeBySlug(slug: string) {
