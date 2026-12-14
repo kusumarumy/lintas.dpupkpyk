@@ -1,6 +1,5 @@
 import type { BridgeData } from "./types";
 import { r2Asset } from "@/lib/assets";
-
 export const tungkak: BridgeData = {
   id: null,
   slug: "tungkak",
@@ -12,8 +11,6 @@ export const tungkak: BridgeData = {
     village: "Keparakan",
     district: "Mergangsan",
     city: "Kota Yogyakarta",
-
-    // Titik tengah bounding envelope CityGML
     latitude: -7.815547222222222,
     longitude: 110.37466111111111,
 
@@ -25,13 +22,11 @@ export const tungkak: BridgeData = {
     riverValue: 1,
     riverCondition: "Baik",
   },
-
   dimensions: {
     length: 29,
     width: 15.3,
     spans: 1,
   },
-
   history: [{
       year: 2020,
       value: 2,
@@ -57,7 +52,6 @@ export const tungkak: BridgeData = {
       value: 2,
       note: "Rusak Sedang",
     },],
-
   currentCondition: {
     score: 2,
     condition: "Rusak Sedang",
@@ -67,7 +61,6 @@ export const tungkak: BridgeData = {
     damage: ["Struktur Baja Mulai Terjadi Korosi"],
     recommendations: ["Pengecatan Ulang Struktur Baja"],
   },
-
   components: {
     superstructure: [
       {
@@ -86,7 +79,6 @@ export const tungkak: BridgeData = {
         value: 1,
       },
     ],
-
     substructure: [
       {
         name: "Abutmen/Pilar",
@@ -105,29 +97,32 @@ export const tungkak: BridgeData = {
       },
     ],
   },
-
   model: {
     terrainAssetId: 6247607,
     mainAssetId: 6253340,
     areaAssetId: 6253360,
     riverAssetId: 6253369,
   },
-
+  streetView: {
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!4v1797240646414!6m8!1m7!1sx3fusxLl2Hc1OPaX7F3CKw!2m2!1d-7.815590881419863!2d110.3748605146153!3f287.4973362694158!4f0.7893932649379138!5f0.7820865974627469",
+    mapillaryKey: "4958072444292363",
+  },
   photos: [
     {
-    title: "Foto Jembatan Tungkak 1",
+    title: "Foto Jembatan Tungkak Tampak Oblique",
     url: r2Asset("landscape/tungkak 1.JPG"),
   },
     {
-    title: "Foto Jembatan Tungkak 2",
+    title: "Foto Jembatan Tungkak Tampak Atas",
     url: r2Asset("landscape/tungkak 2.jpeg"),
   },
     {
-    title: "Foto Jembatan Tungkak 3",
+    title: "Foto Jembatan Tungkak Tampak Samping",
     url: r2Asset("landscape/tungkak 3.jpeg"),
   },
     {
-    title: "Foto Jembatan Tungkak 4",
+    title: "Foto Jembatan Tungkak Tampak Bawah",
     url: r2Asset("landscape/tungkak 4.jpeg"),
   },
   ],
@@ -143,5 +138,20 @@ export const tungkak: BridgeData = {
       type: "zip",
       url: r2Asset("jembatan_tungkak.zip", "data"),
     },
+    {
+    title: "Peta Topografi Situasi Jembatan Tungkak",
+    type: "pdf",
+    url: r2Asset("peta_topografi/Peta Topografi Situasi Jembatan Tungkak.pdf", "data"),
+  },
+    {
+    title: "Peta Kontur Jembatan Tungkak",
+    type: "pdf",
+    url: r2Asset("peta_kontur/Peta Kontur Jembatan Tungkak.pdf", "data"),
+  },
+  {
+    title: "Data Kontur Jembatan Tungkak",
+    type: "zip",
+    url: r2Asset("Kontur Tungkak.zip", "data"),
+  },
   ],
 };
