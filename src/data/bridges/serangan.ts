@@ -123,8 +123,8 @@ export const serangan: BridgeData = {
     url: r2Asset("landscape/serangan 3.jpeg"),
   },
     {
-    title: "Foto Jembatan Serangan 4",
-    url: r2Asset("landscape/serangan 4.jpeg"),
+    title: "Foto Jembatan Serangan Sisi Kanan",
+    url: r2Asset("landscape/serangan4.jpeg"),
   },
   ],
 
