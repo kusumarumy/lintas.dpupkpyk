@@ -9,28 +9,23 @@ export const tamansariBaru: BridgeData = {
     roadNumber: "N_3048",
     roadName:
       "Jl. Sugeng Jeroni (Sisi Barat) dan Jl. Sugeng Jeroni (Sisi Timur)",
-
     village: "Patangpuluhan",
     district: "Wirobrajan",
     city: "Kota Yogyakarta",
-
     latitude: -7.812283,
     longitude: 110.3520840,
     latitudeText: `7°48'44.22" LS`,
     longitudeText: `110°21'07.50" BT`,
     yearBuilt: 1980,
     operationalStatus: "Beroperasi",
-
     riverValue: 0,
     riverCondition: "Baik",
   },
-
   dimensions: {
     length: 51,
     width: 14.5,
     spans: 1,
   },
-
   history: [
     {
       year: 2020,
@@ -58,24 +53,19 @@ export const tamansariBaru: BridgeData = {
       note: "Rusak Sedang",
     },
   ],
-
   currentCondition: {
     score: 2,
     condition: "Rusak Sedang",
     stability: "Tidak Mantap",
     handlingPlan: "Memerlukan Penanganan Segera",
-
     construction: "Rangka Baja",
-
     damage: [
       "Permukaan aspal sudah aus.",
     ],
-
     recommendations: [
       "Pelapisan permukaan aspal ulang.",
     ],
   },
-
   components: {
     superstructure: [
       {
@@ -113,45 +103,36 @@ export const tamansariBaru: BridgeData = {
       },
     ],
   },
-
   model: {
-    //terrainAssetId: 4185927,
-    //imageryAssetId: 4192817,
-
-    mainAssetId: 6194297,
-
-    //additionalAssetIds: [
-   //   4203751,
-   //   4203750,
-   // ],
-
-   // areaAssetId: 4203644,
-    // riverAssetId: 4204061,
+  terrainAssetId: 6247607,
+  mainAssetId: 6194297,
+  areaAssetId: 6252101,
+  riverAssetId: 6252097,
   },
 
   streetView: {
     embedUrl:
-      "https://www.google.com/maps/embed?pb=!4v1795409312010!6m8!1m7!1stxeKHh9ivZNQVrHI50NFVw!2m2!1d-7.812248727251065!2d110.3518873606307!3f103.93489089806391!4f-4.8826376279177595!5f0.7820865974627469",
+      "https://www.google.com/maps/embed?pb=!4v1797234398001!6m8!1m7!1sagXeuJEJ7rtO6m0jwXnDqQ!2m2!1d-7.812261783926201!2d110.351978178236!3f103.9475164727343!4f-6.986107354161945!5f0.7820865974627469",
 
-    mapillaryKey: "1381192707067192",
+    mapillaryKey: "1587571199066388",
   },
 
   photos: [
   {
-    title: "Foto Jembatan Tamansari Baru 1",
+    title: "Foto Jembatan Tamansari Baru Tampak Oblique",
     url: r2Asset("landscape/tamansaribaru_1.JPG"),
   },
      {
-    title: "Foto Jembatan Tamansari Baru 2",
+    title: "Foto Jembatan Tamansari Baru Tampak Atas",
     url: r2Asset("landscape/tamansaribaru_2.JPG"),
   },
      {
-    title: "Foto Jembatan Tamansari Baru 3",
+    title: "Foto Jembatan Tamansari Baru Sisi Kiri",
     url: r2Asset("landscape/tamansaribaru_3.JPG"),
   },
      {
-    title: "Foto Jembatan Tamansari Baru 4",
-    url: r2Asset("landscape/tamansaribaru_4.JPG"),
+    title: "Foto Jembatan Tamansari Baru Tampak Bawah",
+    url: r2Asset("landscape/tamansaribaru_4.jpeg"),
   },
 ],
 
@@ -167,14 +148,19 @@ documents: [
     url: r2Asset("jembatan_taman_sari_baru.zip", "data"),
   },
   {
-    title: "Peta Planimetris Jembatan Tamansari Baru",
+    title: "Peta Topografi Situasi Jembatan Sardjito",
     type: "pdf",
-    url: r2Asset("Peta Planimetris Jembatan Kewek.pdf", "data"),
+    url: r2Asset("peta_topografi/Peta Topografi Situasi Jembatan Sugeng Jeroni.pdf", "data"),
+  },
+    {
+    title: "Peta Kontur Jembatan Sardjito",
+    type: "pdf",
+    url: r2Asset("peta_kontur/Peta Kontur Jembatan Sugeng Jeroni.pdf", "data"),
   },
   {
     title: "Data Kontur Jembatan Tamansari Baru",
     type: "zip",
-    url: r2Asset("kontur_kewek.zip", "data"),
+    url: r2Asset("Kontur Sugeng Jeroni.zip", "data"),
   },
 ],
 };
