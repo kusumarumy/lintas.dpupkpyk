@@ -1,4 +1,3 @@
-
 import type { BridgeData } from "./types";
 import { r2Asset } from "@/lib/assets";
 export const kewek: BridgeData = {
@@ -10,20 +9,15 @@ export const kewek: BridgeData = {
     roadNumber: "N_1038",
     roadName:
       "Jl. Abu Bakar Ali (Sisi Barat) dan Jl. Abu Bakar Ali (Sisi Utara)",
-
     village: "Suryatmajan",
     district: "Danurejan",
     city: "Kota Yogyakarta",
-
     latitude: -7.7905528,
     longitude: 110.3687139,
-
     latitudeText: `-7°47'25.99" LS`,
     longitudeText: `110°22'7.37" BT`,
-
     yearBuilt: 1924,
     operationalStatus: "Tidak Beroperasi",
-
     riverValue: 1,
     riverCondition: "Rusak Ringan",
   },
