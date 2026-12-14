@@ -119,19 +119,19 @@ export const sardjito: BridgeData = {
 
   photos: [
     {
-    title: "Foto Jembatan Sardjito 1",
+    title: "Foto Jembatan Tampak Atas",
     url: r2Asset("landscape/sardjito.JPG"),
   },
     {
-    title: "Foto Jembatan Sardjito 2",
+    title: "Foto Jembatan Sardjito Sisi Kiri",
     url: r2Asset("landscape/sardjito2.jpeg"),
   },
     {
-    title: "Foto Jembatan Sardjito 3",
+    title: "Foto Jembatan Sardjito Sisi Kanan",
     url: r2Asset("landscape/sardjito3.jpeg"),
   },
     {
-    title: "Foto Jembatan Sardjito 4",
+    title: "Foto Jembatan Sardjito Bawah",
     url: r2Asset("landscape/sardjito4.jpeg"),
   },
   ],
@@ -158,9 +158,9 @@ export const sardjito: BridgeData = {
     url: r2Asset("peta_kontur/Peta Kontur Jembatan Sardjito.pdf", "data"),
   },
   {
-    title: "Data Kontur Jembatan Kewek",
+    title: "Data Kontur Jembatan Sardjito",
     type: "zip",
-    url: r2Asset("kontur_sardjito.zip", "data"),
+    url: r2Asset("Kontur Sardjito.zip", "data"),
   },
   ],
 };
