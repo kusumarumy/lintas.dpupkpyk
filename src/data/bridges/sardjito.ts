@@ -1,6 +1,5 @@
 import type { BridgeData } from "./types";
 import { r2Asset } from "@/lib/assets";
-
 export const sardjito: BridgeData = {
   id: null,
   slug: "sardjito",
@@ -12,26 +11,20 @@ export const sardjito: BridgeData = {
     village: "Cokrodiningratan",
     district: "Jetis",
     city: "Kota Yogyakarta",
-
-    // Titik tengah bounding envelope CityGML
-    latitude: -7.762466666666667,
-    longitude: 110.37063888888888,
-
+    latitude: -7.7624667,
+    longitude: 110.3706388,
     latitudeText: `-7°45'44.88" LS`,
     longitudeText: `110°22'14.30" BT`,
-
     yearBuilt: 1984,
     operationalStatus: "Beroperasi",
     riverValue: 3,
     riverCondition: "Rusak Berat",
   },
-
   dimensions: {
     length: 62,
     width: 8.9,
     spans: 1,
   },
-
   history: [{
       year: 2020,
       value: 3,
@@ -57,17 +50,23 @@ export const sardjito: BridgeData = {
       value: 3,
       note: "Rusak Berat",
     },],
-
   currentCondition: {
     score: 3,
     condition: "Rusak Berat",
     stability: "Tidak Mantap",
     handlingPlan: "Memerlukan Perbaikan Secepatnya Dalam 1 tahun",
     construction: "Rangka Baja",
-    damage: ["Cat Rangka Baja Secara Keseluruhan Sudah Mengelupas, Baja Penopang Lantai Jembatan Sudah Mengalami Krosi, Baja Tulangan Plat Lantai Sudah Terlihat dan Korosi"],
-    recommendations: ["Pengecatan Kembali Rangka Baja, Membongkar Lantai Jembatan, Memperbaiki Rangka Baja Penopang Lantai (Dibangun Sejak 184,  Secara Umur Jembatan Sudah 40 Tahun, Umur Jembatan Rata-Rata Diprediksi 50 Tahun)"],
+    damage: [
+      "Cat Rangka Baja Secara Keseluruhan Sudah Mengelupas.", 
+      "Baja Penopang Lantai Jembatan Sudah Mengalami Krosi.", 
+      "Baja Tulangan Plat Lantai Sudah Terlihat dan Korosi."
+    ],
+    recommendations: [
+      "Pengecatan Kembali Rangka Baja.",
+      "Membongkar Lantai Jembatan.", 
+      "Memperbaiki Rangka Baja Penopang Lantai."
+    ],
   },
-
   components: {
     superstructure: [
       {
@@ -86,7 +85,6 @@ export const sardjito: BridgeData = {
         value: 1,
       },
     ],
-
     substructure: [
       {
         name: "Abutmen/Pilar",
@@ -107,7 +105,16 @@ export const sardjito: BridgeData = {
   },
 
   model: {
+    terrainAssetId: 6247607,
     mainAssetId: 6194239,
+    areaAssetId: 6251973,
+    riverAssetId: 6252022,
+  },
+  
+  streetView: {
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!4v1797218404625!6m8!1m7!1sEvIqcgszAsvYd-wHGam6Aw!2m2!1d-7.778451398869!2d110.3703204366867!3f103.39245667765964!4f-6.010814168882675!5f0.4000000000000002",
+    mapillaryKey: "507933367876307",
   },
 
   photos: [
@@ -117,11 +124,11 @@ export const sardjito: BridgeData = {
   },
     {
     title: "Foto Jembatan Sardjito 2",
-    url: r2Asset("landscape/sardjito 2.jpeg"),
+    url: r2Asset("landscape/sardjito2.jpeg"),
   },
     {
     title: "Foto Jembatan Sardjito 3",
-    url: r2Asset("landscape/sardjito 3.jpeg"),
+    url: r2Asset("landscape/sardjito3.jpeg"),
   },
     {
     title: "Foto Jembatan Sardjito 4",
@@ -140,5 +147,20 @@ export const sardjito: BridgeData = {
       type: "zip",
       url: r2Asset("jembatan_sardjito.zip", "data"),
     },
+    {
+    title: "Peta Topografi Situasi Jembatan Sardjito",
+    type: "pdf",
+    url: r2Asset("peta_topografi/Peta Topografi Situasi Jembatan Sardjito.pdf", "data"),
+  },
+    {
+    title: "Peta Kontur Jembatan Sardjito",
+    type: "pdf",
+    url: r2Asset("peta_kontur/Peta Kontur Jembatan Sardjito.pdf", "data"),
+  },
+  {
+    title: "Data Kontur Jembatan Kewek",
+    type: "zip",
+    url: r2Asset("kontur_sardjito.zip", "data"),
+  },
   ],
 };
