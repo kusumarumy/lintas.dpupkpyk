@@ -1847,11 +1847,6 @@ export default function BridgeDetailPage() {
           )}
 
           <footer className="bridge-footer">
-            <div>
-              <strong>LINTAS</strong>
-              <span>Layanan Informasi Jembatan Kota Yogyakarta</span>
-            </div>
-
             <button type="button" onClick={() => router.push("/pemodelan-3d")}>
               ← Kembali ke Direktori
             </button>
