@@ -7,8 +7,7 @@ export const kewek: BridgeData = {
 
   identity: {
     roadNumber: "N_1038",
-    roadName:
-      "Jl. Abu Bakar Ali (Sisi Barat) dan Jl. Abu Bakar Ali (Sisi Utara)",
+    roadName: "Jl. Abu Bakar Ali (Sisi Barat) dan Jl. Abu Bakar Ali (Sisi Utara)",
     village: "Suryatmajan",
     district: "Danurejan",
     city: "Kota Yogyakarta",
@@ -21,13 +20,11 @@ export const kewek: BridgeData = {
     riverValue: 1,
     riverCondition: "Rusak Ringan",
   },
-
   dimensions: {
     length: 19.7 ,
     width: 12.5,
     spans: 1,
   },
-
   history: [
     {
       year: 2020,
@@ -55,28 +52,23 @@ export const kewek: BridgeData = {
       note: "Kritis",
     },
   ],
-
   currentCondition: {
     score: 4,
     condition: "Kritis",
     stability: "Tidak Mantap",
     handlingPlan: "Memerlukan Penanganan Segera",
-
     construction: "Balok T",
-
     damage: [
       "Keropos pada seluruh tumpuan balok beton",
       "Beton terkelupas",
-      "Baja tulangan terlihat",
+      "Baja tulangan terlihat"
     ],
-
     recommendations: [
       "Penanganan sementara dilakukan dengan injeksi beton.",
       "Jembatan merupakan konstruksi lama.",
       "Untuk penanganan jangka panjang, disarankan penggantian jembatan.",
     ],
   },
-
   components: {
     superstructure: [
       {
@@ -95,7 +87,6 @@ export const kewek: BridgeData = {
         value: 0,
       },
     ],
-
     substructure: [
       {
         name: "Abutmen/Pilar",
@@ -116,16 +107,13 @@ export const kewek: BridgeData = {
   },
 
   model: {
-    terrainAssetId: 4185927,
+    terrainAssetId: 6247607,
     imageryAssetId: 4192817,
-
     mainAssetId: 4203746,
-
     additionalAssetIds: [
       4203751,
       4203750,
     ],
-
     areaAssetId: 4203644,
     riverAssetId: 4204061,
   },
