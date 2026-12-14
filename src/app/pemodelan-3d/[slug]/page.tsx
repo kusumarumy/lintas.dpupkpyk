@@ -31,7 +31,6 @@ declare global {
   }
 }
 
-// Menjaga satu proses pemuatan Cesium untuk seluruh halaman.
 let cesiumLoadPromise: Promise<typeof import("cesium")> | null = null;
 
 function loadCesiumRuntime(): Promise<typeof import("cesium")> {
@@ -39,15 +38,12 @@ function loadCesiumRuntime(): Promise<typeof import("cesium")> {
     return Promise.reject(new Error("Cesium hanya dapat dimuat di browser."));
   }
 
-  // Lokasi seluruh aset runtime Cesium.
   window.CESIUM_BASE_URL = "/cesium/";
 
-  // Jika Cesium sudah tersedia, gunakan kembali.
   if (window.Cesium) {
     return Promise.resolve(window.Cesium);
   }
 
-  // Hindari memuat script berulang kali.
   if (cesiumLoadPromise) {
     return cesiumLoadPromise;
   }
@@ -1499,10 +1495,6 @@ export default function BridgeDetailPage() {
               <div>
                 <span className="section-eyebrow">SPATIAL VISUALIZATION</span>
                 <h2>Model 3D Jembatan</h2>
-                <p>
-                  Visualisasi model 3D Jembatan dan lingkungan sekitar
-                  jembatan.
-                </p>
               </div>
 
               <span className="section-tag">CESIUM 3D</span>
@@ -1633,10 +1625,6 @@ export default function BridgeDetailPage() {
               <div>
                 <span className="section-eyebrow">HISTORICAL MONITORING</span>
                 <h2>Riwayat Kondisi Jembatan</h2>
-                <p>
-                  Perubahan kondisi berdasarkan data pemeriksaan tahun
-                  2020–2024.
-                </p>
               </div>
             </div>
 
@@ -1678,9 +1666,6 @@ export default function BridgeDetailPage() {
               <div>
                 <span className="section-eyebrow">RIVER ENVIRONMENT</span>
                 <h2>Kondisi Lingkungan Sungai</h2>
-                <p>
-                  Hasil penilaian kondisi aliran sungai di sekitar jembatan.
-                </p>
               </div>
               <span className="section-tag">RIVER ASSESSMENT</span>
             </div>
@@ -1701,10 +1686,6 @@ export default function BridgeDetailPage() {
               <div>
                 <span className="section-eyebrow">STRUCTURAL COMPONENTS</span>
                 <h2>Evaluasi Komponen Jembatan</h2>
-                <p>
-                  Identifikasi dan penilaian komponen struktur bangunan atas dan
-                  struktur bangunan bawah.
-                </p>
               </div>
             </div>
 
@@ -1774,7 +1755,6 @@ export default function BridgeDetailPage() {
               <div>
                 <span className="section-eyebrow">FIELD DOCUMENTATION</span>
                 <h2>Dokumentasi Foto</h2>
-                <p>Dokumentasi visual Jembatan.</p>
               </div>
 
               <span className="section-tag">{bridge.photos.length} FOTO</span>
@@ -1810,7 +1790,6 @@ export default function BridgeDetailPage() {
               <div>
                 <span className="section-eyebrow">TECHNICAL ARCHIVE</span>
                 <h2>Dokumen Teknis</h2>
-                <p>Berkas teknis dan data pendukung Jembatan.</p>
               </div>
             </div>
 
@@ -1850,9 +1829,6 @@ export default function BridgeDetailPage() {
                 <div>
                   <span className="section-eyebrow">GROUND-LEVEL VIEW</span>
                   <h2>Street View</h2>
-                  <p>
-                    Kondisi lingkungan jembatan dari perspektif permukaan jalan.
-                  </p>
                 </div>
 
                 <span className="section-tag">GOOGLE STREET VIEW</span>
