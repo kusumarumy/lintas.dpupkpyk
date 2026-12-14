@@ -106,7 +106,7 @@ export const sardjito: BridgeData = {
 
   model: {
     terrainAssetId: 6247607,
-    mainAssetId: 6194239,
+    mainAssetId: 6257171,
     areaAssetId: 6251973,
     riverAssetId: 6252022,
   },
