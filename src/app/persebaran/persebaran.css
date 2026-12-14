@@ -164,7 +164,7 @@
 .lintas-rail button > span { font-size: 20px; line-height: 1; }
 .lintas-rail button small {
   max-width: 100%;
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.15;
   font-weight: 700;
   text-align: center;
@@ -382,7 +382,7 @@
   color: #477260;
   font-size: 9px;
 }
-.lintas-data-note b { width: 100%; padding-left: 14px; color: #739082; font-size: 8px; font-weight: 600; }
+.lintas-data-note b { width: 100%; padding-left: 14px; color: #739082; font-size: 12px; font-weight: 600; }
 .lintas-live-dot {
   width: 7px;
   height: 7px;
@@ -580,7 +580,7 @@
   width: 100%;
   overflow: hidden;
   color: #8796a3;
-  font-size: 8px;
+  font-size: 12px;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -589,7 +589,7 @@
   border-radius: 20px;
   background: #e9f7ef;
   color: #188354;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 800;
 }
 .lintas-asset-actions {
@@ -599,14 +599,14 @@
   flex-wrap: wrap;
   gap: 5px;
 }
-.lintas-condition { margin-right: auto; color: #82919e; font-size: 8px; }
+.lintas-condition { margin-right: auto; color: #82919e; font-size: 12px; }
 .lintas-asset-actions button {
   padding: 5px 7px;
   border: 1px solid #dce5ed;
   border-radius: 6px;
   background: #fff;
   color: #527087;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -629,7 +629,7 @@
   justify-content: space-between;
   gap: 8px;
   color: #8a99a6;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 /* Layer controls */
@@ -666,7 +666,7 @@
 }
 .lintas-layer-choice > span:nth-child(2) { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .lintas-layer-choice b { color: #31536a; font-size: 10px; }
-.lintas-layer-choice small { color: #8796a3; font-size: 8px; }
+.lintas-layer-choice small { color: #8796a3; font-size: 12px; }
 .lintas-layer-choice i { color: #1681ae; font-size: 15px; font-style: normal; }
 .lintas-layer-status {
   padding: 11px 0;
@@ -679,8 +679,8 @@
 .lintas-layer-dot.area { background: #e4a91b; box-shadow: 0 0 0 4px #fbf4df; }
 .lintas-layer-status > div { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .lintas-layer-status b { color: #34576e; font-size: 9px; }
-.lintas-layer-status small { color: #8a99a6; font-size: 8px; }
-.lintas-layer-status em { color: #25845b; font-size: 8px; font-style: normal; font-weight: 800; }
+.lintas-layer-status small { color: #8a99a6; font-size: 12px; }
+.lintas-layer-status em { color: #25845b; font-size: 12px; font-style: normal; font-weight: 800; }
 .lintas-panel-hint {
   margin: 13px 0 0;
   padding: 10px 11px;
@@ -733,8 +733,8 @@
 }
 .lintas-model-item > div:nth-child(2) { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .lintas-model-item b { overflow: hidden; color: #31536a; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
-.lintas-model-item small { overflow: hidden; color: #8796a3; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
-.lintas-model-item span { color: #26835b; font-size: 8px; font-weight: 700; }
+.lintas-model-item small { overflow: hidden; color: #8796a3; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.lintas-model-item span { color: #26835b; font-size: 12px; font-weight: 700; }
 .lintas-model-item button {
   flex: 0 0 auto;
   padding: 7px 8px;
@@ -742,7 +742,7 @@
   border-radius: 7px;
   background: #f4f9fb;
   color: #0b6596;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -752,7 +752,7 @@
   padding-top: 10px;
   border-top: 1px solid #edf1f4;
   color: #8a99a6;
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -768,7 +768,7 @@
 }
 .lintas-setting-row > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .lintas-setting-row b { color: #34576e; font-size: 9px; }
-.lintas-setting-row small { color: #8a99a6; font-size: 8px; }
+.lintas-setting-row small { color: #8a99a6; font-size: 12px; }
 .lintas-setting-row button {
   flex: 0 0 auto;
   padding: 7px 10px;
@@ -776,7 +776,7 @@
   border-radius: 7px;
   background: #f6fafc;
   color: #176b96;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -790,7 +790,7 @@
   border-radius: 10px;
   background: #f9fbfc;
 }
-.lintas-system-card span { margin-top: 5px; color: #8b9aa5; font-size: 8px; }
+.lintas-system-card span { margin-top: 5px; color: #8b9aa5; font-size: 12px; }
 .lintas-system-card b { color: #3b5c71; font-size: 9px; }
 
 /* Inspector drawer on the right */
@@ -820,7 +820,7 @@
   justify-content: space-between;
   gap: 8px;
 }
-.lintas-inspector-heading span { color: #1474a0; font-size: 8px; font-weight: 800; letter-spacing: 1px; }
+.lintas-inspector-heading span { color: #1474a0; font-size: 12px; font-weight: 800; letter-spacing: 1px; }
 .lintas-inspector-heading button,
 .lintas-kelurahan-summary-head button {
   width: 27px;
@@ -860,7 +860,7 @@
   border-radius: 8px;
   background: #fbfcfd;
 }
-.lintas-inspector-grid span { color: #8a99a6; font-size: 8px; }
+.lintas-inspector-grid span { color: #8a99a6; font-size: 12px; }
 .lintas-inspector-grid strong { overflow-wrap: anywhere; color: #34566e; font-size: 9px; line-height: 1.4; }
 .lintas-inspector-load {
   width: 100%;
@@ -877,7 +877,6 @@
 .lintas-inspector-load:hover:not(:disabled) { filter: brightness(1.06); }
 .lintas-inspector-load:disabled { background: #e7edf1; color: #91a0aa; cursor: not-allowed; }
 
-/* Selected kelurahan summary */
 .lintas-kelurahan-summary {
   position: absolute;
   z-index: 31;
@@ -895,13 +894,13 @@
 }
 .lintas-kelurahan-summary-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .lintas-kelurahan-summary-head > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.lintas-kelurahan-summary-head strong { color: #244a64; font-size: 11px; }
-.lintas-kelurahan-summary-head span { color: #8999a5; font-size: 8px; }
+.lintas-kelurahan-summary-head strong { color: #244a64; font-size: 15px; }
+.lintas-kelurahan-summary-head span { color: #8999a5; font-size: 12px; }
 .lintas-kelurahan-total { margin: 11px 0; padding: 10px; display: flex; align-items: baseline; gap: 8px; border-radius: 9px; background: #eef6fa; }
 .lintas-kelurahan-total strong { color: #0b6596; font-size: 22px; }
 .lintas-kelurahan-total span { color: #6f8796; font-size: 9px; font-weight: 700; }
 .lintas-kelurahan-breakdown { display: flex; flex-direction: column; gap: 7px; }
-.lintas-kelurahan-breakdown > div { display: flex; justify-content: space-between; gap: 8px; color: #718594; font-size: 8px; }
+.lintas-kelurahan-breakdown > div { display: flex; justify-content: space-between; gap: 8px; color: #718594; font-size: 12px; }
 .lintas-kelurahan-breakdown strong { color: #34566e; font-size: 9px; }
 
 /* Map metadata */
@@ -919,7 +918,7 @@
   background: rgba(255,255,255,.92);
   color: #587186;
   box-shadow: 0 5px 16px rgba(7,36,59,.12);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
   backdrop-filter: blur(10px);
 }
@@ -967,7 +966,7 @@
   .lintas-overview-grid { gap: 6px; }
   .lintas-overview-grid > div { padding: 10px 8px; }
   .lintas-overview-grid strong { font-size: 19px; }
-  .lintas-overview-grid span { font-size: 8px; }
+  .lintas-overview-grid span { font-size: 12px; }
   .lintas-inspector { top: var(--lintas-header-clearance); right: 8px; bottom: var(--lintas-panel-bottom); width: min(290px, calc(100vw - 70px)); padding: 12px; border-radius: 13px; }
 
   .lintas-map-tool { width: 37px; height: 37px; border-radius: 10px; }
