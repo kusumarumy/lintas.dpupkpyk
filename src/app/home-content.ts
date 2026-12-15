@@ -1,11 +1,3 @@
-/**
- * LINTAS — Beranda (redesain)
- * Disajikan sebagai string HTML. Seluruh gaya ada di legacy-home.css dan
- * di-scope dengan .lintas-home-content.
- *
- * Catatan: toggle 2D/3D di bagian #viewer murni CSS (radio + :checked),
- * jadi tetap jalan walau HTML disuntikkan lewat dangerouslySetInnerHTML.
- */
 const homeContent = `
 <div class="home-landing">
 
@@ -110,7 +102,7 @@ const homeContent = `
           <span><i class="bi bi-layers" aria-hidden="true"></i>Atribut jembatan</span>
           <span><i class="bi bi-geo-alt" aria-hidden="true"></i>Lokasi</span>
           <span><i class="bi bi-box" aria-hidden="true"></i>Model 3D</span>
-          <small>Ilustrasi. Viewer interaktif tersedia di halaman Persebaran dan Pemodelan 3D.</small>
+          <small>Contoh satu jembatan untuk demonstrasi. Data lengkap ada di halaman Persebaran dan Pemodelan 3D (perlu login).</small>
         </div>
       </div>
     </div>
