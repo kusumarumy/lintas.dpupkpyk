@@ -2292,98 +2292,176 @@
   }
 }
 
+
 /* =========================================================
-   LINTAS DIGITAL TWIN BRIDGE — ANIMATED BACKGROUND
-   Lightweight SVG + CSS animation
-   Does not affect existing dashboard components.
+   LINTAS ADVANCED DIGITAL TWIN ENVIRONMENT
+   Panoramic bridge + urban landscape + geospatial HUD
 ========================================================= */
 
 .statistika-page {
   position: relative;
   isolation: isolate;
+  overflow: clip;
 }
 
 /* Background canvas */
 .st-digital-twin-bg {
   position: absolute;
   z-index: 0;
-  top: 0;
-  left: 0;
+  inset: 0 0 auto;
   width: 100%;
-  height: min(100vh, 900px);
+  height: 940px;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
 }
 
-/* Bridge illustration */
-.st-twin-svg {
-  position: absolute;
-  top: 0;
-  right: -3%;
-  width: 100%;
-  height: 100%;
-  opacity: .68;
-}
-
-/* Fade the illustration toward the bottom */
-.st-twin-overlay {
+/* Atmospheric lighting */
+.st-twin-atmosphere {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      180deg,
-      rgba(237, 243, 248, .05) 0%,
-      rgba(237, 243, 248, .12) 45%,
-      rgba(237, 243, 248, .88) 88%,
-      #e5edf4 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(237, 243, 248, .88) 0%,
-      rgba(237, 243, 248, .22) 35%,
-      rgba(237, 243, 248, .05) 75%,
-      rgba(237, 243, 248, .38) 100%
-    );
+    radial-gradient(ellipse at 50% 30%, rgba(82, 193, 233, .2), transparent 42%),
+    radial-gradient(ellipse at 8% 50%, rgba(47, 155, 202, .13), transparent 35%),
+    radial-gradient(ellipse at 92% 48%, rgba(47, 155, 202, .15), transparent 35%),
+    linear-gradient(180deg, rgba(220, 238, 249, .1), rgba(228, 239, 247, .15));
+  animation: twin-atmosphere 9s ease-in-out infinite alternate;
 }
 
-/* Bridge structure */
-.st-twin-structure {
-  opacity: .64;
-  animation: twin-structure-glow 5s ease-in-out infinite alternate;
+@keyframes twin-atmosphere {
+  from { opacity: .65; }
+  to { opacity: 1; }
 }
 
-.st-twin-bridge-glow {
-  animation: twin-glow 4s ease-in-out infinite alternate;
+/* Main panoramic SVG */
+.st-twin-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .9;
 }
 
-@keyframes twin-structure-glow {
-  from { opacity: .42; }
-  to { opacity: .78; }
+/* City silhouette */
+.st-twin-city {
+  opacity: .16;
+  filter: blur(1px);
 }
 
-@keyframes twin-glow {
-  from { opacity: .08; }
-  to { opacity: .2; }
+/* Building lights */
+.st-twin-windows {
+  fill: none;
+  stroke: #7ed8f2;
+  stroke-width: 3;
+  opacity: .48;
+  animation: twin-window-flicker 5s ease-in-out infinite alternate;
 }
 
-/* Perspective grid */
-.st-twin-grid {
-  opacity: .55;
-  animation: twin-grid-pulse 7s ease-in-out infinite alternate;
-}
-
-@keyframes twin-grid-pulse {
-  from { opacity: .25; }
+@keyframes twin-window-flicker {
+  from { opacity: .18; }
   to { opacity: .62; }
 }
 
-/* Moving digital data */
+/* Bridge main structure */
+.st-twin-bridge {
+  stroke-width: 2;
+  opacity: .76;
+  filter: drop-shadow(0 0 4px rgba(28, 168, 219, .48));
+  animation: twin-bridge-breathe 6s ease-in-out infinite alternate;
+}
+
+@keyframes twin-bridge-breathe {
+  from { opacity: .55; }
+  to { opacity: .95; }
+}
+
+.st-twin-bridge-glow {
+  opacity: .4;
+  animation: twin-bridge-glow 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes twin-bridge-glow {
+  from { opacity: .12; }
+  to { opacity: .55; }
+}
+
+/* Bridge piers */
+.st-twin-piers {
+  fill: none;
+  stroke: #279bc9;
+  stroke-width: 4;
+  opacity: .42;
+  filter: drop-shadow(0 0 5px rgba(32, 165, 211, .4));
+}
+
+/* Water reflections */
+.st-twin-reflection {
+  fill: none;
+  stroke: #36b9e7;
+  stroke-width: 2;
+  opacity: .17;
+  stroke-dasharray: 18 14;
+  animation: twin-water-flow 12s linear infinite;
+}
+
+.st-twin-water {
+  fill: none;
+  stroke: #54bce0;
+  stroke-width: 2;
+  opacity: .2;
+  stroke-dasharray: 28 18;
+  animation: twin-water-flow 16s linear infinite;
+}
+
+@keyframes twin-water-flow {
+  to { stroke-dashoffset: -400; }
+}
+
+/* Geospatial floor */
+.st-twin-ground {
+  fill: none;
+  stroke: #279ac9;
+  stroke-width: 1.4;
+  opacity: .24;
+}
+
+.st-twin-grid {
+  opacity: .32;
+  animation: twin-grid-pulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes twin-grid-pulse {
+  from { opacity: .12; }
+  to { opacity: .42; }
+}
+
+/* Terrain contours */
+.st-twin-contours {
+  fill: none;
+  stroke: #269bc9;
+  stroke-width: 1.5;
+  opacity: .2;
+  stroke-dasharray: 8 10;
+  animation: twin-contour-flow 25s linear infinite;
+}
+
+@keyframes twin-contour-flow {
+  to { stroke-dashoffset: -300; }
+}
+
+/* Data streams */
+.st-twin-data-paths {
+  fill: none;
+  stroke: #24bce9;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 5px rgba(36, 188, 233, .75));
+}
+
 .st-twin-flow {
-  stroke-dasharray: 12 24;
+  stroke-dasharray: 8 24;
   stroke-dashoffset: 0;
   opacity: .85;
-  animation: twin-data-flow 8s linear infinite;
+  animation: twin-data-flow 7s linear infinite;
 }
 
 .st-flow-two {
@@ -2392,122 +2470,210 @@
 }
 
 .st-flow-three {
-  animation-duration: 12s;
+  animation-duration: 13s;
 }
 
 @keyframes twin-data-flow {
-  to { stroke-dashoffset: -360; }
+  to { stroke-dashoffset: -450; }
 }
 
 /* Sensor nodes */
 .st-twin-sensor-dot {
-  fill: #18b9e6;
+  fill: #12b9e9;
   stroke: #fff;
   stroke-width: 1.5;
-  filter: drop-shadow(0 0 5px rgba(24, 185, 230, .8));
+  filter: drop-shadow(0 0 7px rgba(24, 185, 230, .95));
 }
 
 .st-twin-sensor-halo {
-  fill: rgba(32, 190, 231, .12);
-  stroke: rgba(24, 185, 230, .55);
-  stroke-width: 1;
+  fill: rgba(32, 190, 231, .1);
+  stroke: rgba(24, 185, 230, .65);
+  stroke-width: 1.5;
   transform-box: fill-box;
   transform-origin: center;
-  animation: twin-sensor-pulse 3s ease-out infinite;
+  animation: twin-sensor-pulse 3.2s ease-out infinite;
 }
 
-.st-twin-sensors g:nth-child(2) .st-twin-sensor-halo {
-  animation-delay: .5s;
-}
-
-.st-twin-sensors g:nth-child(3) .st-twin-sensor-halo {
-  animation-delay: 1s;
-}
-
-.st-twin-sensors g:nth-child(4) .st-twin-sensor-halo {
-  animation-delay: 1.5s;
-}
-
-.st-twin-sensors g:nth-child(5) .st-twin-sensor-halo {
+.st-twin-sensors g:nth-child(3n) .st-twin-sensor-halo {
   animation-delay: .8s;
 }
 
-.st-twin-sensors g:nth-child(6) .st-twin-sensor-halo {
-  animation-delay: 1.8s;
+.st-twin-sensors g:nth-child(3n + 1) .st-twin-sensor-halo {
+  animation-delay: 1.5s;
 }
 
-.st-twin-sensors g:nth-child(7) .st-twin-sensor-halo {
-  animation-delay: 1.2s;
+.st-twin-sensors g:nth-child(3n + 2) .st-twin-sensor-halo {
+  animation-delay: 2.1s;
 }
 
 @keyframes twin-sensor-pulse {
-  0% {
-    opacity: .75;
-    transform: scale(.65);
-  }
-  75% {
-    opacity: .08;
-    transform: scale(1.8);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2);
-  }
+  0% { opacity: .85; transform: scale(.5); }
+  75% { opacity: .12; transform: scale(2.1); }
+  100% { opacity: 0; transform: scale(2.5); }
 }
 
-/* Technical labels */
+/* Radar */
+.st-twin-radar {
+  fill: none;
+  stroke: #1ca8d8;
+  stroke-width: 1.5;
+  opacity: .4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twin-radar-pulse 5s ease-in-out infinite alternate;
+}
+
+.st-twin-radar-sweep {
+  fill: rgba(38, 184, 225, .2);
+  stroke: none;
+  transform-origin: 0 0;
+  animation: twin-radar-rotate 5s linear infinite;
+}
+
+@keyframes twin-radar-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes twin-radar-pulse {
+  from { opacity: .2; }
+  to { opacity: .58; }
+}
+
+/* Technical HUD labels */
 .st-twin-markers {
-  opacity: .38;
+  fill: #1687b6;
   font-family: monospace;
-  letter-spacing: 1.5px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  opacity: .48;
 }
 
-/* Keep dashboard content above the background */
+/* Floating data particles */
+.st-twin-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.st-twin-particles i {
+  position: absolute;
+  left: calc((var(--i) * 43 + 7) % 100 * 1%);
+  top: calc((var(--i) * 29 + 11) % 85 * 1%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #16aee0;
+  box-shadow: 0 0 9px 2px rgba(22, 174, 224, .42);
+  opacity: 0;
+  animation: twin-particle 8s linear infinite;
+  animation-delay: calc(var(--i) * -.65s);
+}
+
+@keyframes twin-particle {
+  0% { opacity: 0; transform: translate3d(0, 20px, 0) scale(.5); }
+  20% { opacity: .7; }
+  80% { opacity: .5; }
+  100% { opacity: 0; transform: translate3d(45px, -85px, 0) scale(1.5); }
+}
+
+/* Atmospheric fade: retain readable dashboard */
+.st-twin-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(234, 243, 249, .02) 0%,
+      rgba(234, 243, 249, .06) 38%,
+      rgba(234, 243, 249, .55) 68%,
+      rgba(234, 243, 249, .94) 92%,
+      #e5edf4 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(234, 243, 249, .48) 0%,
+      transparent 20%,
+      transparent 80%,
+      rgba(234, 243, 249, .48) 100%
+    );
+}
+
+/* Dashboard always above the background */
 .statistika-main {
   position: relative;
   z-index: 1;
 }
 
-/* Mobile optimization */
-@media (max-width: 760px) {
+/* Tablet */
+@media (max-width: 900px) {
   .st-digital-twin-bg {
-    height: 620px;
+    height: 780px;
   }
 
-  .st-twin-svg {
-    width: 155%;
+  .st-twin-scene {
+    width: 130%;
     max-width: none;
-    right: -48%;
-    opacity: .45;
+    left: -15%;
   }
 
-  .st-twin-overlay {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(237, 243, 248, .12),
-        rgba(237, 243, 248, .8) 75%,
-        #e5edf4
-      ),
-      linear-gradient(
-        90deg,
-        rgba(237, 243, 248, .6),
-        transparent
-      );
+  .st-twin-markers {
+    opacity: .3;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .st-digital-twin-bg {
+    height: 650px;
+  }
+
+  .st-twin-scene {
+    width: 190%;
+    left: -48%;
+    opacity: .58;
+  }
+
+  .st-twin-city {
+    opacity: .12;
   }
 
   .st-twin-markers {
     display: none;
   }
+
+  .st-twin-radar {
+    opacity: .2;
+  }
+
+  .st-twin-vignette {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(234, 243, 249, .08),
+        rgba(234, 243, 249, .78) 72%,
+        #e5edf4 100%
+      );
+  }
 }
 
-/* Accessibility: respect reduced-motion preference */
+/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .st-twin-structure,
+  .st-twin-atmosphere,
+  .st-twin-city,
+  .st-twin-windows,
+  .st-twin-bridge,
   .st-twin-bridge-glow,
+  .st-twin-reflection,
+  .st-twin-water,
   .st-twin-grid,
+  .st-twin-contours,
   .st-twin-flow,
-  .st-twin-sensor-halo {
+  .st-twin-sensor-halo,
+  .st-twin-radar,
+  .st-twin-radar-sweep,
+  .st-twin-particles i {
     animation: none !important;
   }
 }
+
