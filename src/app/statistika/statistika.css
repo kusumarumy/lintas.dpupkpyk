@@ -1,7 +1,9 @@
 .statistika-page {
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
-  overflow: hidden;
+  color: #eaf3f8;
+
   background:
     radial-gradient(
       ellipse at 15% 0%,
@@ -19,7 +21,6 @@
       #204d70 48%,
       #193f61 100%
     );
-  color: #eaf3f8;
 }
 
 .statistika-main {
