@@ -217,219 +217,9 @@ return (
     <Header />
 
     
-{/* LINTAS — ADVANCED DIGITAL TWIN ENVIRONMENT */}
+{/* BACKGROUND NAVY — SELARAS DENGAN HALAMAN PEMODELAN 3D */}
 <div className="st-digital-twin-bg" aria-hidden="true">
-  <div className="st-twin-atmosphere" />
-
-  <svg
-    className="st-twin-scene"
-    viewBox="0 0 1800 950"
-    preserveAspectRatio="xMidYMid slice"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <linearGradient id="twinSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#c7e4f5" stopOpacity=".08" />
-        <stop offset="65%" stopColor="#8cc9e8" stopOpacity=".2" />
-        <stop offset="100%" stopColor="#d8eaf5" stopOpacity=".05" />
-      </linearGradient>
-
-      <linearGradient id="twinBridge" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#27bce9" />
-        <stop offset="50%" stopColor="#69d8f4" />
-        <stop offset="100%" stopColor="#1478b6" />
-      </linearGradient>
-
-      <linearGradient id="twinRiver" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#62b9df" stopOpacity=".24" />
-        <stop offset="100%" stopColor="#12669c" stopOpacity=".04" />
-      </linearGradient>
-
-      <radialGradient id="twinAura">
-        <stop offset="0%" stopColor="#36c9f4" stopOpacity=".3" />
-        <stop offset="100%" stopColor="#36c9f4" stopOpacity="0" />
-      </radialGradient>
-
-      <pattern id="twinGrid" width="48" height="48" patternUnits="userSpaceOnUse">
-        <path d="M48 0H0V48" fill="none" stroke="#36a9d5" strokeWidth=".8" opacity=".3" />
-        <circle cx="0" cy="0" r="1.5" fill="#1598ca" opacity=".45" />
-      </pattern>
-
-      <filter id="twinGlow">
-        <feGaussianBlur stdDeviation="4" result="blur" />
-        <feMerge>
-          <feMergeNode in="blur" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
-    </defs>
-
-    {/* Atmosfer dan cahaya kota */}
-    <rect width="1800" height="950" fill="url(#twinSky)" />
-    <ellipse cx="900" cy="310" rx="760" ry="310" fill="url(#twinAura)" />
-
-    {/* Skyline perkotaan */}
-    <g className="st-twin-city" fill="#39799d">
-      <path d="M0 390V290H42V260H70V320H104V230H130V390Z" />
-      <path d="M145 390V305H180V270H205V390Z" />
-      <path d="M220 390V245H250V215H275V245H300V390Z" />
-      <path d="M315 390V300H350V255H375V390Z" />
-      <path d="M405 390V280H435V235H465V280H495V390Z" />
-      <path d="M510 390V320H550V275H580V390Z" />
-      <path d="M1120 390V300H1150V250H1180V390Z" />
-      <path d="M1200 390V255H1235V215H1265V255H1295V390Z" />
-      <path d="M1310 390V290H1340V250H1370V390Z" />
-      <path d="M1400 390V230H1430V200H1460V230H1490V390Z" />
-      <path d="M1510 390V300H1540V255H1570V390Z" />
-      <path d="M1600 390V270H1630V225H1660V270H1690V390Z" />
-      <path d="M1710 390V310H1740V270H1770V390Z" />
-    </g>
-
-    {/* Jendela bangunan */}
-    <g className="st-twin-windows">
-      {Array.from({ length: 12 }, (_, i) => (
-        <g key={i}>
-          <path d={`M${35 + i * 145} 320v-8m0 22v-8m0 22v-8`} />
-          <path d={`M${55 + i * 145} 345v-8m0 22v-8`} />
-        </g>
-      ))}
-    </g>
-
-    {/* Sungai dan refleksi */}
-    <path
-      d="M0 590 Q420 520 800 600 T1800 565 V950 H0Z"
-      fill="url(#twinRiver)"
-    />
-    <g className="st-twin-water">
-      {Array.from({ length: 24 }, (_, i) => (
-        <path
-          key={i}
-          d={`M${i * 82 - 20} ${625 + (i % 5) * 35} q55 -8 110 0`}
-        />
-      ))}
-    </g>
-
-    {/* Jembatan utama — dek */}
-    <g className="st-twin-bridge" fill="none" stroke="url(#twinBridge)">
-      <path d="M110 475 L1690 475" strokeWidth="9" />
-      <path d="M110 486 L1690 486" strokeWidth="2" />
-      <path d="M160 475 L160 515 M300 475 L300 515 M440 475 L440 515 M580 475 L580 515 M720 475 L720 515 M860 475 L860 515 M1000 475 L1000 515 M1140 475 L1140 515 M1280 475 L1280 515 M1420 475 L1420 515 M1560 475 L1560 515" strokeWidth="2" opacity=".65" />
-      <path d="M110 515 Q900 540 1690 515" strokeWidth="2" opacity=".5" />
-
-      {/* Menara kiri */}
-      <path d="M560 475 L590 105 L620 475" strokeWidth="8" />
-      <path d="M590 105 L590 475" strokeWidth="3" />
-      <path d="M565 260 H615 M570 190 H610" strokeWidth="2" />
-
-      {/* Kabel kiri */}
-      {Array.from({ length: 13 }, (_, i) => (
-        <path
-          key={i}
-          d={`M${590} ${115 + i * 3} L${120 + i * 37} 475`}
-          strokeWidth="2"
-          opacity=".78"
-        />
-      ))}
-
-      {/* Menara kanan */}
-      <path d="M1190 475 L1220 105 L1250 475" strokeWidth="8" />
-      <path d="M1220 105 L1220 475" strokeWidth="3" />
-      <path d="M1195 260 H1245 M1200 190 H1240" strokeWidth="2" />
-
-      {/* Kabel kanan */}
-      {Array.from({ length: 13 }, (_, i) => (
-        <path
-          key={i}
-          d={`M1220 115 L${760 + i * 65} 475`}
-          strokeWidth="2"
-          opacity=".78"
-        />
-      ))}
-    </g>
-
-    {/* Glow jembatan */}
-    <g className="st-twin-bridge-glow" filter="url(#twinGlow)">
-      <path d="M110 475H1690" stroke="#3bcafa" strokeWidth="3" fill="none" />
-      <path d="M590 105L590 475M1220 105L1220 475" stroke="#39cafa" strokeWidth="3" fill="none" />
-    </g>
-
-    {/* Pilar dan pondasi */}
-    <g className="st-twin-piers">
-      <path d="M570 475V635H610V475 M1200 475V635H1240V475" />
-      <path d="M550 635H630 M1180 635H1260" />
-    </g>
-
-    {/* Refleksi jembatan di air */}
-    <g className="st-twin-reflection">
-      <path d="M110 570 Q900 600 1690 570" />
-      <path d="M590 540L570 710 M1220 540L1240 710" />
-      <path d="M400 575L380 620 M700 580L680 650 M1000 580L1020 650 M1400 575L1420 620" />
-    </g>
-
-    {/* Grid geospasial perspektif */}
-    <g className="st-twin-ground">
-      <path d="M0 650L900 510L1800 650 M0 720L900 540L1800 720 M0 810L900 570L1800 810 M0 920L900 600L1800 920" />
-      <path d="M900 510L0 950 M900 510L250 950 M900 510L500 950 M900 510L700 950 M900 510L1100 950 M900 510L1350 950 M900 510L1600 950 M900 510L1800 950" />
-    </g>
-
-    <rect x="0" y="520" width="1800" height="430" fill="url(#twinGrid)" className="st-twin-grid" />
-
-    {/* Kontur topografi */}
-    <g className="st-twin-contours">
-      <path d="M0 750 Q230 650 440 730 T900 720 T1350 700 T1800 750" />
-      <path d="M0 790 Q230 690 440 770 T900 760 T1350 740 T1800 790" />
-      <path d="M0 830 Q230 730 440 810 T900 800 T1350 780 T1800 830" />
-      <path d="M0 870 Q230 770 440 850 T900 840 T1350 820 T1800 870" />
-    </g>
-
-    {/* Jalur data bergerak */}
-    <g className="st-twin-data-paths">
-      <path className="st-twin-flow" d="M110 475H1690" />
-      <path className="st-twin-flow st-flow-two" d="M590 105L120 475 M1220 105L1680 475" />
-      <path className="st-twin-flow st-flow-three" d="M0 690Q450 570 900 650T1800 680" />
-    </g>
-
-    {/* Sensor struktur */}
-    <g className="st-twin-sensors">
-      {[
-        [590, 180], [590, 320], [590, 470],
-        [1220, 180], [1220, 320], [1220, 470],
-        [300, 475], [850, 475], [1450, 475],
-        [900, 650], [400, 720], [1400, 760]
-      ].map(([x, y], i) => (
-        <g key={i} transform={`translate(${x} ${y})`}>
-          <circle r="15" className="st-twin-sensor-halo" />
-          <circle r="4" className="st-twin-sensor-dot" />
-        </g>
-      ))}
-    </g>
-
-    {/* Radar geospasial */}
-    <g className="st-twin-radar" transform="translate(250 600)">
-      <circle r="70" />
-      <circle r="48" />
-      <circle r="25" />
-      <path d="M-82 0H82 M0 -82V82 M-58 -58L58 58 M58 -58L-58 58" />
-      <path className="st-twin-radar-sweep" d="M0 0L0 -70 A70 70 0 0 1 70 0Z" />
-    </g>
-
-    {/* Label teknis */}
-    <g className="st-twin-markers">
-      <text x="635" y="150">STRUCTURAL SENSOR / 01</text>
-      <text x="1260" y="150">BRIDGE MONITORING / 02</text>
-      <text x="1350" y="550">LINTAS GEO-DATA</text>
-      <text x="100" y="570">ELEVATION GRID</text>
-      <text x="1450" y="700">DIGITAL TWIN / YK</text>
-    </g>
-  </svg>
-
-  <div className="st-twin-particles">
-    {Array.from({ length: 24 }, (_, i) => (
-      <i key={i} style={{ "--i": i } as React.CSSProperties} />
-    ))}
-  </div>
-
-  <div className="st-twin-vignette" />
+  <div className="st-reference-grid" />
 </div>
 
 
@@ -691,6 +481,92 @@ return (
 
         <footer className="st-footer"><span>{updated ? `Terakhir diperbarui ${updated}` : "Menunggu data"}</span><span>Sumber: Inventarisasi LINTAS</span></footer>
       </main>
+
+      <style jsx global>{`
+        .statistika-page {
+          position: relative;
+          isolation: isolate;
+          min-height: 100vh;
+          overflow: hidden;
+          background: linear-gradient(
+            135deg,
+            #061d35 0%,
+            #082743 48%,
+            #061b32 100%
+          );
+          color: #eaf3f8;
+        }
+
+        .st-digital-twin-bg {
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          overflow: hidden;
+          pointer-events: none;
+          background:
+            radial-gradient(
+              ellipse at 14% 8%,
+              rgba(20, 91, 130, 0.16),
+              transparent 38%
+            ),
+            linear-gradient(
+              135deg,
+              #061d35 0%,
+              #082743 48%,
+              #061b32 100%
+            );
+        }
+
+        .st-reference-grid {
+          position: absolute;
+          inset: 0;
+          opacity: 0.78;
+          background-image:
+            linear-gradient(
+              90deg,
+              transparent 0,
+              transparent 49px,
+              rgba(37, 133, 170, 0.15) 50px,
+              transparent 51px
+            ),
+            linear-gradient(
+              0deg,
+              transparent 0,
+              transparent 49px,
+              rgba(37, 133, 170, 0.13) 50px,
+              transparent 51px
+            ),
+            repeating-linear-gradient(
+              45deg,
+              transparent 0,
+              transparent 118px,
+              rgba(35, 119, 157, 0.10) 119px,
+              rgba(35, 119, 157, 0.10) 121px,
+              transparent 122px,
+              transparent 238px
+            ),
+            repeating-linear-gradient(
+              -45deg,
+              transparent 0,
+              transparent 178px,
+              rgba(35, 119, 157, 0.08) 179px,
+              rgba(35, 119, 157, 0.08) 181px,
+              transparent 182px,
+              transparent 356px
+            );
+          background-size:
+            100px 100px,
+            100px 100px,
+            340px 340px,
+            420px 420px;
+          background-position: center top;
+        }
+
+        .statistika-main {
+          position: relative;
+          z-index: 1;
+        }
+      `}</style>
     </div>
   );
 }
