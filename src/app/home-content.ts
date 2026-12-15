@@ -1,15 +1,16 @@
+
 const homeContent = `
 <div class="home-landing">
 
   <!-- HERO -->
   <section class="hero-section" aria-labelledby="lintas-hero-title">
-    <img class="hero-background" src="assets/profil.JPG" alt="Tampilan udara kawasan jembatan Kota Yogyakarta">
+    <img class="hero-background" src="assets/profil.JPG" alt="Tampilan udara kawasan infrastruktur Kota Yogyakarta">
     <div class="hero-overlay"></div>
     <div class="hero-grid-pattern" aria-hidden="true"></div>
     <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
     <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
 
-    <div class="hero-coordinate hero-coordinate-top" aria-hidden="true">
+    <div class="hero-coordinate" aria-hidden="true">
       <span>07°47' LS</span><span>110°22' BT</span>
     </div>
 
@@ -79,7 +80,7 @@ const homeContent = `
         </div>
 
         <div class="hero-card-footer">
-          <span>GEOSPATIAL</span><span class="footer-separator">•</span><span>INFRASTRUCTURE</span>
+          <span>GEOSPATIAL</span><span>•</span><span>INFRASTRUCTURE</span>
           <span class="hero-card-live"><i></i> DIGITAL PLATFORM</span>
         </div>
       </aside>
@@ -96,8 +97,9 @@ const homeContent = `
       <span class="scroll-label">SCROLL UNTUK MENJELAJAHI</span>
       <i class="bi bi-chevron-down scroll-chevron"></i>
     </a>
+
     <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,64 C230,12 420,22 650,57 C900,96 1160,68 1440,18 L1440,100 L0,100 Z" fill="#071b35"/>
+      <path d="M0,64 C230,12 420,22 650,57 C900,96 1160,68 1440,18 L1440,100 L0,100 Z" fill="#f3f7fb"/>
     </svg>
   </section>
 
@@ -113,7 +115,7 @@ const homeContent = `
         </div>
 
         <div class="about-image-frame">
-          <img src="assets/background.jpg" alt="Jembatan dan kawasan Kota Yogyakarta" class="about-image">
+          <img src="assets/background.jpg" alt="Kawasan Kota Yogyakarta" class="about-image">
           <div class="about-image-overlay"></div>
           <div class="about-image-caption">
             <span class="about-caption-icon"><i class="bi bi-geo-alt-fill"></i></span>
@@ -155,6 +157,58 @@ const homeContent = `
           <span><i class="bi bi-shield-check"></i> INFORMASI TERINTEGRASI</span>
           <span><i class="bi bi-globe2"></i> BERBASIS GEOSPASIAL</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALUR INFORMASI -->
+  <section class="workflow-section">
+    <div class="workflow-container">
+      <div class="workflow-heading" data-aos="fade-up">
+        <div class="section-kicker section-kicker-center">
+          <span></span> EKOSISTEM INFORMASI <span></span>
+        </div>
+        <p class="workflow-overline">FROM DATA TO SPATIAL INSIGHT</p>
+        <h2>Satu Platform,<br><span>Beragam Sudut Pandang.</span></h2>
+        <p class="workflow-intro">
+          LINTAS menghubungkan informasi infrastruktur jembatan dalam satu
+          lingkungan digital yang mudah ditelusuri dan divisualisasikan.
+        </p>
+      </div>
+
+      <div class="workflow-grid">
+        <article class="workflow-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="workflow-card-top">
+            <span class="workflow-number">01</span>
+            <span class="workflow-icon"><i class="bi bi-database"></i></span>
+          </div>
+          <span class="workflow-label">INFORMASI</span>
+          <h3>Data Infrastruktur</h3>
+          <p>Informasi atribut dan karakteristik jembatan sebagai bagian dari basis informasi infrastruktur.</p>
+          <div class="workflow-card-bottom"><span>DATA & ATRIBUT</span><i class="bi bi-arrow-up-right"></i></div>
+        </article>
+
+        <article class="workflow-card workflow-card-featured" data-aos="fade-up" data-aos-delay="100">
+          <div class="workflow-card-top">
+            <span class="workflow-number">02</span>
+            <span class="workflow-icon"><i class="bi bi-geo-alt"></i></span>
+          </div>
+          <span class="workflow-label">LOKASI</span>
+          <h3>Informasi Geospasial</h3>
+          <p>Informasi lokasi dan persebaran jembatan yang disajikan melalui pendekatan WebGIS.</p>
+          <div class="workflow-card-bottom"><span>DATA SPASIAL</span><i class="bi bi-arrow-up-right"></i></div>
+        </article>
+
+        <article class="workflow-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="workflow-card-top">
+            <span class="workflow-number">03</span>
+            <span class="workflow-icon"><i class="bi bi-box"></i></span>
+          </div>
+          <span class="workflow-label">VISUALISASI</span>
+          <h3>Model Tiga Dimensi</h3>
+          <p>Visualisasi objek jembatan dalam bentuk tiga dimensi beserta informasi pendukungnya.</p>
+          <div class="workflow-card-bottom"><span>VISUALISASI 3D</span><i class="bi bi-arrow-up-right"></i></div>
+        </article>
       </div>
     </div>
   </section>
@@ -225,9 +279,9 @@ const homeContent = `
 
   <!-- FOOTER -->
   <footer class="footer-custom">
-    <div class="footer-top">
+    <div class="footer-main">
       <div class="footer-container">
-        <div class="footer-left">
+        <div class="footer-identity">
           <div class="footer-logos">
             <img src="assets/logo.png" alt="Logo DPUPKP Kota Yogyakarta" class="footer-logo footer-logo-dpupkp">
             <img src="assets/jogja.png" alt="Logo Pemerintah Kota Yogyakarta" class="footer-logo footer-logo-jogja">
@@ -235,15 +289,16 @@ const homeContent = `
 
           <div class="footer-agency">
             <span class="footer-kicker">PENGELOLA PLATFORM</span>
-            <strong>Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman</strong>
-            <p>Kota Yogyakarta</p>
+            <h2>Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman</h2>
+            <p>Pemerintah Kota Yogyakarta</p>
           </div>
         </div>
 
-        <div class="footer-right">
-          <div>
+        <div class="footer-contact">
+          <div class="footer-contact-heading">
             <span class="footer-kicker">TERHUBUNG DENGAN KAMI</span>
             <h3>Kontak & Informasi</h3>
+            <p>Ikuti kanal resmi dan informasi instansi.</p>
           </div>
 
           <div class="social-links">
@@ -254,11 +309,19 @@ const homeContent = `
           </div>
         </div>
       </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-signature">
+        <span class="footer-signature-mark"></span>
+        <span>LAYANAN INFORMASI JEMBATAN KOTA YOGYAKARTA</span>
+        <span class="footer-signature-right">GEOSPATIAL INFORMATION SYSTEM</span>
+      </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© 2025 Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman Kota Yogyakarta</span>
-      <span class="footer-bottom-tag">LINTAS · INFORMASI GEOSPASIAL</span>
+      <span>© 2025 Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman Kota Yogyakarta. Seluruh hak cipta dilindungi.</span>
+      <span class="footer-bottom-tag">LINTAS <i class="bi bi-dot"></i> INFORMASI GEOSPASIAL</span>
     </div>
   </footer>
 
