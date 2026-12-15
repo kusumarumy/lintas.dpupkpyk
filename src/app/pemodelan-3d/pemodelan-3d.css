@@ -674,10 +674,28 @@
 
 .lintas-directory {
   min-height: calc(100vh - 70px);
-  padding-top: 175px;
+  padding-top: 104px;
   padding-bottom: 20px;
-  background: #edf3f8;
-  color: #183b59;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 0%,
+      rgba(91, 166, 207, 0.24),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 90% 45%,
+      rgba(61, 137, 181, 0.20),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      #183b5c 0%,
+      #204d70 48%,
+      #193f61 100%
+    );
+
+  color: #eaf3f8;
   font-family: inherit;
 }
 
@@ -732,7 +750,6 @@
   box-shadow: 0 3px 12px rgba(11, 54, 91, 0.035);
 }
 
-/* RESPONSIVE */
 @media (max-width: 700px) {
   .lintas-directory {
     padding-top: 78px;
