@@ -185,6 +185,15 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [fullscreen, setFullscreen] = useState(false);
+  const [activePanel, setActivePanel] = useState<
+    | "layers"
+    | "visual"
+    | "measurement"
+    | "camera"
+    | "environment"
+    | "advanced"
+    | null
+  >(null);
 
   const [layers, setLayers] = useState<CesiumLayerState>({
     area: true,
@@ -953,15 +962,60 @@ measurementEntitiesRef.current.push(line);
 
       <div className="cesium-map" ref={containerRef} />
 
-      {/* RIGHT CONTROL PANEL */}
-      <aside className="cesium-control-panel">
+      {/* FLOATING CONTROL RAIL */}
+      <nav className="cesium-tool-rail" aria-label="Kontrol peta">
+        <div className="cesium-tool-rail-brand" title="LINTAS 3D">L</div>
+        {[
+          { id: "layers", icon: "▤", label: "Layer Manager" },
+          { id: "visual", icon: "◐", label: "Visual Settings" },
+          { id: "measurement", icon: "⌁", label: "Measurement" },
+          { id: "camera", icon: "⌖", label: "Camera & Navigation" },
+          { id: "environment", icon: "☼", label: "Environment" },
+          { id: "advanced", icon: "⚙", label: "Advanced Tools" },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={activePanel === item.id ? "active" : ""}
+            aria-label={item.label}
+            aria-pressed={activePanel === item.id}
+            title={item.label}
+            onClick={() =>
+              setActivePanel((current) => current === item.id ? null : item.id as typeof current)
+            }
+          >
+            <span>{item.icon}</span>
+          </button>
+        ))}
+      </nav>
 
+      <aside className={`cesium-control-panel ${activePanel ? "is-open" : ""}`}>
         <div className="cesium-panel-header">
-          <strong>⚙ Kontrol Visualisasi</strong>
-          <span>LINTAS 3D WEBGIS</span>
+          <div>
+            <strong>
+              {{
+                layers: "Layer Manager",
+                visual: "Visual Settings",
+                measurement: "Measurement",
+                camera: "Camera & Navigation",
+                environment: "Environment",
+                advanced: "Advanced Tools",
+              }[activePanel ?? "layers"]}
+            </strong>
+            <span>LINTAS · 3D WEBGIS</span>
+          </div>
+          <button
+            type="button"
+            className="cesium-panel-close"
+            onClick={() => setActivePanel(null)}
+            aria-label="Tutup panel"
+          >
+            ×
+          </button>
         </div>
-
-        {/* LIGHTING */}
+        {activePanel === "visual" && (
+          <>
+{/* LIGHTING */}
         <div className="cesium-control-group">
           <h4>💡 Efek Pencahayaan</h4>
 
@@ -985,8 +1039,12 @@ measurementEntitiesRef.current.push(line);
             ))}
           </div>
         </div>
+          </>
+        )}
 
-        {/* CLIPPING */}
+        {activePanel === "advanced" && (
+          <>
+{/* CLIPPING */}
         <div className="cesium-control-group">
           <div className="cesium-control-title">
             <h4>✂ Pemotongan Model</h4>
@@ -1033,8 +1091,12 @@ measurementEntitiesRef.current.push(line);
             Geser untuk mengubah posisi bidang potong
           </span>
         </div>
+          </>
+        )}
 
-        {/* TRANSPARENCY */}
+        {activePanel === "visual" && (
+          <>
+{/* TRANSPARENCY */}
         <div className="cesium-control-group">
           <h4>◧ Transparansi Model</h4>
 
@@ -1051,8 +1113,12 @@ measurementEntitiesRef.current.push(line);
             Opasitas model: {transparency}%
           </span>
         </div>
+          </>
+        )}
 
-        {/* MEASUREMENT */}
+        {activePanel === "measurement" && (
+          <>
+{/* MEASUREMENT */}
         <div className="cesium-control-group">
           <h4>📐 Pengukuran</h4>
 
@@ -1118,8 +1184,12 @@ measurementEntitiesRef.current.push(line);
             </div>
           )}
         </div>
+          </>
+        )}
 
-        {/* NAVIGATION */}
+        {activePanel === "camera" && (
+          <>
+{/* NAVIGATION */}
         <div className="cesium-control-group">
           <h4>🧭 Navigasi Kamera</h4>
 
@@ -1137,8 +1207,12 @@ measurementEntitiesRef.current.push(line);
             </button>
           </div>
         </div>
+          </>
+        )}
 
-        {/* BLOOM */}
+        {activePanel === "visual" && (
+          <>
+{/* BLOOM */}
         <div className="cesium-control-group">
           <div className="cesium-control-title">
             <h4>✨ Bloom Effect</h4>
@@ -1153,8 +1227,12 @@ measurementEntitiesRef.current.push(line);
             </label>
           </div>
         </div>
+          </>
+        )}
 
-        {/* STREET VIEW */}
+        {activePanel === "environment" && (
+          <>
+{/* STREET VIEW */}
         <div className="cesium-control-group">
           <h4>🚶 Street View</h4>
 
@@ -1173,8 +1251,12 @@ measurementEntitiesRef.current.push(line);
             </span>
           )}
         </div>
+          </>
+        )}
 
-        {/* RIVER */}
+        {activePanel === "layers" && (
+          <>
+{/* RIVER */}
         <div className="cesium-control-group">
           <div className="cesium-control-title">
             <h4>💧 Model Sungai</h4>
@@ -1214,7 +1296,8 @@ measurementEntitiesRef.current.push(line);
             </label>
           </div>
         </div>
-
+          </>
+        )}
         <button
           className="cesium-full-button cesium-fullscreen-button"
           onClick={toggleFullscreen}
@@ -1222,7 +1305,6 @@ measurementEntitiesRef.current.push(line);
         >
           {fullscreen ? "↙ Keluar Fullscreen" : "⛶ Fullscreen"}
         </button>
-
       </aside>
 
       {/* STREET VIEW OVERLAY */}
@@ -3197,47 +3279,116 @@ function BridgeStyles() {
 }
 
 /* ==========================================
-   LINTAS CESIUM ADVANCED CONTROL PANEL
+   LINTAS FLOATING TOOL RAIL + CONTEXT PANEL
    ========================================== */
+.cesium-tool-rail {
+  position: absolute;
+  z-index: 12;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 7px;
+  border: 1px solid rgba(157, 190, 211, 0.2);
+  border-radius: 14px;
+  background: rgba(7, 25, 42, 0.94);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+}
+
+.cesium-tool-rail-brand {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 5px;
+  color: #09243a;
+  background: #f2c14e;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.cesium-tool-rail button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: #b8cad8;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+
+.cesium-tool-rail button span { font-size: 19px; line-height: 1; }
+.cesium-tool-rail button:hover,
+.cesium-tool-rail button.active {
+  color: #fff;
+  background: rgba(35, 126, 177, .28);
+  border-color: rgba(102, 190, 232, .48);
+}
 
 .cesium-control-panel {
   position: absolute;
-  z-index: 10;
-  top: 14px;
-  right: 14px;
-  bottom: 14px;
-  width: 285px;
-  padding: 15px;
+  z-index: 11;
+  top: 50%;
+  right: 68px;
+  bottom: auto;
+  width: 320px;
+  max-height: min(78vh, 760px);
+  padding: 16px;
   overflow-y: auto;
   overflow-x: hidden;
   color: #f1f6fb;
-  background: rgba(12, 25, 37, 0.93);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 12px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(15px);
+  background: rgba(8, 25, 40, .97);
+  border: 1px solid rgba(151, 190, 213, .24);
+  border-radius: 14px;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, .38);
+  backdrop-filter: blur(18px);
   scrollbar-width: thin;
   scrollbar-color: #50718a transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(12px, -50%);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+
+.cesium-control-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(0, -50%);
 }
 
 .cesium-panel-header {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid rgba(255,255,255,0.16);
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,.14);
 }
 
-.cesium-panel-header strong {
-  color: #f5c84b;
-  font-size: 16px;
-}
-
-.cesium-panel-header span {
-  color: #8da9bf;
-  font-size: 12px;
-  letter-spacing: 1.2px;
-  font-weight: 800;
+.cesium-panel-header > div { display: flex; flex-direction: column; gap: 5px; }
+.cesium-panel-header strong { color: #f5c84b; font-size: 15px; }
+.cesium-panel-header span { color: #8da9bf; font-size: 10px; letter-spacing: 1.2px; font-weight: 800; }
+.cesium-panel-close {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  color: #dce8f1;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 7px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .cesium-control-group {
@@ -3453,26 +3604,38 @@ function BridgeStyles() {
 }
 
 @media (max-width: 700px) {
-  .cesium-control-panel {
-    top: 8px;
-    right: 8px;
-    bottom: 8px;
-    width: 225px;
-    padding: 11px;
+  .cesium-tool-rail {
+    top: auto;
+    right: 10px;
+    bottom: 14px;
+    transform: none;
+    flex-direction: row;
+    gap: 3px;
+    padding: 6px;
+    max-width: calc(100vw - 20px);
   }
 
-  .cesium-panel-header strong {
-    font-size: 13px;
+  .cesium-tool-rail-brand { display: none; }
+  .cesium-tool-rail button { width: 35px; height: 35px; }
+
+  .cesium-control-panel,
+  .cesium-control-panel.is-open {
+    top: auto;
+    right: 10px;
+    bottom: 68px;
+    width: min(420px, calc(100vw - 20px));
+    max-height: min(62vh, 560px);
+    transform: translateY(10px);
   }
 
-  .cesium-control-group {
-    padding: 11px 0;
-  }
+  .cesium-control-panel.is-open { transform: translateY(0); }
+  .cesium-panel-header strong { font-size: 13px; }
+  .cesium-control-group { padding: 11px 0; }
 
   .cesium-streetview-overlay {
     left: 8px;
-    bottom: 8px;
-    width: calc(100% - 250px);
+    bottom: 68px;
+    width: calc(100% - 16px);
     height: 230px;
   }
 }
