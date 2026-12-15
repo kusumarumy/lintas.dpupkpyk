@@ -1,33 +1,17 @@
 "use client";
-
-/**
- * HomeViewer — pratinjau Cesium sungguhan untuk beranda LINTAS.
- *
- * - Tidak membaca R2 / GeoJSON / API apa pun. Seluruh data ada di konstanta DEMO.
- * - Tidak butuh token Cesium ion: basemap Esri + terrain datar bawaan.
- * - Komponen ini tidak merender apa-apa. Ia mencari panel `.vstage` yang dibuat
- *   oleh home-content.ts, lalu memasang viewer di dalamnya secara imperatif.
- *   SVG ilustrasi tetap ada sebagai poster dan cadangan jika WebGL gagal.
- */
-
 import { useEffect } from "react";
 import type { Entity } from "cesium";
 import "cesium/Build/Cesium/Widgets/widgets.css";
 
 type CesiumModule = typeof import("cesium");
 type CColor = InstanceType<CesiumModule["Color"]>;
-
-/**
- * GANTI dengan koordinat jembatan contoh milikmu.
- * Nilai di bawah hanya titik perkiraan di sekitar Kali Code, Yogyakarta.
- */
 const DEMO = {
-  name: "Jembatan contoh",
-  lng: 110.3735,
-  lat: -7.7845,
+  name: "Jembatan",
+  lng: 110.37125173181364,
+  lat: -7.801528460434509,
 };
 
-const LENGTH = 70; // panjang jembatan ilustrasi (m)
+const LENGTH = 70; 
 const WIDTH = 10;
 const DECK_Z = 9;
 
