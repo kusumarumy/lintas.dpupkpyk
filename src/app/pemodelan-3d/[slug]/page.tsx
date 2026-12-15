@@ -1283,8 +1283,6 @@ setMeasurementResult(
         )}
 
         {activePanel === "measurement" && (
-          <>
-{/* MEASUREMENT */}
         <div className="cesium-control-group">
           <h4>📐 Pengukuran</h4>
 
@@ -1541,9 +1539,9 @@ setMeasurementResult(
       sepanjang garis pengukuran.
     </span>
   </div>
-)}
-          </>
         )}
+      </div>
+    )}
 
 
         {activePanel === "camera" && (
