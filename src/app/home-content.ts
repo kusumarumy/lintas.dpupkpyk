@@ -2,106 +2,90 @@
 const homeContent = `
 <div class="home-landing">
 
-  <!-- HERO -->
-  <section class="hero-section" aria-labelledby="lintas-hero-title">
-    <img class="hero-background" src="assets/profil.JPG" alt="Tampilan udara kawasan infrastruktur Kota Yogyakarta">
-    <div class="hero-overlay"></div>
-    <div class="hero-grid-pattern" aria-hidden="true"></div>
-    <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
-    <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+ 
+<!-- HERO — PREMIUM GEOSPATIAL -->
+<section class="hero-section hero-clean" aria-labelledby="lintas-hero-title">
+  <img
+    class="hero-background"
+    src="assets/profil.JPG"
+    alt="Tampilan udara kawasan infrastruktur jembatan Kota Yogyakarta"
+  >
 
-    <div class="hero-coordinate" aria-hidden="true">
-      <span>07°47' LS</span><span>110°22' BT</span>
+  <div class="hero-clean-overlay"></div>
+
+  <div class="hero-clean-content">
+    <div class="hero-clean-copy" data-aos="fade-up">
+      <div class="hero-clean-eyebrow">
+        <span class="hero-clean-dot"></span>
+        SISTEM INFORMASI GEOSPASIAL
+      </div>
+
+      <div class="hero-clean-overline">
+        INFRASTRUCTURE INTELLIGENCE PLATFORM
+      </div>
+
+      <h1 id="lintas-hero-title">
+        Mengenal Infrastruktur
+        <span>Jembatan <em>Yogyakarta.</em></span>
+      </h1>
+
+      <p class="hero-clean-description">
+        Layanan Informasi Jembatan Kota Yogyakarta (LINTAS) menghadirkan
+        informasi infrastruktur dalam satu platform geospasial yang
+        terintegrasi, informatif, dan interaktif.
+      </p>
+
+      <div class="hero-clean-actions">
+        <a href="/persebaran" class="hero-clean-cta">
+          <span>Jelajahi WebGIS</span>
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+
+        <a href="#tentang-lintas" class="hero-clean-secondary">
+          Pelajari LINTAS
+          <i class="bi bi-arrow-down-right"></i>
+        </a>
+      </div>
+
+      <div class="hero-clean-agency">
+        <span></span>
+        DIKELOLA OLEH DINAS PUPKP KOTA YOGYAKARTA
+      </div>
     </div>
+  </div>
 
-    <div class="hero-inner">
-      <div class="hero-copy" data-aos="fade-up">
-        <div class="hero-eyebrow">
-          <span class="hero-eyebrow-mark"><i class="bi bi-crosshair"></i></span>
-          <span>SISTEM INFORMASI GEOSPASIAL</span>
-          <span class="hero-eyebrow-line"></span>
+  <div class="hero-clean-bottom">
+    <div class="hero-clean-bottom-inner">
+      <div class="hero-clean-bottom-intro">
+        <span class="hero-clean-bottom-label">SATU PLATFORM</span>
+        <strong>Informasi infrastruktur jembatan</strong>
+      </div>
+
+      <div class="hero-clean-services">
+        <div class="hero-clean-service">
+          <i class="bi bi-bar-chart-line"></i>
+          <span>Data & Statistik</span>
         </div>
 
-        <div class="hero-overline">INFRASTRUCTURE INTELLIGENCE PLATFORM</div>
-
-        <h1 id="lintas-hero-title">
-          <span class="hero-title-white">Layanan Informasi</span>
-          <span class="hero-title-yellow">Jembatan Kota</span>
-          <span class="hero-title-white">Yogyakarta <span class="hero-acronym">(LINTAS)</span></span>
-        </h1>
-
-        <div class="hero-title-line"></div>
-
-        <p class="hero-description">
-          Satu platform digital untuk mengenali, memantau, dan memahami
-          kondisi infrastruktur jembatan Kota Yogyakarta melalui informasi geospasial.
-        </p>
-
-        <div class="hero-actions">
-          <a href="/persebaran" class="hero-cta">
-            <i class="bi bi-map-fill"></i>
-            <span>Jelajahi WebGIS</span>
-            <i class="bi bi-arrow-up-right"></i>
-          </a>
-          <a href="#tentang-lintas" class="hero-secondary-link">
-            Kenali LINTAS <i class="bi bi-arrow-down"></i>
-          </a>
+        <div class="hero-clean-service">
+          <i class="bi bi-geo-alt"></i>
+          <span>Informasi Geospasial</span>
         </div>
 
-        <div class="hero-meta">
-          <span class="hero-meta-line"></span>
-          <span>DINAS PUPKP KOTA YOGYAKARTA</span>
+        <div class="hero-clean-service">
+          <i class="bi bi-box"></i>
+          <span>Visualisasi 3D</span>
         </div>
       </div>
 
-      <aside class="hero-info-card" data-aos="fade-left" data-aos-delay="150" aria-label="Cakupan informasi LINTAS">
-        <div class="hero-info-heading">
-          <span class="status-dot"></span>
-          <span>RUANG INFORMASI LINTAS</span>
-          <span class="hero-info-index">01 — 03</span>
-        </div>
-
-        <div class="hero-info-item">
-          <div class="hero-info-icon"><i class="bi bi-bar-chart-line"></i></div>
-          <div><strong>Data Jembatan</strong><span>Informasi infrastruktur</span></div>
-          <i class="bi bi-arrow-up-right item-arrow"></i>
-        </div>
-
-        <div class="hero-info-item">
-          <div class="hero-info-icon"><i class="bi bi-geo-alt"></i></div>
-          <div><strong>Data Geospasial</strong><span>Lokasi dan persebaran</span></div>
-          <i class="bi bi-arrow-up-right item-arrow"></i>
-        </div>
-
-        <div class="hero-info-item">
-          <div class="hero-info-icon"><i class="bi bi-box"></i></div>
-          <div><strong>Model Tiga Dimensi</strong><span>Visualisasi infrastruktur</span></div>
-          <i class="bi bi-arrow-up-right item-arrow"></i>
-        </div>
-
-        <div class="hero-card-footer">
-          <span>GEOSPATIAL</span><span>•</span><span>INFRASTRUCTURE</span>
-          <span class="hero-card-live"><i></i> DIGITAL PLATFORM</span>
-        </div>
-      </aside>
+      <a href="#tentang-lintas" class="hero-clean-scroll">
+        SCROLL TO EXPLORE
+        <i class="bi bi-arrow-down"></i>
+      </a>
     </div>
+  </div>
+</section>
 
-    <div class="hero-bottom-line" aria-hidden="true">
-      <span>YOGYAKARTA</span>
-      <span>GEOSPATIAL INFORMATION SYSTEM</span>
-      <span>EST. DPUPKP</span>
-    </div>
-
-    <a href="#tentang-lintas" class="hero-scroll-indicator" aria-label="Gulir ke bagian Tentang LINTAS">
-      <span class="scroll-mouse"><i class="bi bi-mouse"></i></span>
-      <span class="scroll-label">SCROLL UNTUK MENJELAJAHI</span>
-      <i class="bi bi-chevron-down scroll-chevron"></i>
-    </a>
-
-    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,64 C230,12 420,22 650,57 C900,96 1160,68 1440,18 L1440,100 L0,100 Z" fill="#f3f7fb"/>
-    </svg>
-  </section>
 
   <!-- TENTANG LINTAS -->
   <section id="tentang-lintas" class="about-section">
