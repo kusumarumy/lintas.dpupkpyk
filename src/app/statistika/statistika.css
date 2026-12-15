@@ -2683,3 +2683,322 @@
   }
 }
 
+/* =========================================================
+   LINTAS — FINAL NAVY BACKGROUND + HIGH CONTRAST TEXT
+   Override akhir agar halaman Statistika konsisten dengan
+   halaman Pemodelan 3D. Struktur dan responsivitas dipertahankan.
+========================================================= */
+
+.statistika-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: clip;
+  color: #f3f8fc;
+  background: linear-gradient(
+    135deg,
+    #061d35 0%,
+    #082743 48%,
+    #061b32 100%
+  );
+}
+
+/* Grid teknis dan garis geometris cyan */
+.statistika-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.78;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 49px,
+      rgba(37, 133, 170, 0.15) 50px,
+      transparent 51px
+    ),
+    linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 49px,
+      rgba(37, 133, 170, 0.13) 50px,
+      transparent 51px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 118px,
+      rgba(35, 119, 157, 0.10) 119px,
+      rgba(35, 119, 157, 0.10) 121px,
+      transparent 122px,
+      transparent 238px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0,
+      transparent 178px,
+      rgba(35, 119, 157, 0.08) 179px,
+      rgba(35, 119, 157, 0.08) 181px,
+      transparent 182px,
+      transparent 356px
+    );
+  background-size:
+    100px 100px,
+    100px 100px,
+    340px 340px,
+    420px 420px;
+  background-position: center top;
+}
+
+/* Background ilustrasi lama dimatikan agar tidak menimpa grid */
+.statistika-page .st-digital-twin-bg {
+  display: none !important;
+}
+
+/* Pastikan seluruh isi dashboard berada di atas background */
+.statistika-page .statistika-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Panel utama dibuat gelap transparan seperti acuan */
+.statistika-page .st-filter-panel,
+.statistika-page .st-panel {
+  border-color: rgba(190, 218, 235, 0.72);
+  background: rgba(5, 31, 54, 0.72);
+  color: #f3f8fc;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Judul, label, isi daftar, angka, dan keterangan pada panel gelap */
+.statistika-page .st-filter-title strong,
+.statistika-page .st-filter-title span,
+.statistika-page .st-filter-controls label,
+.statistika-page .st-panel-heading h2,
+.statistika-page .st-panel-kicker,
+.statistika-page .st-footnote,
+.statistika-page .st-donut-legend span,
+.statistika-page .st-donut-legend strong,
+.statistika-page .st-donut-legend small,
+.statistika-page .st-region-rank,
+.statistika-page .st-region-list strong,
+.statistika-page .st-region-list span:not(.st-region-rank),
+.statistika-page .st-region-list b,
+.statistika-page .st-dimension-list span,
+.statistika-page .st-dimension-list strong,
+.statistika-page .st-dimension-list strong small,
+.statistika-page .st-dimension-list em,
+.statistika-page .st-attention-list strong,
+.statistika-page .st-attention-list span,
+.statistika-page .st-model-list > div > span,
+.statistika-page .st-model-list strong,
+.statistika-page .st-model-list small,
+.statistika-page .st-register-footer,
+.statistika-page .st-no-data,
+.statistika-page .st-empty-inline,
+.statistika-page .st-exec-region-meta > span,
+.statistika-page .st-exec-region-meta > strong,
+.statistika-page .st-exec-region-meta > b,
+.statistika-page .st-exec-region-meta > b em,
+.statistika-page .st-exec-attention-list strong,
+.statistika-page .st-exec-attention-list small,
+.statistika-page .st-exec-condition-summary > span,
+.statistika-page .st-exec-condition-summary > strong,
+.statistika-page .st-operational-legend span {
+  color: #f3f8fc !important;
+}
+
+/* Teks pendukung dibuat sedikit redup, tetapi tetap terbaca */
+.statistika-page .st-hero p,
+.statistika-page .st-hero-side small,
+.statistika-page .st-updated,
+.statistika-page .st-updated-icon,
+.statistika-page .st-operational-legend,
+.statistika-page .st-exec-region-panel .st-footnote {
+  color: #c5d7e5 !important;
+}
+
+/* Badge nomor panel tetap terang */
+.statistika-page .st-panel-number {
+  border-color: rgba(205, 225, 239, 0.35);
+  background: #edf5fa;
+  color: #245779;
+}
+
+/* Input tetap terang agar mudah digunakan */
+.statistika-page .st-filter-controls select,
+.statistika-page .st-register-toolbar select,
+.statistika-page .st-search {
+  border-color: #b8ccda;
+  background: #f4f8fb;
+  color: #173b56;
+}
+
+.statistika-page .st-search input {
+  color: #173b56;
+}
+
+.statistika-page .st-search input::placeholder {
+  color: #71899b;
+}
+
+/* Tab navigasi tetap terang, tab aktif tetap biru */
+.statistika-page .st-tabs {
+  border-color: rgba(190, 218, 235, 0.65);
+  background: #e4edf4;
+}
+
+.statistika-page .st-tabs button {
+  color: #31536d;
+}
+
+.statistika-page .st-tabs button span {
+  color: #71899b;
+}
+
+.statistika-page .st-tabs button.is-active {
+  color: #fff;
+}
+
+.statistika-page .st-tabs button.is-active span {
+  color: #f6d45e;
+}
+
+/* Kartu KPI putih tetap memakai teks gelap */
+.statistika-page .st-kpi:not(.st-kpi-primary),
+.statistika-page .st-exec-card:not(.st-exec-total) {
+  background: #f7fafc;
+}
+
+.statistika-page .st-kpi:not(.st-kpi-primary) > span,
+.statistika-page .st-exec-card:not(.st-exec-total) > span {
+  color: #526b80 !important;
+}
+
+.statistika-page .st-kpi:not(.st-kpi-primary) strong,
+.statistika-page .st-exec-card:not(.st-exec-total) > strong {
+  color: #102f49 !important;
+}
+
+.statistika-page .st-kpi:not(.st-kpi-primary) small,
+.statistika-page .st-exec-card:not(.st-exec-total) > small {
+  color: #718597 !important;
+}
+
+/* Kartu status operasional dan ringkasan tetap terang */
+.statistika-page .st-status-cards > div,
+.statistika-page .st-operational-summary,
+.statistika-page .st-summary-strip {
+  border-color: #dce8f0;
+  background: #f3f8fb;
+}
+
+.statistika-page .st-status-cards > div strong,
+.statistika-page .st-status-cards > div span,
+.statistika-page .st-status-cards > div small,
+.statistika-page .st-operational-summary span,
+.statistika-page .st-operational-summary strong,
+.statistika-page .st-operational-summary p,
+.statistika-page .st-summary-strip span,
+.statistika-page .st-summary-strip strong {
+  color: #173b56 !important;
+}
+
+/* Donut tetap memiliki pusat putih dan angka gelap */
+.statistika-page .st-donut > div {
+  border-color: #fff;
+  background: #fff;
+}
+
+.statistika-page .st-donut > div strong {
+  color: #173b56 !important;
+}
+
+.statistika-page .st-donut > div span {
+  color: #718597 !important;
+}
+
+/* Tabel menggunakan permukaan gelap dengan teks putih */
+.statistika-page .st-table-wrap {
+  border-color: rgba(190, 218, 235, 0.45);
+}
+
+.statistika-page .st-table th {
+  background: rgba(20, 66, 96, 0.95);
+  color: #f3f8fc;
+}
+
+.statistika-page .st-table td,
+.statistika-page .st-table td strong {
+  border-bottom-color: rgba(190, 218, 235, 0.22);
+  color: #e5eff6;
+}
+
+.statistika-page .st-table tbody tr:nth-child(even) td,
+.statistika-page .st-table tbody tr:hover td {
+  background: rgba(30, 82, 115, 0.34);
+}
+
+/* Garis pemisah dan scrollbar pada panel gelap */
+.statistika-page .st-region-list > div,
+.statistika-page .st-attention-list > div,
+.statistika-page .st-dimension-list > div,
+.statistika-page .st-model-list > div,
+.statistika-page .st-status-list > div {
+  border-bottom-color: rgba(190, 218, 235, 0.28);
+}
+
+.statistika-page .st-region-list,
+.statistika-page .st-exec-region-list,
+.statistika-page .st-exec-attention-list,
+.statistika-page .st-attention-list,
+.statistika-page .st-model-list {
+  scrollbar-color: #7e9db3 rgba(218, 233, 243, 0.16);
+}
+
+.statistika-page .st-region-list::-webkit-scrollbar-track,
+.statistika-page .st-exec-region-list::-webkit-scrollbar-track,
+.statistika-page .st-exec-attention-list::-webkit-scrollbar-track,
+.statistika-page .st-attention-list::-webkit-scrollbar-track,
+.statistika-page .st-model-list::-webkit-scrollbar-track {
+  background: rgba(218, 233, 243, 0.16);
+}
+
+.statistika-page .st-region-list::-webkit-scrollbar-thumb,
+.statistika-page .st-exec-region-list::-webkit-scrollbar-thumb,
+.statistika-page .st-exec-attention-list::-webkit-scrollbar-thumb,
+.statistika-page .st-attention-list::-webkit-scrollbar-thumb,
+.statistika-page .st-model-list::-webkit-scrollbar-thumb {
+  background: #7e9db3;
+}
+
+/* Jaga kontras badge kondisi berwarna */
+.statistika-page .st-condition-pill,
+.statistika-page .st-attention-list em,
+.statistika-page .st-model-list em,
+.statistika-page .st-model-pill {
+  font-weight: 850;
+}
+
+/* Link dan tombol teks */
+.statistika-page .st-text-button {
+  color: #9bd9f2;
+}
+
+.statistika-page .st-text-button:hover {
+  color: #fff;
+}
+
+/* Penyesuaian latar grid pada layar kecil */
+@media (max-width: 600px) {
+  .statistika-page::before {
+    opacity: 0.58;
+    background-size:
+      80px 80px,
+      80px 80px,
+      280px 280px,
+      340px 340px;
+  }
+}
