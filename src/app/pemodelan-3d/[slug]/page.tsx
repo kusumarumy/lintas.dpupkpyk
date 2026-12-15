@@ -213,11 +213,12 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
   const [fogEnabled, setFogEnabled] = useState(true);
   const [atmosphereEnabled, setAtmosphereEnabled] = useState(true);
   const [shadowsEnabled, setShadowsEnabled] = useState(false);
-  const [terrainExaggeration, setTerrainExaggeration] = useState(1);
-  const [layerViewDistance, setLayerViewDistance] = useState(450);
+  const [clipDirection, setClipDirection] = useState<"top-down" | "bottom-up">("top-down");
+  const [fxaaEnabled, setFxaaEnabled] = useState(true);
+  const [atmosphereBrightness, setAtmosphereBrightness] = useState(0.1);
 
   const [measurementMode, setMeasurementMode] = useState<
-    "none" | "distance" | "area" | "height" | "profile-longitudinal" | "profile-cross"
+    "none" | "distance" | "area" | "height" | "profile-longitudinal" | "profile-cross" | "slope"
   >("none");
 
   const [measurementResult, setMeasurementResult] = useState("");
@@ -578,7 +579,7 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
         ? new CesiumRuntime.Cartesian3(1, 0, 0)
         : clipAxis === "y"
           ? new CesiumRuntime.Cartesian3(0, 1, 0)
-          : new CesiumRuntime.Cartesian3(0, 0, 1);
+          : new CesiumRuntime.Cartesian3(0, 0, clipDirection === "top-down" ? -1 : 1);
 
     // Buat collection baru jika belum tersedia.
     main.clippingPlanes = new CesiumRuntime.ClippingPlaneCollection({
@@ -597,7 +598,7 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
       // Tidak perlu menghapus collection saat efek berjalan ulang.
       // Collection akan diperbarui oleh efek berikutnya.
     };
-  }, [clipping, clipAxis, clipPosition, loading]);
+  }, [clipping, clipAxis, clipPosition, clipDirection, loading]);
 
 
   // =====================================================
@@ -628,8 +629,9 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
     scene.fog.enabled = fogEnabled;
     if (scene.skyAtmosphere) scene.skyAtmosphere.show = atmosphereEnabled;
     if (scene.shadowMap) scene.shadowMap.enabled = shadowsEnabled;
-    scene.verticalExaggeration = terrainExaggeration;
-  }, [terrainVisible, fogEnabled, atmosphereEnabled, shadowsEnabled, terrainExaggeration, loading]);
+    if (scene.postProcessStages.fxaa) scene.postProcessStages.fxaa.enabled = fxaaEnabled;
+    if (scene.skyAtmosphere) scene.skyAtmosphere.brightnessShift = atmosphereBrightness;
+  }, [terrainVisible, fogEnabled, atmosphereEnabled, shadowsEnabled, fxaaEnabled, atmosphereBrightness, loading]);
 
   // =====================================================
   // NAVIGATION
@@ -750,7 +752,9 @@ const setCameraView = useCallback(
     setFogEnabled(true);
     setAtmosphereEnabled(true);
     setShadowsEnabled(false);
-    setTerrainExaggeration(1);
+    setClipDirection("top-down");
+    setFxaaEnabled(true);
+    setAtmosphereBrightness(0.1);
     setMeasurementMode("none");
     clearMeasurements();
     setStreetViewOpen(false);
@@ -894,7 +898,7 @@ const setCameraView = useCallback(
         setMeasurementMode("none");
       }
 
-      if ((measurementMode === "profile-longitudinal" || measurementMode === "profile-cross") && points.length >= 2) {
+      if ((measurementMode === "profile-longitudinal" || measurementMode === "profile-cross" || measurementMode === "slope") && points.length >= 2) {
         const terrainProvider = terrainProviderRef.current;
         if (!terrainProvider) {
           setMeasurementResult("Terrain provider belum tersedia untuk sampling profil.");
@@ -905,7 +909,7 @@ const setCameraView = useCallback(
         const end = CesiumRuntime.Cartographic.fromCartesian(points[1]);
         const geodesic = new CesiumRuntime.EllipsoidGeodesic(start, end);
         const totalDistance = geodesic.surfaceDistance;
-        const count = 31;
+        const count = 121;
         const positions = Array.from({ length: count }, (_, index) => {
           const fraction = index / (count - 1);
           return geodesic.interpolateUsingFraction(fraction, new CesiumRuntime.Cartographic());
@@ -926,7 +930,15 @@ const setCameraView = useCallback(
           const min = Math.min(...elevations);
           const max = Math.max(...elevations);
           const mean = elevations.reduce((sum, value) => sum + value, 0) / elevations.length;
-          setMeasurementResult(`${measurementMode === "profile-longitudinal" ? "Profil memanjang" : "Profil melintang"} · ${totalDistance.toFixed(2)} m · Min ${min.toFixed(2)} m · Maks ${max.toFixed(2)} m · Rata-rata ${mean.toFixed(2)} m · ${valid.length}/${count} sampel valid. Tinggi mengikuti datum terrain provider.`);
+          const segmentSlopes = valid.slice(1).map((item, index) => {
+            const previous = valid[index];
+            const run = item.distance - previous.distance;
+            return run > 0 ? ((item.elevation - previous.elevation) / run) * 100 : 0;
+          });
+          const maxSlope = segmentSlopes.length ? Math.max(...segmentSlopes.map(Math.abs)) : 0;
+          const avgSlope = segmentSlopes.length ? segmentSlopes.reduce((sum, value) => sum + Math.abs(value), 0) / segmentSlopes.length : 0;
+          const title = measurementMode === "profile-longitudinal" ? "Profil memanjang" : measurementMode === "profile-cross" ? "Profil melintang" : "Analisis kemiringan";
+          setMeasurementResult(`${title} · Panjang ${totalDistance.toFixed(2)} m · Elevasi min ${min.toFixed(2)} m · maks ${max.toFixed(2)} m · rata-rata ${mean.toFixed(2)} m · kemiringan absolut rata-rata ${avgSlope.toFixed(2)}% · maksimum ${maxSlope.toFixed(2)}% · ${valid.length}/${count} sampel valid. Elevasi mengikuti datum terrain provider.`);
         }).catch((sampleError) => {
           console.error("Terrain profile sampling failed:", sampleError);
           setMeasurementResult("Sampling profil gagal. Periksa koneksi dan cakupan terrain provider.");
@@ -1056,17 +1068,17 @@ const setCameraView = useCallback(
     if (kind === "river") {
       const target = tilesetsRef.current.river;
       if (target && !target.isDestroyed()) {
-        viewer.flyTo(target, { duration: 1.5, offset: new CesiumRuntime.HeadingPitchRange(0, CesiumRuntime.Math.toRadians(-25), Math.max(target.boundingSphere.radius * 2.5, layerViewDistance)) });
+        viewer.flyTo(target, { duration: 1.5, offset: new CesiumRuntime.HeadingPitchRange(0, CesiumRuntime.Math.toRadians(-25), Math.max(target.boundingSphere.radius * 2.8, 80)) });
       }
       return;
     }
     const target = kind === "area" ? tilesetsRef.current.area : null;
     if (target && !target.isDestroyed()) {
-      viewer.flyTo(target, { duration: 1.5, offset: new CesiumRuntime.HeadingPitchRange(0, CesiumRuntime.Math.toRadians(-35), Math.max(target.boundingSphere.radius * 2.5, layerViewDistance)) });
+      viewer.flyTo(target, { duration: 1.5, offset: new CesiumRuntime.HeadingPitchRange(0, CesiumRuntime.Math.toRadians(-35), Math.max(target.boundingSphere.radius * 2.8, 80)) });
     } else {
-      viewer.camera.flyTo({ destination: CesiumRuntime.Cartesian3.fromDegrees(bridge.identity.longitude, bridge.identity.latitude, kind === "terrain" ? layerViewDistance : layerViewDistance + 200), duration: 1.5 });
+      viewer.camera.flyTo({ destination: CesiumRuntime.Cartesian3.fromDegrees(bridge.identity.longitude, bridge.identity.latitude, kind === "terrain" ? 500 : 700), duration: 1.5 });
     }
-  }, [bridge, layerViewDistance]);
+  }, [bridge]);
 
   // =====================================================
   // USER INTERFACE
@@ -1114,7 +1126,6 @@ const setCameraView = useCallback(
       <aside className={`cesium-control-panel ${activePanel ? "is-open" : ""}`}>
         <div className="cesium-panel-header">
           <div>
-            <span className="cesium-panel-brand">LINTAS <i>3D</i></span>
             <strong>
               {{
                 layers: "Layer Manager",
@@ -1125,7 +1136,6 @@ const setCameraView = useCallback(
                 advanced: "Advanced Tools",
               }[activePanel ?? "layers"]}
             </strong>
-            <span className="cesium-panel-kicker">GEOSPATIAL WORKSPACE</span>
           </div>
           <div className="cesium-panel-actions">
             <button
@@ -1229,8 +1239,14 @@ const setCameraView = useCallback(
             onChange={(e) => setClipPosition(Number(e.target.value))}
           />
 
+          {clipAxis === "z" && (
+            <div className="cesium-inline-options cesium-clip-direction">
+              <label><input type="radio" checked={clipDirection === "top-down"} onChange={() => setClipDirection("top-down")} /> Dari atas ke bawah</label>
+              <label><input type="radio" checked={clipDirection === "bottom-up"} onChange={() => setClipDirection("bottom-up")} /> Dari bawah ke atas</label>
+            </div>
+          )}
           <span className="cesium-hint">
-            {clipAxis === "z" ? "Geser bidang potong horizontal (atas/bawah)." : "Geser bidang potong vertikal pada sumbu X/Y."}
+            {clipAxis === "z" ? "Bidang horizontal bergerak pada elevasi Z. Pilih arah pemotongan sesuai sisi model yang ingin dibuka." : "Bidang vertikal mengikuti sumbu X atau Y model."}
           </span>
         </div>
         <div className="cesium-control-group">
@@ -1315,6 +1331,14 @@ const setCameraView = useCallback(
             </button>
 
             <button
+              className={measurementMode === "slope" ? "active" : ""}
+              onClick={() => { clearMeasurements(); setMeasurementMode("slope"); }}
+              type="button"
+            >
+              ⛰ Analisis Kemiringan
+            </button>
+
+            <button
               className={measurementMode === "height" ? "active" : ""}
               onClick={() => {
                 clearMeasurements();
@@ -1340,8 +1364,8 @@ const setCameraView = useCallback(
             <p className="cesium-hint">
               {measurementMode === "distance" &&
                 "Klik dua titik untuk mengukur jarak."}
-              {(measurementMode === "profile-longitudinal" || measurementMode === "profile-cross") &&
-                "Klik titik awal dan akhir garis profil pada permukaan terrain. Sampling elevasi DTM akan dilakukan setelah garis selesai."}
+              {(measurementMode === "profile-longitudinal" || measurementMode === "profile-cross" || measurementMode === "slope") &&
+                "Klik titik awal dan akhir pada terrain. Sistem mengambil 121 sampel elevasi sepanjang garis untuk menyusun profil dan menghitung kemiringan tiap segmen."}
               {measurementMode === "height" &&
                 "Klik titik bawah dan titik atas."}
               {measurementMode === "area" &&
@@ -1356,17 +1380,41 @@ const setCameraView = useCallback(
           )}
           {profileSamples.length > 1 && (
             <div className="cesium-profile-result">
-              <strong>Grafik elevasi terrain</strong>
-              <svg viewBox="0 0 320 112" role="img" aria-label="Grafik profil elevasi terrain">
-                <polyline fill="none" stroke="#f2b705" strokeWidth="2.5" strokeLinejoin="round" points={profileSamples.map((sample, index) => {
-                  const min = Math.min(...profileSamples.map((item) => item.elevation));
-                  const max = Math.max(...profileSamples.map((item) => item.elevation));
-                  const x = 8 + (index / (profileSamples.length - 1)) * 304;
-                  const y = 8 + (max === min ? 48 : (max - sample.elevation) / (max - min) * 88);
-                  return `${x},${y}`;
-                }).join(" ")} />
+              <strong>Profil elevasi &amp; kemiringan terrain</strong>
+              <div className="cesium-profile-legend">
+                <span><i className="slope-up" /> Naik</span>
+                <span><i className="slope-down" /> Turun</span>
+                <span><i className="slope-flat" /> Relatif datar</span>
+              </div>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Grafik profil elevasi dengan sumbu jarak dan elevasi">
+                <line x1="42" y1="12" x2="42" y2="150" stroke="#8296a8" strokeWidth="1" />
+                <line x1="42" y1="150" x2="346" y2="150" stroke="#8296a8" strokeWidth="1" />
+                {[0,1,2,3].map((tick) => <g key={tick}><line x1="42" y1={18 + tick * 42} x2="346" y2={18 + tick * 42} stroke="rgba(180,200,215,.14)" strokeDasharray="3 4"/><text x="36" y={21 + tick * 42} textAnchor="end" fill="#a8bac9" fontSize="9">{(Math.max(...profileSamples.map(v=>v.elevation)) - tick * (Math.max(...profileSamples.map(v=>v.elevation))-Math.min(...profileSamples.map(v=>v.elevation)))/3).toFixed(1)}</text></g>)}
+                {profileSamples.slice(1).map((sample, index) => {
+                  const prev = profileSamples[index];
+                  const min = Math.min(...profileSamples.map(v => v.elevation));
+                  const max = Math.max(...profileSamples.map(v => v.elevation));
+                  const x1 = 44 + (index / (profileSamples.length - 1)) * 300;
+                  const x2 = 44 + ((index + 1) / (profileSamples.length - 1)) * 300;
+                  const y1 = 18 + (max === min ? 1.5 : (max - prev.elevation) / (max - min) * 126);
+                  const y2 = 18 + (max === min ? 1.5 : (max - sample.elevation) / (max - min) * 126);
+                  const run = sample.distance - prev.distance;
+                  const slope = run > 0 ? ((sample.elevation - prev.elevation) / run) * 100 : 0;
+                  const stroke = slope > 0.5 ? "#3296ff" : slope < -0.5 ? "#ef5350" : "#a9b5c0";
+                  return <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeWidth="2.5" strokeLinecap="round"><title>{`Jarak ${sample.distance.toFixed(1)} m · elevasi ${sample.elevation.toFixed(2)} m · kemiringan ${slope.toFixed(2)}%`}</title></line>;
+                })}
+                <text x="194" y="178" textAnchor="middle" fill="#c1d0dc" fontSize="10">Jarak sepanjang garis (m)</text>
+                <text x="10" y="84" textAnchor="middle" fill="#c1d0dc" fontSize="10" transform="rotate(-90 10 84)">Elevasi (m)</text>
+                <text x="44" y="163" fill="#a8bac9" fontSize="9">0</text>
+                <text x="344" y="163" textAnchor="end" fill="#a8bac9" fontSize="9">{profileSamples[profileSamples.length-1].distance.toFixed(1)}</text>
               </svg>
-              <span>{profileSamples.length} titik sampel terrain</span>
+              <div className="cesium-profile-stats">
+                <span>Elevasi minimum <b>{Math.min(...profileSamples.map(v=>v.elevation)).toFixed(2)} m</b></span>
+                <span>Elevasi maksimum <b>{Math.max(...profileSamples.map(v=>v.elevation)).toFixed(2)} m</b></span>
+                <span>Rentang elevasi <b>{(Math.max(...profileSamples.map(v=>v.elevation))-Math.min(...profileSamples.map(v=>v.elevation))).toFixed(2)} m</b></span>
+                <span>Jumlah sampel <b>{profileSamples.length}</b></span>
+              </div>
+              <span>Garis biru = elevasi naik · merah = elevasi turun · abu-abu = relatif datar (ambang ±0,5%).</span>
             </div>
           )}
         </div>
@@ -1417,12 +1465,27 @@ const setCameraView = useCallback(
             </label>
           </div>
         </div>
+        <div className="cesium-control-group">
+          <div className="cesium-control-title">
+            <h4>▧ Anti-aliasing (FXAA)</h4>
+            <label className="cesium-switch">
+              <input type="checkbox" checked={fxaaEnabled} onChange={(e) => setFxaaEnabled(e.target.checked)} />
+              <span />
+            </label>
+          </div>
+          <span className="cesium-hint">Menghaluskan tepi objek dan garis pada tampilan 3D. Matikan jika perangkat mengalami penurunan performa.</span>
+        </div>
+        <div className="cesium-control-group">
+          <h4>☼ Intensitas atmosfer</h4>
+          <input className="cesium-range" type="range" min="-0.5" max="0.5" step="0.05" value={atmosphereBrightness} onChange={(e) => setAtmosphereBrightness(Number(e.target.value))} />
+          <span className="cesium-hint">Kecerahan lapisan atmosfer dan horizon: {atmosphereBrightness.toFixed(2)}.</span>
+        </div>
           </>
         )}
 
         {activePanel === "environment" && (
           <>
-          <div className="cesium-control-group">
+          <div className="cesium-control-group cesium-environment-group">
             <h4>🌐 Terrain & Atmosfer</h4>
             <div className="cesium-control-title">
               <span className="cesium-secondary-label">Tampilkan permukaan bumi</span>
@@ -1440,9 +1503,6 @@ const setCameraView = useCallback(
               <span className="cesium-secondary-label">Bayangan matahari</span>
               <label className="cesium-switch"><input type="checkbox" checked={shadowsEnabled} onChange={(e) => setShadowsEnabled(e.target.checked)} /><span /></label>
             </div>
-            <label className="cesium-range-label">Eksagerasi relief: {terrainExaggeration.toFixed(1)}×</label>
-            <input className="cesium-range" type="range" min="1" max="3" step="0.1" value={terrainExaggeration} onChange={(e) => setTerrainExaggeration(Number(e.target.value))} />
-            <span className="cesium-hint">Memperbesar visual perbedaan elevasi terrain. Nilai 1× adalah kondisi normal.</span>
           </div>
 {/* STREET VIEW */}
         <div className="cesium-control-group">
@@ -1488,9 +1548,7 @@ const setCameraView = useCallback(
               <span />
             </label>
           </div>
-          <label className="cesium-range-label">Jarak kamera layer: {layerViewDistance} m</label>
-          <input className="cesium-range" type="range" min="100" max="2000" step="50" value={layerViewDistance} onChange={(e) => setLayerViewDistance(Number(e.target.value))} />
-          <button className="cesium-layer-focus" type="button" disabled={!bridge.model.riverAssetId} onClick={() => focusLayer("river")}>⌖ Fokus sungai pada jarak terpilih</button>
+          <button className="cesium-layer-focus" type="button" disabled={!bridge.model.riverAssetId} onClick={() => focusLayer("river")}>⌖ Fokus ke model sungai</button>
 
           <div className="cesium-control-title">
             <span className="cesium-secondary-label"><span aria-hidden="true">▰</span> Daratan / Area sekitar</span>
@@ -1516,9 +1574,7 @@ const setCameraView = useCallback(
               <h4><span aria-hidden="true">⛰</span> Model Terrain</h4>
               <label className="cesium-switch"><input type="checkbox" checked={terrainVisible} onChange={(e) => setTerrainVisible(e.target.checked)} /><span /></label>
             </div>
-            <label className="cesium-range-label">Jarak kamera terrain: {layerViewDistance} m</label>
-            <input className="cesium-range" type="range" min="100" max="2000" step="50" value={layerViewDistance} onChange={(e) => setLayerViewDistance(Number(e.target.value))} />
-            <button className="cesium-layer-focus" type="button" onClick={() => focusLayer("terrain")}>⌖ Fokus terrain pada jarak terpilih</button>
+            <button className="cesium-layer-focus" type="button" onClick={() => focusLayer("terrain")}>⌖ Fokus ke terrain</button>
             <span className="cesium-hint">Terrain berasal dari terrain provider Cesium; berbeda dari model 3D sungai dan daratan.</span>
           </div>
           <div className="cesium-layer-status">
@@ -3850,13 +3906,13 @@ function BridgeStyles() {
 .cesium-layer-focus{width:100%;margin-top:9px;padding:9px 11px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:rgba(255,255,255,.045);color:#dce8f2;text-align:left;font-size:12px;cursor:pointer}
 .cesium-layer-focus:hover:not(:disabled){border-color:rgba(242,183,5,.55);color:#f2c94c;background:rgba(242,183,5,.07)}
 .cesium-layer-focus:disabled{opacity:.38;cursor:not-allowed}
-.cesium-terrain-card{margin-top:12px}
+.cesium-terrain-card{margin-top:18px}.cesium-environment-group .cesium-control-title{margin-top:15px}.cesium-environment-group .cesium-range-label{display:block;margin-top:18px}.cesium-clip-direction{margin-top:12px}
 .cesium-inline-options{flex-wrap:wrap}
 
 .cesium-profile-result{margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(5,18,31,.45);color:#dce8f2}
 .cesium-profile-result strong{display:block;font-size:12px;margin-bottom:8px}
 .cesium-profile-result svg{display:block;width:100%;height:auto;overflow:visible}
-.cesium-profile-result span{font-size:10px;color:#8fa3b6}
+.cesium-profile-result span{font-size:10px;color:#8fa3b6}.cesium-profile-legend{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 8px}.cesium-profile-legend span{display:flex;align-items:center;gap:5px}.cesium-profile-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.slope-up{background:#3296ff}.slope-down{background:#ef5350}.slope-flat{background:#a9b5c0}.cesium-profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}.cesium-profile-stats span{padding:7px;border-radius:7px;background:rgba(255,255,255,.045);display:flex;flex-direction:column;gap:3px}.cesium-profile-stats b{color:#f2f6fa;font-size:11px}
     `}
 </style>
   );
