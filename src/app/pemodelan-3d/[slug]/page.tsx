@@ -1862,13 +1862,109 @@ export default function BridgeDetailPage() {
 function BridgeStyles() {
   return (
     <style jsx global>{`
-      .bridge-detail-page {
-        min-height: calc(100vh - 70px);
-        background: #f4f6f9;
-        color: #172638;
-        padding: 34px 0 55px;
-        font-family: inherit;
-      }
+.bridge-detail-page {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 70px);
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(0, 166, 255, 0.15),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 85% 35%,
+      rgba(0, 220, 255, 0.09),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      #06172d 0%,
+      #092440 48%,
+      #061629 100%
+    );
+
+  color: #172638;
+  padding: 34px 0 55px;
+  font-family: inherit;
+}
+
+/* DIGITAL TWIN GRID */
+.bridge-detail-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      rgba(48, 190, 255, 0.075) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(48, 190, 255, 0.075) 1px,
+      transparent 1px
+    );
+
+  background-size: 55px 55px;
+  transform: perspective(900px) rotateX(8deg) scale(1.1);
+  transform-origin: center top;
+  opacity: 0.65;
+}
+
+/* HOLOGRAPHIC BRIDGE STRUCTURE */
+.bridge-detail-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+
+  top: 100px;
+  right: -8%;
+  width: 75%;
+  height: 460px;
+
+  opacity: 0.19;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 65px,
+      rgba(57, 207, 255, 0.7) 66px 67px,
+      transparent 68px 130px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 65px,
+      rgba(57, 207, 255, 0.5) 66px 67px,
+      transparent 68px 130px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 45px,
+      rgba(57, 207, 255, 0.65) 46px 47px,
+      transparent 48px 90px
+    );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 15%,
+    black 75%,
+    transparent
+  );
+}
+
+.bridge-container {
+  position: relative;
+  z-index: 1;
+  width: min(1440px, calc(100% - 56px));
+  margin: 0 auto;
+}
 
       .bridge-container {
         width: min(1440px, calc(100% - 56px));
@@ -1912,13 +2008,28 @@ function BridgeStyles() {
         letter-spacing: 1.6px;
       }
 
-      .bridge-heading h1 {
-        margin: 9px 0 7px;
-        color: #172638;
-        font-size: clamp(26px, 3vw, 38px);
-        font-weight: 800;
-        letter-spacing: -1.2px;
-      }
+.eyebrow,
+.section-eyebrow {
+  color: #64c9f5;
+}
+
+.bridge-heading h1 {
+  color: #f0f8ff;
+}
+
+.bridge-heading p {
+  color: #a9c3d8;
+}
+
+.breadcrumb {
+  color: #8daec7;
+}
+
+.breadcrumb button {
+  color: #65c7f3;
+}
+
+
 
       .bridge-heading p {
         margin: 0;
@@ -2006,7 +2117,10 @@ function BridgeStyles() {
         font-weight: 800;
         letter-spacing: -0.5px;
       }
-
+.section-heading h2,
+.panel-heading h2 {
+  color: #f0f7ff;
+}
       .section-heading p {
         margin: 0;
         color: #8190a1;
