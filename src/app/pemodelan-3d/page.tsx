@@ -358,6 +358,7 @@ function DirectoryStyles() {
     <style jsx global>{`
 .lintas-directory {
   position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
 
@@ -365,29 +366,73 @@ function DirectoryStyles() {
   padding-top: 104px;
   padding-bottom: 20px;
 
-  background:
-    radial-gradient(
-      ellipse at 15% 0%,
-      rgba(91, 166, 207, 0.24),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 90% 45%,
-      rgba(61, 137, 181, 0.20),
-      transparent 42%
-    ),
-    linear-gradient(
-      135deg,
-      #183b5c 0%,
-      #204d70 48%,
-      #193f61 100%
-    );
+  /* Background navy mengikuti acuan LINTAS */
+  background: linear-gradient(
+    135deg,
+    #061d35 0%,
+    #082743 48%,
+    #061b32 100%
+  );
 
   color: #eaf3f8;
   font-family: inherit;
 }
 
+/* Grid teknis dan garis geometris seperti background pada halaman acuan */
+.lintas-directory::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.78;
+  background-image:
+    /* Garis grid vertikal */
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 49px,
+      rgba(37, 133, 170, 0.15) 50px,
+      transparent 51px
+    ),
+    /* Garis grid horizontal */
+    linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 49px,
+      rgba(37, 133, 170, 0.13) 50px,
+      transparent 51px
+    ),
+    /* Garis diagonal geometris */
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 118px,
+      rgba(35, 119, 157, 0.10) 119px,
+      rgba(35, 119, 157, 0.10) 121px,
+      transparent 122px,
+      transparent 238px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0,
+      transparent 178px,
+      rgba(35, 119, 157, 0.08) 179px,
+      rgba(35, 119, 157, 0.08) 181px,
+      transparent 182px,
+      transparent 356px
+    );
+  background-size:
+    100px 100px,
+    100px 100px,
+    340px 340px,
+    420px 420px;
+  background-position: center top;
+}
+
       .directory-container {
+        position: relative;
+        z-index: 1;
         width: min(1440px, calc(100% - 56px));
         margin: 0 auto;
       }
