@@ -1,11 +1,3 @@
-/* =========================================================
-   LINTAS — Beranda (redesain)
-   Scope: .lintas-home-content
-   Palet: navy #092542 / #061a30, emas #ffc747 (identitas dinas),
-          cyan #3cc8e8 (hanya untuk data dan viewer)
-   Font : Roboto (sudah dimuat aplikasi)
-   ========================================================= */
-
 .lintas-home-content {
   --navy:#092542; --deep:#061a30; --blue:#1266a3; --sky:#1685c5;
   --cyan:#3cc8e8; --gold:#ffc747; --ink:#19344d; --mut:#556f84;
@@ -240,3 +232,19 @@
   .lintas-home-content *,.lintas-home-content *::before,.lintas-home-content *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important}
 }
+
+/* ---------- Viewer Cesium sungguhan (HomeViewer.tsx) ---------- */
+.lintas-home-content .vlive{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.lintas-home-content .vstage.is-live .vlive{opacity:1}
+.lintas-home-content .vstage.is-live .vs,.lintas-home-content .vstage.is-live::before{display:none}
+.lintas-home-content .vlive .cesium-viewer,.lintas-home-content .vlive .cesium-viewer-cesiumWidgetContainer,.lintas-home-content .vlive .cesium-widget,.lintas-home-content .vlive canvas{width:100%;height:100%}
+.lintas-home-content .vlive .cesium-widget-credits{font-size:10px}
+.lintas-home-content .vguard{position:absolute;inset:0;z-index:3;display:grid;place-items:end center;padding:16px;border:0;cursor:pointer;
+  background:linear-gradient(0deg,rgba(4,22,42,.55),transparent 45%);font:600 14px/1.2 "Roboto",system-ui,sans-serif;color:#fff}
+.lintas-home-content .vguard[hidden]{display:none}
+.lintas-home-content .vguard span{padding:9px 16px;border-radius:99px;background:rgba(6,26,48,.85);border:1px solid rgba(160,210,235,.35)}
+.lintas-home-content .vguard:hover span{border-color:var(--gold)}
+.lintas-home-content .vstart{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);min-height:48px;padding:0 22px;
+  border:0;border-radius:10px;background:var(--gold);color:#102c47;font:700 15px/1 "Roboto",system-ui,sans-serif;cursor:pointer}
+.lintas-home-content .vstage.is-loading::after{content:"Memuat peta…";position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);
+  padding:8px 14px;border-radius:99px;background:rgba(6,26,48,.85);font-size:13px;font-weight:600;color:#cfe3f0}
