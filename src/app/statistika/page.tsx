@@ -220,7 +220,7 @@ export default function StatistikaPage() {
   <div className="st-hero-side">
     <span className="st-live">
       <i />
-      {loading ? "Memuat Data" : ${filtered.length} Jembatan Terintegrasi}
+      {loading ? "Memuat Data" : `${filtered.length} Jembatan Terintegrasi`}
     </span>
 
     <small className="st-updated">
