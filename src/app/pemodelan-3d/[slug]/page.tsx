@@ -1010,7 +1010,6 @@ const setCameraView = useCallback(
 
       {/* FLOATING CONTROL RAIL */}
       <nav className="cesium-tool-rail" aria-label="Kontrol peta">
-        <div className="cesium-tool-rail-brand" title="LINTAS 3D">L</div>
         {[
           { id: "layers", icon: "layers", label: "Layer Manager" },
           { id: "visual", icon: "contrast", label: "Visual Settings" },
@@ -1046,6 +1045,7 @@ const setCameraView = useCallback(
       <aside className={`cesium-control-panel ${activePanel ? "is-open" : ""}`}>
         <div className="cesium-panel-header">
           <div>
+            <span className="cesium-panel-brand">LINTAS <i>3D</i></span>
             <strong>
               {{
                 layers: "Layer Manager",
@@ -1056,7 +1056,7 @@ const setCameraView = useCallback(
                 advanced: "Advanced Tools",
               }[activePanel ?? "layers"]}
             </strong>
-            <span>LINTAS · 3D WEBGIS</span>
+            <span className="cesium-panel-kicker">GEOSPATIAL WORKSPACE</span>
           </div>
           <button
             type="button"
@@ -3389,156 +3389,53 @@ function BridgeStyles() {
 }
 
 /* ==========================================
-   LINTAS FLOATING TOOL RAIL + CONTEXT PANEL
+   LINTAS GEOSPATIAL WORKSPACE CONTROLS
    ========================================== */
 .cesium-tool-rail {
-  position: absolute;
-  z-index: 12;
-  top: 50%;
-  right: 16px;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  width: 62px;
-  padding: 12px 8px;
-  border: 1px solid rgba(177, 205, 224, 0.22);
-  border-radius: 19px;
-  background: linear-gradient(160deg, rgba(9, 31, 51, .97), rgba(4, 19, 34, .96));
-  box-shadow: 0 16px 42px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.08);
-  backdrop-filter: blur(18px) saturate(145%);
+  position: absolute; z-index: 12; top: 50%; right: 16px;
+  transform: translateY(-50%); display: flex; flex-direction: column;
+  align-items: center; gap: 5px; width: 58px; padding: 10px 7px;
+  border: 1px solid rgba(165, 194, 215, .16); border-radius: 18px;
+  background: linear-gradient(180deg, rgba(13,  thirty, 49, .96), rgba(5, 19, 33, .97));
+  background: linear-gradient(180deg, rgba(13, 34, 53, .96), rgba(5, 19, 33, .97));
+  box-shadow: 0 18px 48px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter: blur(20px) saturate(145%);
 }
-
-.cesium-tool-rail-brand {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 8px;
-  color: #102a3d;
-  background: linear-gradient(145deg, #ffdb75, #efb936);
-  border: 1px solid rgba(255, 235, 170, .75);
-  border-radius: 12px;
-  font-size: 17px;
-  font-weight: 900;
-  box-shadow: 0 4px 13px rgba(231, 176, 48, .25);
-}
-
 .cesium-tool-rail button {
-  position: relative;
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  color: #a9bdcc;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  position: relative; width: 42px; height: 42px; display: grid; place-items: center;
+  color: #9eb3c4; background: transparent; border: 1px solid transparent;
+  border-radius: 12px; cursor: pointer;
+  transition: .18s ease;
 }
-
-.cesium-tool-rail button .rail-icon {
-  width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-}
-.cesium-tool-rail button svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.65;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.cesium-tool-rail button:hover {
-  color: #fff;
-  background: rgba(120, 166, 195, .13);
-  border-color: rgba(173, 208, 229, .17);
-  transform: translateY(-1px);
-}
-.cesium-tool-rail button.active {
-  color: #102a3d;
-  background: linear-gradient(145deg, #ffdc78, #efb83b);
-  border-color: rgba(255, 235, 170, .8);
-  box-shadow: 0 5px 16px rgba(235, 181, 57, .25);
-}
-.cesium-tool-rail button.active svg { stroke: #102a3d; }
-.cesium-tool-rail button.rail-break { margin-top: 8px; }
-.cesium-tool-rail button.rail-break::before {
-  content: "";
-  position: absolute;
-  top: -9px;
-  left: 7px;
-  right: 7px;
-  height: 1px;
-  background: rgba(183, 207, 223, .16);
-}
+.cesium-tool-rail button .rail-icon { width: 19px; height: 19px; display: grid; place-items: center; }
+.cesium-tool-rail button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.cesium-tool-rail button:hover { color: #fff; background: rgba(130,174,204,.12); border-color: rgba(173,208,229,.12); }
+.cesium-tool-rail button.active { color: #f4c75b; background: linear-gradient(145deg, rgba(231,180,66,.2), rgba(231,180,66,.08)); border-color: rgba(231,180,66,.42); box-shadow: inset 3px 0 #e8b94d, 0 5px 18px rgba(0,0,0,.15); }
+.cesium-tool-rail button.active svg { stroke: #f4c75b; }
+.cesium-tool-rail button.rail-break { margin-top: 9px; }
+.cesium-tool-rail button.rail-break::before { content: ""; position: absolute; top: -9px; left: 8px; right: 8px; height: 1px; background: rgba(183,207,223,.17); }
 .cesium-tool-rail .rail-tooltip {
-  position: absolute;
-  right: calc(100% + 12px);
-  top: 50%;
-  width: max-content;
-  max-width: 190px;
-  padding: 8px 11px;
-  color: #f4f8fb;
-  background: rgba(5, 22, 37, .97);
-  border: 1px solid rgba(160, 194, 215, .22);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.25);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .2px;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate(5px, -50%);
-  transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+  position: absolute; right: calc(100% + 12px); top: 50%; width: max-content; max-width: 190px;
+  padding: 8px 11px; color: #edf5fa; background: rgba(5,20,34,.98);
+  border: 1px solid rgba(160,194,215,.2); border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25); font-size: 11px; font-weight: 650; white-space: nowrap;
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translate(5px,-50%); transition: .16s ease;
 }
-.cesium-tool-rail button:hover .rail-tooltip,
-.cesium-tool-rail button:focus-visible .rail-tooltip {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(0, -50%);
-}
-
+.cesium-tool-rail button:hover .rail-tooltip, .cesium-tool-rail button:focus-visible .rail-tooltip { opacity: 1; visibility: visible; transform: translate(0,-50%); }
 .cesium-control-panel {
-  position: absolute;
-  z-index: 11;
-  top: 50%;
-  right: 68px;
-  bottom: auto;
-  width: 320px;
-  max-height: min(78vh, 760px);
-  padding: 16px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  color: #f1f6fb;
-  background: rgba(8, 25, 40, .97);
-  border: 1px solid rgba(151, 190, 213, .24);
-  border-radius: 14px;
-  box-shadow: 0 16px 45px rgba(0, 0, 0, .38);
-  backdrop-filter: blur(18px);
-  scrollbar-width: thin;
-  scrollbar-color: #50718a transparent;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate(12px, -50%);
+  position: absolute; z-index: 11; top: 50%; right: 84px; width: 354px;
+  max-height: min(82vh, 790px); padding: 19px 20px; overflow-y: auto; overflow-x: hidden;
+  color: #eaf1f6; background: linear-gradient(155deg, rgba(12,31,48,.985), rgba(5,19,33,.985));
+  border: 1px solid rgba(151,190,213,.2); border-radius: 17px;
+  box-shadow: 0 22px 60px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.045);
+  backdrop-filter: blur(22px); scrollbar-width: thin; scrollbar-color: #49677e transparent;
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translate(12px,-50%);
   transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
 }
-
-.cesium-control-panel.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translate(0, -50%);
-}
-
+.cesium-control-panel.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(0,-50%); }
+.cesium-panel-brand { color: #f1f6fa; font-size: 11px; font-weight: 900; letter-spacing: 1.7px; }
+.cesium-panel-brand i { color: #e7b84b; font-style: normal; }
+.cesium-panel-kicker { color: #819caf !important; font-size: 9px !important; letter-spacing: 1.5px !important; font-weight: 800 !important; }
 .cesium-panel-header {
   display: flex;
   align-items: flex-start;
@@ -3549,11 +3446,11 @@ function BridgeStyles() {
 }
 
 .cesium-panel-header > div { display: flex; flex-direction: column; gap: 5px; }
-.cesium-panel-header strong { color: #f5c84b; font-size: 15px; }
+.cesium-panel-header strong { color: #f4f7fa; font-size: 16px; letter-spacing: -.25px; }
 .cesium-panel-header span { color: #8da9bf; font-size: 10px; letter-spacing: 1.2px; font-weight: 800; }
 .cesium-panel-close {
-  width: 29px;
-  height: 29px;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
   color: #dce8f1;
   background: rgba(255,255,255,.07);
@@ -3785,11 +3682,11 @@ function BridgeStyles() {
     flex-direction: row;
     gap: 3px;
     padding: 6px;
+    width: auto;
     max-width: calc(100vw - 20px);
   }
 
-  .cesium-tool-rail-brand { display: none; }
-  .cesium-tool-rail button { width: 35px; height: 35px; }
+  .cesium-tool-rail button { width: 36px; height: 36px; }
 
   .cesium-control-panel,
   .cesium-control-panel.is-open {
