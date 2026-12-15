@@ -64,7 +64,7 @@ const homeContent = `
 
         <div class="vbar">
           <span class="vdots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="vtitle">Pratinjau tampilan</span>
+          <span class="vtitle">Pratinjau Tampilan</span>
           <div class="vswitch">
             <label for="vm2d">Peta 2D</label>
             <label for="vm3d">Model 3D</label>
@@ -99,7 +99,7 @@ const homeContent = `
           <span><i class="bi bi-layers" aria-hidden="true"></i>Atribut jembatan</span>
           <span><i class="bi bi-geo-alt" aria-hidden="true"></i>Lokasi</span>
           <span><i class="bi bi-box" aria-hidden="true"></i>Model 3D</span>
-          <small>Pratinjau simulasi. Akses data penuh melalui menu Persebaran dan Pemodelan 3D (wajib login).</small>
+          <small>Tampilan simulasi. Silakan login untuk mengakses data atribut dan model 3D secara penuh.</small>
         </div>
       </div>
     </div>
