@@ -966,17 +966,17 @@ measurementEntitiesRef.current.push(line);
       <nav className="cesium-tool-rail" aria-label="Kontrol peta">
         <div className="cesium-tool-rail-brand" title="LINTAS 3D">L</div>
         {[
-          { id: "layers", icon: "▤", label: "Layer Manager" },
-          { id: "visual", icon: "◐", label: "Visual Settings" },
-          { id: "measurement", icon: "⌁", label: "Measurement" },
-          { id: "camera", icon: "⌖", label: "Camera & Navigation" },
-          { id: "environment", icon: "☼", label: "Environment" },
-          { id: "advanced", icon: "⚙", label: "Advanced Tools" },
-        ].map((item) => (
+          { id: "layers", icon: "layers", label: "Layer Manager" },
+          { id: "visual", icon: "contrast", label: "Visual Settings" },
+          { id: "measurement", icon: "ruler", label: "Measurement" },
+          { id: "camera", icon: "target", label: "Camera & Navigation" },
+          { id: "environment", icon: "sun", label: "Environment" },
+          { id: "advanced", icon: "settings", label: "Advanced Tools" },
+        ].map((item, index) => (
           <button
             key={item.id}
             type="button"
-            className={activePanel === item.id ? "active" : ""}
+            className={`${activePanel === item.id ? "active" : ""} ${index === 3 ? "rail-break" : ""}`}
             aria-label={item.label}
             aria-pressed={activePanel === item.id}
             title={item.label}
@@ -984,7 +984,15 @@ measurementEntitiesRef.current.push(line);
               setActivePanel((current) => current === item.id ? null : item.id as typeof current)
             }
           >
-            <span>{item.icon}</span>
+            <span className="rail-icon">
+              {item.icon === "layers" && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>}
+              {item.icon === "contrast" && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></svg>}
+              {item.icon === "ruler" && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12 4 4L8 20H4v-4Z"/><path d="m13 7 4 4M10 10l2 2M7 13l2 2"/></svg>}
+              {item.icon === "target" && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>}
+              {item.icon === "sun" && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>}
+              {item.icon === "settings" && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.2.9-1.2 2.1-1.4-.6a8 8 0 0 1-1.7 1l-.2 1.5h-2.4l-.3-1.5a8 8 0 0 1-1.8-1l-1.3.6-1.2-2.1 1.2-.9a7 7 0 0 1 0-2l-1.2-.9 1.2-2.1 1.4.6a8 8 0 0 1 1.7-1l.2-1.5h2.4l.3 1.5a8 8 0 0 1 1.8 1l1.3-.6 1.2 2.1-1.2.9a7 7 0 0 1 0 1.9Z" transform="translate(-1 -1) scale(1.08)"/></svg>}
+            </span>
+            <span className="rail-tooltip">{item.label}</span>
           </button>
         ))}
       </nav>
@@ -3285,52 +3293,115 @@ function BridgeStyles() {
   position: absolute;
   z-index: 12;
   top: 50%;
-  right: 14px;
+  right: 16px;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 7px;
-  padding: 9px 7px;
-  border: 1px solid rgba(157, 190, 211, 0.2);
-  border-radius: 14px;
-  background: rgba(7, 25, 42, 0.94);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(16px);
+  width: 62px;
+  padding: 12px 8px;
+  border: 1px solid rgba(177, 205, 224, 0.22);
+  border-radius: 19px;
+  background: linear-gradient(160deg, rgba(9, 31, 51, .97), rgba(4, 19, 34, .96));
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(18px) saturate(145%);
 }
 
 .cesium-tool-rail-brand {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 5px;
-  color: #09243a;
-  background: #f2c14e;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: 900;
-}
-
-.cesium-tool-rail button {
   width: 38px;
   height: 38px;
   display: grid;
   place-items: center;
-  color: #b8cad8;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  cursor: pointer;
-  transition: color .18s ease, background .18s ease, border-color .18s ease;
+  margin-bottom: 8px;
+  color: #102a3d;
+  background: linear-gradient(145deg, #ffdb75, #efb936);
+  border: 1px solid rgba(255, 235, 170, .75);
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 900;
+  box-shadow: 0 4px 13px rgba(231, 176, 48, .25);
 }
 
-.cesium-tool-rail button span { font-size: 19px; line-height: 1; }
-.cesium-tool-rail button:hover,
-.cesium-tool-rail button.active {
+.cesium-tool-rail button {
+  position: relative;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: #a9bdcc;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.cesium-tool-rail button .rail-icon {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+.cesium-tool-rail button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cesium-tool-rail button:hover {
   color: #fff;
-  background: rgba(35, 126, 177, .28);
-  border-color: rgba(102, 190, 232, .48);
+  background: rgba(120, 166, 195, .13);
+  border-color: rgba(173, 208, 229, .17);
+  transform: translateY(-1px);
+}
+.cesium-tool-rail button.active {
+  color: #102a3d;
+  background: linear-gradient(145deg, #ffdc78, #efb83b);
+  border-color: rgba(255, 235, 170, .8);
+  box-shadow: 0 5px 16px rgba(235, 181, 57, .25);
+}
+.cesium-tool-rail button.active svg { stroke: #102a3d; }
+.cesium-tool-rail button.rail-break { margin-top: 8px; }
+.cesium-tool-rail button.rail-break::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 7px;
+  right: 7px;
+  height: 1px;
+  background: rgba(183, 207, 223, .16);
+}
+.cesium-tool-rail .rail-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  width: max-content;
+  max-width: 190px;
+  padding: 8px 11px;
+  color: #f4f8fb;
+  background: rgba(5, 22, 37, .97);
+  border: 1px solid rgba(160, 194, 215, .22);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(5px, -50%);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+.cesium-tool-rail button:hover .rail-tooltip,
+.cesium-tool-rail button:focus-visible .rail-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
 }
 
 .cesium-control-panel {
