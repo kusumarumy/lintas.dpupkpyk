@@ -3002,3 +3002,10 @@
       340px 340px;
   }
 }
+
+/* Badge status "Jembatan Terintegrasi": teks navy pada pill putih */
+.statistika-page .st-live,
+.statistika-page .st-live span,
+.statistika-page .st-live strong {
+  color: #0b2f4a !important;
+}
