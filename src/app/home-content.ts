@@ -11,7 +11,7 @@ const homeContent = `
     <div class="hero-inner">
       <div class="hero-copy">
         <p class="hero-agency">Dikelola Dinas PUPKP Kota Yogyakarta</p>
-        <h1 id="lintas-hero-title">LINTAS — Layanan Informasi Jembatan Kota Yogyakarta.</h1>
+        <h1 id="lintas-hero-title">Layanan Informasi Jembatan Kota Yogyakarta.</h1>
         <p class="lead">
           Eksplorasi data atribut, lokasi spasial, dan model 3D jembatan Yogyakarta dalam satu platform terpadu.
         </p>
