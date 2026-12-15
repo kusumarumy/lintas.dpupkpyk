@@ -120,10 +120,7 @@ function BridgeCard({
       </div>
 
       <div className="bridge-card-content">
-        <div className="bridge-card-topline">
-          <span>JEMBATAN KOTA YOGYAKARTA</span>
-          <span className="bridge-card-arrow">↗</span>
-        </div>
+
 
         <h3>{bridge.name}</h3>
 
@@ -347,19 +344,6 @@ return (
             </p>
           </div>
         </section>
-
-        <footer className="directory-footer">
-          <div>
-            <strong>LINTAS</strong>
-            <span>
-              Layanan Informasi Jembatan Kota Yogyakarta
-            </span>
-          </div>
-
-          <span>
-            DIGITAL INFRASTRUCTURE INFORMATION PLATFORM
-          </span>
-        </footer>
       </div>
     </main>
 
