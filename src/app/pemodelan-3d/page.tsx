@@ -1198,13 +1198,13 @@ function DirectoryStyles() {
 
       .directory-information strong {
         display: block;
-        color: #385970;
+        color: #000000;
         font-size: 11px;
       }
 
       .directory-information p {
         margin: 6px 0 0;
-        color: #758b9e;
+        color: #000000;
         font-size: 12px;
         line-height: 1.7;
       }
