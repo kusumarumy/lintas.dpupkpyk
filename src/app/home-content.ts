@@ -11,32 +11,31 @@ const homeContent = `
     <div class="hero-inner">
       <div class="hero-copy">
         <p class="hero-agency">Dikelola Dinas PUPKP Kota Yogyakarta</p>
-        <h1 id="lintas-hero-title">Mengenal infrastruktur jembatan Yogyakarta, dari peta hingga model 3D.</h1>
+        <h1 id="lintas-hero-title">LINTAS — Layanan Informasi Jembatan Kota Yogyakarta.</h1>
         <p class="lead">
-          LINTAS menyatukan data atribut, lokasi, dan visualisasi jembatan dalam
-          satu platform geospasial untuk pengelolaan, pemantauan, dan perencanaan.
+          Eksplorasi data atribut, lokasi spasial, dan model 3D jembatan Yogyakarta dalam satu platform terpadu.
         </p>
         <div class="hero-actions">
           <a href="/persebaran" class="btn btn-gold">
-            <span>Buka peta jembatan</span>
+            <span>Jelajahi Peta</span>
             <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
           </a>
-          <a href="#viewer" class="btn btn-ghost">Lihat cara kerjanya</a>
+          <a href="#viewer" class="btn btn-ghost">Cara Kerja</a>
         </div>
       </div>
 
       <nav class="hero-index" aria-label="Layanan LINTAS">
         <a href="/persebaran" class="hero-link">
           <i class="bi bi-map" aria-hidden="true"></i>
-          <span><strong>Persebaran jembatan</strong><small>Peta 2D lokasi dan atribut jembatan</small></span>
+          <span><strong>Persebaran Jembatan</strong><small>Peta 2D lokasi &amp; data atribut</small></span>
         </a>
         <a href="/pemodelan-3d" class="hero-link">
           <i class="bi bi-box" aria-hidden="true"></i>
-          <span><strong>Pemodelan 3D</strong><small>Model jembatan dan lingkungan sekitar</small></span>
+          <span><strong>Pemodelan 3D</strong><small>Visualisasi jembatan &amp; lingkungan</small></span>
         </a>
         <a href="/statistika" class="hero-link">
           <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
-          <span><strong>Statistika</strong><small>Jumlah, kondisi, dan klasifikasi</small></span>
+          <span><strong>Statistika</strong><small>Rekap jumlah, kondisi &amp; klasifikasi</small></span>
         </a>
       </nav>
     </div>
@@ -46,19 +45,17 @@ const homeContent = `
   <section id="viewer" class="viewer" aria-labelledby="viewer-title">
     <div class="wrap viewer-grid">
       <div class="viewer-copy">
-        <p class="kicker">Visualisasi 2D dan 3D</p>
-        <h2 id="viewer-title">Satu jembatan, dua cara melihatnya.</h2>
+        <p class="kicker">Visualisasi 2D &amp; 3D</p>
+        <h2 id="viewer-title">Satu jembatan, dua perspektif.</h2>
         <p class="sub">
-          Mulai dari peta untuk menemukan lokasi dan membaca atributnya, lalu
-          masuk ke model tiga dimensi untuk memeriksa bentuk jembatan dan
-          kondisi lingkungan di sekitarnya.
+          Lacak titik lokasi dan atribut teknis lewat peta 2D, lalu tinjau detail konstruksi serta lingkungan sekitar melalui model 3D.
         </p>
         <ul class="checks">
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Temukan jembatan di peta dan buka data atributnya.</span></li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Putar dan perbesar model 3D untuk melihat struktur dari berbagai sisi.</span></li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Satu sumber data untuk peta, model, dan statistik.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Cari titik jembatan dan akses data atribut lengkap.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Putar dan perbesar model 3D dari berbagai sudut pandang.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Basis data tunggal untuk peta, model 3D, dan statistik.</span></li>
         </ul>
-        <a href="/pemodelan-3d" class="btn btn-gold"><span>Jelajahi model 3D</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="/pemodelan-3d" class="btn btn-gold"><span>Buka Model 3D</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       </div>
 
       <div class="vui" role="group" aria-label="Pratinjau tampilan 2D dan 3D">
@@ -102,7 +99,7 @@ const homeContent = `
           <span><i class="bi bi-layers" aria-hidden="true"></i>Atribut jembatan</span>
           <span><i class="bi bi-geo-alt" aria-hidden="true"></i>Lokasi</span>
           <span><i class="bi bi-box" aria-hidden="true"></i>Model 3D</span>
-          <small>Contoh satu jembatan untuk demonstrasi. Data lengkap ada di halaman Persebaran dan Pemodelan 3D (perlu login).</small>
+          <small>Pratinjau simulasi. Akses data penuh melalui menu Persebaran dan Pemodelan 3D (wajib login).</small>
         </div>
       </div>
     </div>
@@ -117,9 +114,10 @@ const homeContent = `
       </figure>
       <div>
         <p class="kicker">Tentang LINTAS</p>
-        <h2 id="about-title">Informasi terpadu untuk infrastruktur yang terpantau.</h2>
-        <p><strong>Layanan Informasi Jembatan Kota Yogyakarta (LINTAS)</strong> adalah platform digital internal yang dikembangkan oleh <strong>Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman Kota Yogyakarta</strong>.</p>
-        <p>LINTAS menyajikan pemodelan tiga dimensi jembatan, kondisi lingkungan sekitar, dan informasi pendukung untuk membantu pengelolaan, pemantauan, serta perencanaan.</p>
+        <h2 id="about-title">Data terpadu untuk pengelolaan jembatan yang presisi.</h2>
+        <p>
+          <strong>LINTAS</strong> adalah platform geospasial internal <strong>Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman (DPUPKP) Kota Yogyakarta</strong> yang mengintegrasikan data atribut, peta sebaran, dan model 3D jembatan untuk mendukung pemantauan dan perencanaan infrastruktur kota.
+        </p>
       </div>
     </div>
   </section>
@@ -155,7 +153,7 @@ const homeContent = `
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman Kota Yogyakarta. Seluruh hak cipta dilindungi.</span>
+      <span>© 2026 Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman Kota Yogyakarta. Seluruh hak cipta dilindungi.</span>
     </div>
   </footer>
 
