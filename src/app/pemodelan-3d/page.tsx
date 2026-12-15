@@ -822,7 +822,7 @@ function DirectoryStyles() {
       }
 
       .directory-section {
-        padding-top: 75px;
+        padding-top: 10px;
         scroll-margin-top: 90px;
       }
 
