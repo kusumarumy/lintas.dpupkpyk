@@ -1,311 +1,213 @@
-
+/**
+ * LINTAS — Beranda (redesain)
+ * Disajikan sebagai string HTML. Seluruh gaya ada di legacy-home.css dan
+ * di-scope dengan .lintas-home-content.
+ *
+ * Catatan: toggle 2D/3D di bagian #viewer murni CSS (radio + :checked),
+ * jadi tetap jalan walau HTML disuntikkan lewat dangerouslySetInnerHTML.
+ */
 const homeContent = `
 <div class="home-landing">
 
- 
-<!-- HERO — PREMIUM GEOSPATIAL -->
-<section class="hero-section hero-clean" aria-labelledby="lintas-hero-title">
-  <img
-    class="hero-background"
-    src="assets/profil.JPG"
-    alt="Tampilan udara kawasan infrastruktur jembatan Kota Yogyakarta"
-  >
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="lintas-hero-title">
+    <img class="hero-bg" src="assets/profil.JPG" fetchpriority="high"
+         alt="Tampilan udara kawasan jembatan di Kota Yogyakarta">
+    <div class="hero-shade"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
 
-  <div class="hero-clean-overlay"></div>
-
-  <div class="hero-clean-content">
-    <div class="hero-clean-copy" data-aos="fade-up">
-      <div class="hero-clean-eyebrow">
-        <span class="hero-clean-dot"></span>
-        SISTEM INFORMASI GEOSPASIAL
-      </div>
-
-      <div class="hero-clean-overline">
-        INFRASTRUCTURE INTELLIGENCE PLATFORM
-      </div>
-
-      <h1 id="lintas-hero-title">
-        Mengenal Infrastruktur
-        <span>Jembatan <em>Yogyakarta.</em></span>
-      </h1>
-
-      <p class="hero-clean-description">
-        Layanan Informasi Jembatan Kota Yogyakarta (LINTAS) menghadirkan
-        informasi infrastruktur dalam satu platform geospasial yang
-        terintegrasi, informatif, dan interaktif.
-      </p>
-
-      <div class="hero-clean-actions">
-        <a href="/persebaran" class="hero-clean-cta">
-          <span>Jelajahi WebGIS</span>
-          <i class="bi bi-arrow-up-right"></i>
-        </a>
-
-        <a href="#tentang-lintas" class="hero-clean-secondary">
-          Pelajari LINTAS
-          <i class="bi bi-arrow-down-right"></i>
-        </a>
-      </div>
-
-      <div class="hero-clean-agency">
-        <span></span>
-        DIKELOLA OLEH DINAS PUPKP KOTA YOGYAKARTA
-      </div>
-    </div>
-  </div>
-
-  <div class="hero-clean-bottom">
-    <div class="hero-clean-bottom-inner">
-      <div class="hero-clean-bottom-intro">
-        <span class="hero-clean-bottom-label">SATU PLATFORM</span>
-        <strong>Informasi infrastruktur jembatan</strong>
-      </div>
-
-      <div class="hero-clean-services">
-        <div class="hero-clean-service">
-          <i class="bi bi-bar-chart-line"></i>
-          <span>Data & Statistik</span>
-        </div>
-
-        <div class="hero-clean-service">
-          <i class="bi bi-geo-alt"></i>
-          <span>Informasi Geospasial</span>
-        </div>
-
-        <div class="hero-clean-service">
-          <i class="bi bi-box"></i>
-          <span>Visualisasi 3D</span>
-        </div>
-      </div>
-
-      <a href="#tentang-lintas" class="hero-clean-scroll">
-        SCROLL TO EXPLORE
-        <i class="bi bi-arrow-down"></i>
-      </a>
-    </div>
-  </div>
-</section>
-
-
-  <!-- TENTANG LINTAS -->
-  <section id="tentang-lintas" class="about-section">
-    <div class="about-background-grid" aria-hidden="true"></div>
-
-    <div class="about-container">
-      <div class="about-visual" data-aos="fade-right">
-        <div class="about-visual-top">
-          <span><i class="bi bi-broadcast"></i> GEOSPATIAL OVERVIEW</span>
-          <span class="about-visual-status"><i></i> LINTAS SYSTEM</span>
-        </div>
-
-        <div class="about-image-frame">
-          <img src="assets/background.jpg" alt="Kawasan Kota Yogyakarta" class="about-image">
-          <div class="about-image-overlay"></div>
-          <div class="about-image-caption">
-            <span class="about-caption-icon"><i class="bi bi-geo-alt-fill"></i></span>
-            <span><strong>KOTA YOGYAKARTA</strong><small>INFRASTRUCTURE SPATIAL DATA</small></span>
-          </div>
-          <div class="about-image-corner about-corner-tl"></div>
-          <div class="about-image-corner about-corner-tr"></div>
-          <div class="about-image-corner about-corner-bl"></div>
-          <div class="about-image-corner about-corner-br"></div>
-        </div>
-
-        <div class="about-coordinate">
-          <i class="bi bi-crosshair2"></i>
-          <span>GEO-INFORMATION</span>
-          <span class="about-coordinate-line"></span>
-          <span>YOGYAKARTA, ID</span>
-        </div>
-      </div>
-
-      <div class="about-right" data-aos="fade-left">
-        <div class="section-kicker"><span></span> MENGENAL LINTAS <span class="section-kicker-number">01 / ABOUT</span></div>
-
-        <div class="about-heading">
-          <h2>Informasi Terpadu,<br><span>Infrastruktur Terpantau.</span></h2>
-          <div class="about-underline"></div>
-        </div>
-
-        <p><strong>Layanan Informasi Jembatan Kota Yogyakarta (LINTAS)</strong> merupakan platform digital internal yang dikembangkan oleh <strong>Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman Kota Yogyakarta.</strong></p>
-
-        <p>LINTAS menyajikan pemodelan tiga dimensi jembatan, kondisi lingkungan sekitar, serta informasi pendukung lainnya untuk mendukung proses pengelolaan, pemantauan, dan perencanaan infrastruktur jembatan.</p>
-
-        <div class="about-highlight">
-          <span class="about-highlight-icon"><i class="bi bi-layers"></i></span>
-          <span><strong>Data dalam satu ruang informasi</strong><small>Menghubungkan informasi atribut, lokasi, dan visualisasi infrastruktur.</small></span>
-          <i class="bi bi-arrow-up-right about-highlight-arrow"></i>
-        </div>
-
-        <div class="about-bottom-meta">
-          <span><i class="bi bi-shield-check"></i> INFORMASI TERINTEGRASI</span>
-          <span><i class="bi bi-globe2"></i> BERBASIS GEOSPASIAL</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ALUR INFORMASI -->
-  <section class="workflow-section">
-    <div class="workflow-container">
-      <div class="workflow-heading" data-aos="fade-up">
-        <div class="section-kicker section-kicker-center">
-          <span></span> EKOSISTEM INFORMASI <span></span>
-        </div>
-        <p class="workflow-overline">FROM DATA TO SPATIAL INSIGHT</p>
-        <h2>Satu Platform,<br><span>Beragam Sudut Pandang.</span></h2>
-        <p class="workflow-intro">
-          LINTAS menghubungkan informasi infrastruktur jembatan dalam satu
-          lingkungan digital yang mudah ditelusuri dan divisualisasikan.
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-agency">Dikelola Dinas PUPKP Kota Yogyakarta</p>
+        <h1 id="lintas-hero-title">Mengenal infrastruktur jembatan Yogyakarta, dari peta hingga model 3D.</h1>
+        <p class="lead">
+          LINTAS menyatukan data atribut, lokasi, dan visualisasi jembatan dalam
+          satu platform geospasial untuk pengelolaan, pemantauan, dan perencanaan.
         </p>
+        <div class="hero-actions">
+          <a href="/persebaran" class="btn btn-gold">
+            <span>Buka peta jembatan</span>
+            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <a href="#viewer" class="btn btn-ghost">Lihat cara kerjanya</a>
+        </div>
       </div>
 
-      <div class="workflow-grid">
-        <article class="workflow-card" data-aos="fade-up" data-aos-delay="0">
-          <div class="workflow-card-top">
-            <span class="workflow-number">01</span>
-            <span class="workflow-icon"><i class="bi bi-database"></i></span>
-          </div>
-          <span class="workflow-label">INFORMASI</span>
-          <h3>Data Infrastruktur</h3>
-          <p>Informasi atribut dan karakteristik jembatan sebagai bagian dari basis informasi infrastruktur.</p>
-          <div class="workflow-card-bottom"><span>DATA & ATRIBUT</span><i class="bi bi-arrow-up-right"></i></div>
-        </article>
+      <nav class="hero-index" aria-label="Layanan LINTAS">
+        <a href="/persebaran" class="hero-link">
+          <i class="bi bi-map" aria-hidden="true"></i>
+          <span><strong>Persebaran jembatan</strong><small>Peta 2D lokasi dan atribut jembatan</small></span>
+        </a>
+        <a href="/pemodelan-3d" class="hero-link">
+          <i class="bi bi-box" aria-hidden="true"></i>
+          <span><strong>Pemodelan 3D</strong><small>Model jembatan dan lingkungan sekitar</small></span>
+        </a>
+        <a href="/statistika" class="hero-link">
+          <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+          <span><strong>Statistika</strong><small>Jumlah, kondisi, dan klasifikasi</small></span>
+        </a>
+      </nav>
+    </div>
+  </section>
 
-        <article class="workflow-card workflow-card-featured" data-aos="fade-up" data-aos-delay="100">
-          <div class="workflow-card-top">
-            <span class="workflow-number">02</span>
-            <span class="workflow-icon"><i class="bi bi-geo-alt"></i></span>
-          </div>
-          <span class="workflow-label">LOKASI</span>
-          <h3>Informasi Geospasial</h3>
-          <p>Informasi lokasi dan persebaran jembatan yang disajikan melalui pendekatan WebGIS.</p>
-          <div class="workflow-card-bottom"><span>DATA SPASIAL</span><i class="bi bi-arrow-up-right"></i></div>
-        </article>
+  <!-- VIEWER 2D / 3D -->
+  <section id="viewer" class="viewer" aria-labelledby="viewer-title">
+    <div class="wrap viewer-grid">
+      <div class="viewer-copy">
+        <p class="kicker">Visualisasi 2D dan 3D</p>
+        <h2 id="viewer-title">Satu jembatan, dua cara melihatnya.</h2>
+        <p class="sub">
+          Mulai dari peta untuk menemukan lokasi dan membaca atributnya, lalu
+          masuk ke model tiga dimensi untuk memeriksa bentuk jembatan dan
+          kondisi lingkungan di sekitarnya.
+        </p>
+        <ul class="checks">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Temukan jembatan di peta dan buka data atributnya.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Putar dan perbesar model 3D untuk melihat struktur dari berbagai sisi.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Satu sumber data untuk peta, model, dan statistik.</span></li>
+        </ul>
+        <a href="/pemodelan-3d" class="btn btn-gold"><span>Jelajahi model 3D</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
 
-        <article class="workflow-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="workflow-card-top">
-            <span class="workflow-number">03</span>
-            <span class="workflow-icon"><i class="bi bi-box"></i></span>
+      <div class="vui" role="group" aria-label="Pratinjau tampilan 2D dan 3D">
+        <input type="radio" name="vmode" id="vm2d" checked>
+        <input type="radio" name="vmode" id="vm3d">
+
+        <div class="vbar">
+          <span class="vdots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="vtitle">Pratinjau tampilan</span>
+          <div class="vswitch">
+            <label for="vm2d">Peta 2D</label>
+            <label for="vm3d">Model 3D</label>
           </div>
-          <span class="workflow-label">VISUALISASI</span>
-          <h3>Model Tiga Dimensi</h3>
-          <p>Visualisasi objek jembatan dalam bentuk tiga dimensi beserta informasi pendukungnya.</p>
-          <div class="workflow-card-bottom"><span>VISUALISASI 3D</span><i class="bi bi-arrow-up-right"></i></div>
-        </article>
+        </div>
+
+        <div class="vstage">
+          <svg class="vs v2d" viewBox="0 0 400 250" role="img" aria-label="Ilustrasi peta 2D dengan titik lokasi jembatan di sepanjang sungai">
+            <path class="riv" d="M-10 165 C70 110 130 205 215 150 S340 85 410 115"/>
+            <path class="rd" d="M15 40 L185 128 L395 55"/>
+            <path class="rd" d="M55 245 L170 132 L305 235"/>
+            <path class="rd" d="M255 0 L235 140"/>
+            <g class="pin"><circle cx="118" cy="150" r="5"/><circle class="ring" cx="118" cy="150" r="5"/></g>
+            <g class="pin"><circle cx="228" cy="146" r="5"/><circle class="ring" cx="228" cy="146" r="5"/></g>
+            <g class="pin"><circle cx="318" cy="104" r="5"/><circle class="ring" cx="318" cy="104" r="5"/></g>
+            <g class="pin"><circle cx="62" cy="178" r="5"/><circle class="ring" cx="62" cy="178" r="5"/></g>
+            <text class="lbl" x="236" y="132">Jembatan</text>
+          </svg>
+
+          <svg class="vs v3d" viewBox="0 0 400 250" role="img" aria-label="Ilustrasi model 3D jembatan kabel dengan dua pilon">
+            <path class="wat" d="M10 205 H390 M30 220 H370 M55 235 H345"/>
+            <path class="pyl" d="M135 175 V52 M265 175 V52"/>
+            <path class="cab" d="M135 52 L45 175 M135 52 L70 175 M135 52 L95 175 M135 52 L120 175 M135 52 L160 175 M135 52 L185 175 M265 52 L215 175 M265 52 L240 175 M265 52 L280 175 M265 52 L305 175 M265 52 L330 175 M265 52 L355 175"/>
+            <path class="deck" d="M20 175 H380"/>
+            <path class="pier" d="M135 175 V205 M265 175 V205"/>
+            <text class="lbl" x="150" y="40">Pilon</text>
+            <text class="lbl" x="300" y="195">Lantai jembatan</text>
+          </svg>
+        </div>
+
+        <div class="vfoot">
+          <span><i class="bi bi-layers" aria-hidden="true"></i>Atribut jembatan</span>
+          <span><i class="bi bi-geo-alt" aria-hidden="true"></i>Lokasi</span>
+          <span><i class="bi bi-box" aria-hidden="true"></i>Model 3D</span>
+          <small>Ilustrasi. Viewer interaktif tersedia di halaman Persebaran dan Pemodelan 3D.</small>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FITUR -->
-  <section id="fitur" class="features-section">
-    <div class="features-background-glow" aria-hidden="true"></div>
+  <!-- TENTANG -->
+  <section id="tentang-lintas" class="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <figure class="about-img">
+        <img src="assets/background.jpg" alt="Kawasan Tugu Yogyakarta" loading="lazy">
+        <figcaption>Kota Yogyakarta</figcaption>
+      </figure>
+      <div>
+        <p class="kicker">Tentang LINTAS</p>
+        <h2 id="about-title">Informasi terpadu untuk infrastruktur yang terpantau.</h2>
+        <p><strong>Layanan Informasi Jembatan Kota Yogyakarta (LINTAS)</strong> adalah platform digital internal yang dikembangkan oleh <strong>Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman Kota Yogyakarta</strong>.</p>
+        <p>LINTAS menyajikan pemodelan tiga dimensi jembatan, kondisi lingkungan sekitar, dan informasi pendukung untuk membantu pengelolaan, pemantauan, serta perencanaan.</p>
+      </div>
+    </div>
+  </section>
 
-    <div class="features-container">
-      <div class="features-heading" data-aos="fade-up">
-        <div class="section-kicker section-kicker-center"><span></span> LAYANAN DIGITAL <span></span></div>
-        <div class="features-overline">EXPLORE THE PLATFORM</div>
-        <h2>Jelajahi Fitur <strong>LINTAS</strong></h2>
-        <p>Pilih layanan untuk memperoleh informasi infrastruktur jembatan Kota Yogyakarta.</p>
+  <!-- LAYANAN -->
+  <section id="fitur" class="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="features-head">
+        <p class="kicker">Layanan</p>
+        <h2 id="features-title">Pilih cara menjelajahi data jembatan.</h2>
       </div>
 
-      <div class="features-grid">
-        <a href="/statistika" class="feature-card" data-aos="fade-up" data-aos-delay="0">
-          <div class="feature-card-top">
-            <span class="feature-number">01</span>
-            <span class="feature-icon"><i class="bi bi-bar-chart-line"></i></span>
+      <div class="bento">
+        <a href="/persebaran" class="card card-main">
+          <span class="card-ic"><i class="bi bi-map" aria-hidden="true"></i></span>
+          <div class="card-body">
+            <p class="tag">Peta dan model</p>
+            <h3>Persebaran jembatan</h3>
+            <p>Lihat lokasi seluruh jembatan di peta, telusuri atributnya, lalu lanjutkan ke model 3D dari titik yang sama.</p>
+            <span class="go">Buka peta <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
           </div>
-          <div class="feature-card-content">
-            <span class="feature-label">DATA & ANALISIS</span>
-            <h3>Statistika Jembatan</h3>
-            <p>Informasi statistik jumlah, kondisi, dan klasifikasi jembatan di Kota Yogyakarta.</p>
-          </div>
-          <div class="feature-card-link"><span>Lihat layanan</span><i class="bi bi-arrow-up-right"></i></div>
-          <div class="feature-card-decoration" aria-hidden="true">01</div>
         </a>
 
-        <a href="/persebaran" class="feature-card feature-card-primary" data-aos="fade-up" data-aos-delay="100">
-          <div class="feature-card-top">
-            <span class="feature-number">02</span>
-            <span class="feature-icon"><i class="bi bi-geo-alt"></i></span>
+        <a href="/pemodelan-3d" class="card">
+          <span class="card-ic"><i class="bi bi-box" aria-hidden="true"></i></span>
+          <div class="card-body">
+            <p class="tag">Visualisasi</p>
+            <h3>Pemodelan jembatan 3D</h3>
+            <p>Periksa bentuk jembatan dan informasi pendukungnya dalam tiga dimensi.</p>
+            <span class="go">Buka model <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
           </div>
-          <div class="feature-card-content">
-            <span class="feature-label">INFORMASI SPASIAL</span>
-            <h3>Persebaran Jembatan</h3>
-            <p>Visualisasi lokasi dan persebaran geografis infrastruktur jembatan melalui WebGIS.</p>
-          </div>
-          <div class="feature-card-link"><span>Lihat layanan</span><i class="bi bi-arrow-up-right"></i></div>
-          <div class="feature-card-decoration" aria-hidden="true">02</div>
         </a>
 
-        <a href="/pemodelan-3d" class="feature-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="feature-card-top">
-            <span class="feature-number">03</span>
-            <span class="feature-icon"><i class="bi bi-box"></i></span>
+        <a href="/statistika" class="card">
+          <span class="card-ic"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
+          <div class="card-body">
+            <p class="tag">Data</p>
+            <h3>Statistika jembatan</h3>
+            <p>Jumlah, kondisi, dan klasifikasi jembatan di Kota Yogyakarta.</p>
+            <span class="go">Buka statistika <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
           </div>
-          <div class="feature-card-content">
-            <span class="feature-label">VISUALISASI DIGITAL</span>
-            <h3>Pemodelan Jembatan 3D</h3>
-            <p>Visualisasi model tiga dimensi dan informasi pendukung infrastruktur jembatan.</p>
-          </div>
-          <div class="feature-card-link"><span>Lihat layanan</span><i class="bi bi-arrow-up-right"></i></div>
-          <div class="feature-card-decoration" aria-hidden="true">03</div>
         </a>
       </div>
 
-      <div class="features-note">
-        <span class="features-note-icon"><i class="bi bi-shield-lock"></i></span>
-        <span>Layanan internal LINTAS memerlukan autentikasi pengguna.</span>
-        <span class="features-note-tag">RESTRICTED ACCESS</span>
-      </div>
+      <p class="note"><i class="bi bi-shield-lock" aria-hidden="true"></i>Layanan internal LINTAS memerlukan login pengguna.</p>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="footer-custom">
+  <footer class="footer">
     <div class="footer-main">
-      <div class="footer-container">
-        <div class="footer-identity">
+      <div class="footer-top">
+        <div class="footer-id">
           <div class="footer-logos">
-            <img src="assets/logo.png" alt="Logo DPUPKP Kota Yogyakarta" class="footer-logo footer-logo-dpupkp">
-            <img src="assets/jogja.png" alt="Logo Pemerintah Kota Yogyakarta" class="footer-logo footer-logo-jogja">
+            <img src="assets/logo.png" alt="Logo DPUPKP Kota Yogyakarta" loading="lazy">
+            <img src="assets/jogja.png" alt="Logo Pemerintah Kota Yogyakarta" loading="lazy">
           </div>
-
           <div class="footer-agency">
-            <span class="footer-kicker">PENGELOLA PLATFORM</span>
+            <p class="footer-label">Pengelola platform</p>
             <h2>Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman</h2>
             <p>Pemerintah Kota Yogyakarta</p>
           </div>
         </div>
 
         <div class="footer-contact">
-          <div class="footer-contact-heading">
-            <span class="footer-kicker">TERHUBUNG DENGAN KAMI</span>
-            <h3>Kontak & Informasi</h3>
-            <p>Ikuti kanal resmi dan informasi instansi.</p>
+          <div>
+            <p class="footer-label">Hubungi kami</p>
+            <h3>Kontak dan informasi</h3>
           </div>
-
-          <div class="social-links">
-            <a href="https://youtube.com/@dinaspupkpkotayogyakarta" class="social-icon" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube"></i></a>
-            <a href="https://www.instagram.com/dpupkpkotajogja" class="social-icon" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i></a>
-            <a href="https://pu.jogjakota.go.id/" class="social-icon" aria-label="Website DPUPKP" target="_blank" rel="noopener noreferrer"><i class="bi bi-globe"></i></a>
-            <a href="mailto:puperkim@jogjakota.go.id" class="social-icon" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+          <div class="social">
+            <a href="https://youtube.com/@dinaspupkpkotayogyakarta" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube"></i></a>
+            <a href="https://www.instagram.com/dpupkpkotajogja" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i></a>
+            <a href="https://pu.jogjakota.go.id/" aria-label="Situs web DPUPKP" target="_blank" rel="noopener noreferrer"><i class="bi bi-globe"></i></a>
+            <a href="mailto:puperkim@jogjakota.go.id" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
           </div>
         </div>
       </div>
-
-      <div class="footer-divider"></div>
-
-      <div class="footer-signature">
-        <span class="footer-signature-mark"></span>
-        <span>LAYANAN INFORMASI JEMBATAN KOTA YOGYAKARTA</span>
-        <span class="footer-signature-right">GEOSPATIAL INFORMATION SYSTEM</span>
-      </div>
     </div>
-
     <div class="footer-bottom">
       <span>© 2025 Dinas Pekerjaan Umum, Perumahan dan Kawasan Permukiman Kota Yogyakarta. Seluruh hak cipta dilindungi.</span>
-      <span class="footer-bottom-tag">LINTAS <i class="bi bi-dot"></i> INFORMASI GEOSPASIAL</span>
     </div>
   </footer>
 
