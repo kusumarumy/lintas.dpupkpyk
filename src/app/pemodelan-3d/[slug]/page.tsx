@@ -3628,20 +3628,53 @@ function BridgeStyles() {
 .cesium-panel-kicker { color: #819caf !important; font-size: 9px !important; letter-spacing: 1.5px !important; font-weight: 800 !important; }
 .cesium-panel-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 14px;
+  padding-bottom: 10px;
   border-bottom: 1px solid rgba(255,255,255,.14);
 }
 
-.cesium-panel-header > div { display: flex; flex-direction: column; gap: 5px; }
-.cesium-panel-header strong { color: #f4f7fa; font-size: 16px; letter-spacing: -.25px; }
-.cesium-panel-header span { color: #8da9bf; font-size: 10px; letter-spacing: 1.2px; font-weight: 800; }
+.cesium-panel-header > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.cesium-panel-header strong {
+  color: #f4f7fa;
+  font-size: 16px;
+  letter-spacing: -.25px;
+}
+
+.cesium-panel-header span {
+  color: #8da9bf;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+}
+
+.cesium-panel-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cesium-panel-fullscreen,
 .cesium-panel-close {
   width: 32px;
   height: 32px;
-  flex: 0 0 auto;
+  flex: 0 0 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.cesium-panel-close {
   color: #dce8f1;
   background: rgba(255,255,255,.07);
   border: 1px solid rgba(255,255,255,.12);
@@ -3650,7 +3683,6 @@ function BridgeStyles() {
   line-height: 1;
   cursor: pointer;
 }
-
 .cesium-control-group {
   padding: 15px 0;
   border-bottom: 1px solid rgba(255,255,255,0.14);
