@@ -1359,7 +1359,7 @@ setMeasurementResult(
               {measurementMode === "distance" &&
                 "Klik dua titik untuk mengukur jarak."}
               {(measurementMode === "profile-longitudinal" || measurementMode === "profile-cross") &&
-                "Klik titik awal dan akhir pada terrain. Sistem mengambil 121 sampel elevasi sepanjang garis untuk menyusun profil dan menghitung kemiringan tiap segmen."}
+                "Klik titik awal dan akhir pada terrain. Sistem mengambil 121 sampel elevasi sepanjang garis untuk menyusun grafik profil elevasi terrain."}
               {measurementMode === "height" &&
                 "Klik titik bawah dan titik atas."}
               {measurementMode === "area" &&
@@ -1542,7 +1542,8 @@ setMeasurementResult(
     </span>
   </div>
 )}
-)}
+          </>
+        )}
 
 
         {activePanel === "camera" && (
