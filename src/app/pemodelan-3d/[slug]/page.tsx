@@ -171,6 +171,7 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const viewerRef = useRef<Cesium.Viewer | null>(null);
   const cesiumModuleRef = useRef<typeof import("cesium") | null>(null);
+  const terrainProviderRef = useRef<Cesium.TerrainProvider | null>(null);
 
   const mainTilesetRef = useRef<Cesium.Cesium3DTileset | null>(null);
   const tilesetsRef = useRef<{
@@ -203,7 +204,7 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
   const [lighting, setLighting] = useState("day");
   const [transparency, setTransparency] = useState(100);
   const [clipping, setClipping] = useState(false);
-  const [clipAxis, setClipAxis] = useState<"x" | "y">("x");
+  const [clipAxis, setClipAxis] = useState<"x" | "y" | "z">("x");
   const [clipPosition, setClipPosition] = useState(0);
 
   const [bloom, setBloom] = useState(false);
@@ -213,12 +214,14 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
   const [atmosphereEnabled, setAtmosphereEnabled] = useState(true);
   const [shadowsEnabled, setShadowsEnabled] = useState(false);
   const [terrainExaggeration, setTerrainExaggeration] = useState(1);
+  const [layerViewDistance, setLayerViewDistance] = useState(450);
 
   const [measurementMode, setMeasurementMode] = useState<
-    "none" | "distance" | "area" | "height"
+    "none" | "distance" | "area" | "height" | "profile-longitudinal" | "profile-cross"
   >("none");
 
   const [measurementResult, setMeasurementResult] = useState("");
+  const [profileSamples, setProfileSamples] = useState<Array<{ distance: number; elevation: number }>>([]);
 
   // =====================================================
   // INITIALIZE CESIUM
@@ -258,6 +261,7 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
           : await CesiumRuntime.CesiumTerrainProvider.fromIonAssetId(1);
 
         if (cancelled || !containerRef.current) return;
+        terrainProviderRef.current = terrainProvider;
 
         localViewer = new CesiumRuntime.Viewer(containerRef.current, {
           animation: false,
@@ -420,6 +424,7 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
       viewerRef.current = null;
       mainTilesetRef.current = null;
       cesiumModuleRef.current = null;
+      terrainProviderRef.current = null;
       tilesetsRef.current = {};
       measurementEntitiesRef.current = [];
       measurementPointsRef.current = [];
@@ -571,7 +576,9 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
     const normal =
       clipAxis === "x"
         ? new CesiumRuntime.Cartesian3(1, 0, 0)
-        : new CesiumRuntime.Cartesian3(0, 1, 0);
+        : clipAxis === "y"
+          ? new CesiumRuntime.Cartesian3(0, 1, 0)
+          : new CesiumRuntime.Cartesian3(0, 0, 1);
 
     // Buat collection baru jika belum tersedia.
     main.clippingPlanes = new CesiumRuntime.ClippingPlaneCollection({
@@ -727,6 +734,7 @@ const setCameraView = useCallback(
     measurementEntitiesRef.current = [];
     measurementPointsRef.current = [];
     setMeasurementResult("");
+    setProfileSamples([]);
   }, []);
 
   const resetSceneSettings = useCallback(() => {
@@ -886,6 +894,46 @@ const setCameraView = useCallback(
         setMeasurementMode("none");
       }
 
+      if ((measurementMode === "profile-longitudinal" || measurementMode === "profile-cross") && points.length >= 2) {
+        const terrainProvider = terrainProviderRef.current;
+        if (!terrainProvider) {
+          setMeasurementResult("Terrain provider belum tersedia untuk sampling profil.");
+          setMeasurementMode("none");
+          return;
+        }
+        const start = CesiumRuntime.Cartographic.fromCartesian(points[0]);
+        const end = CesiumRuntime.Cartographic.fromCartesian(points[1]);
+        const geodesic = new CesiumRuntime.EllipsoidGeodesic(start, end);
+        const totalDistance = geodesic.surfaceDistance;
+        const count = 31;
+        const positions = Array.from({ length: count }, (_, index) => {
+          const fraction = index / (count - 1);
+          return geodesic.interpolateUsingFraction(fraction, new CesiumRuntime.Cartographic());
+        });
+        const profileLine = viewer.entities.add({
+          polyline: { positions: points.slice(0, 2), width: 4, material: CesiumRuntime.Color.fromCssColorString("#f2b705"), clampToGround: true },
+        });
+        measurementEntitiesRef.current.push(profileLine);
+        setMeasurementResult("Mengambil sampel elevasi terrain...");
+        void CesiumRuntime.sampleTerrainMostDetailed(terrainProvider, positions).then((sampled) => {
+          const valid = sampled.map((point, index) => ({ distance: totalDistance * index / (count - 1), elevation: point.height })).filter((item): item is { distance: number; elevation: number } => Number.isFinite(item.elevation));
+          if (!valid.length) {
+            setMeasurementResult("Tidak ada sampel elevasi valid pada garis ini. Periksa cakupan terrain.");
+            return;
+          }
+          setProfileSamples(valid);
+          const elevations = valid.map((item) => item.elevation);
+          const min = Math.min(...elevations);
+          const max = Math.max(...elevations);
+          const mean = elevations.reduce((sum, value) => sum + value, 0) / elevations.length;
+          setMeasurementResult(`${measurementMode === "profile-longitudinal" ? "Profil memanjang" : "Profil melintang"} · ${totalDistance.toFixed(2)} m · Min ${min.toFixed(2)} m · Maks ${max.toFixed(2)} m · Rata-rata ${mean.toFixed(2)} m · ${valid.length}/${count} sampel valid. Tinggi mengikuti datum terrain provider.`);
+        }).catch((sampleError) => {
+          console.error("Terrain profile sampling failed:", sampleError);
+          setMeasurementResult("Sampling profil gagal. Periksa koneksi dan cakupan terrain provider.");
+        });
+        setMeasurementMode("none");
+      }
+
       if (measurementMode === "area" && points.length >= 3) {
         const origin = points[0];
 
@@ -943,7 +991,9 @@ const setCameraView = useCallback(
 
         if (
           (measurementMode === "distance" ||
-            measurementMode === "height") &&
+            measurementMode === "height" ||
+            measurementMode === "profile-longitudinal" ||
+            measurementMode === "profile-cross") &&
           measurementPointsRef.current.length === 2
         ) {
           finishMeasurement();
@@ -998,6 +1048,25 @@ const setCameraView = useCallback(
       document.removeEventListener("fullscreenchange", handleFullscreen);
     };
   }, []);
+
+  const focusLayer = useCallback((kind: "river" | "terrain" | "area") => {
+    const viewer = viewerRef.current;
+    const CesiumRuntime = cesiumModuleRef.current;
+    if (!viewer || viewer.isDestroyed() || !CesiumRuntime) return;
+    if (kind === "river") {
+      const target = tilesetsRef.current.river;
+      if (target && !target.isDestroyed()) {
+        viewer.flyTo(target, { duration: 1.5, offset: new CesiumRuntime.HeadingPitchRange(0, CesiumRuntime.Math.toRadians(-25), Math.max(target.boundingSphere.radius * 2.5, layerViewDistance)) });
+      }
+      return;
+    }
+    const target = kind === "area" ? tilesetsRef.current.area : null;
+    if (target && !target.isDestroyed()) {
+      viewer.flyTo(target, { duration: 1.5, offset: new CesiumRuntime.HeadingPitchRange(0, CesiumRuntime.Math.toRadians(-35), Math.max(target.boundingSphere.radius * 2.5, layerViewDistance)) });
+    } else {
+      viewer.camera.flyTo({ destination: CesiumRuntime.Cartesian3.fromDegrees(bridge.identity.longitude, bridge.identity.latitude, kind === "terrain" ? layerViewDistance : layerViewDistance + 200), duration: 1.5 });
+    }
+  }, [bridge, layerViewDistance]);
 
   // =====================================================
   // USER INTERFACE
@@ -1058,14 +1127,25 @@ const setCameraView = useCallback(
             </strong>
             <span className="cesium-panel-kicker">GEOSPATIAL WORKSPACE</span>
           </div>
-          <button
+          <div className="cesium-panel-actions">
+            <button
+              type="button"
+              className="cesium-panel-fullscreen"
+              onClick={toggleFullscreen}
+              aria-label={fullscreen ? "Keluar fullscreen" : "Fullscreen"}
+              title={fullscreen ? "Keluar fullscreen" : "Fullscreen"}
+            >
+              {fullscreen ? "↙" : "⛶"}
+            </button>
+            <button
             type="button"
             className="cesium-panel-close"
             onClick={() => setActivePanel(null)}
             aria-label="Tutup panel"
           >
             ×
-          </button>
+            </button>
+          </div>
         </div>
         {activePanel === "visual" && (
           <>
@@ -1130,6 +1210,14 @@ const setCameraView = useCallback(
               />
               Vertikal Y
             </label>
+            <label>
+              <input
+                type="radio"
+                checked={clipAxis === "z"}
+                onChange={() => setClipAxis("z")}
+              />
+              Horizontal Z
+            </label>
           </div>
 
           <input
@@ -1142,7 +1230,7 @@ const setCameraView = useCallback(
           />
 
           <span className="cesium-hint">
-            Geser untuk mengubah posisi bidang potong
+            {clipAxis === "z" ? "Geser bidang potong horizontal (atas/bawah)." : "Geser bidang potong vertikal pada sumbu X/Y."}
           </span>
         </div>
         <div className="cesium-control-group">
@@ -1205,6 +1293,28 @@ const setCameraView = useCallback(
             </button>
 
             <button
+              className={measurementMode === "profile-longitudinal" ? "active" : ""}
+              onClick={() => {
+                clearMeasurements();
+                setMeasurementMode("profile-longitudinal");
+              }}
+              type="button"
+            >
+              <span aria-hidden="true">⌁</span> Profil Memanjang
+            </button>
+
+            <button
+              className={measurementMode === "profile-cross" ? "active" : ""}
+              onClick={() => {
+                clearMeasurements();
+                setMeasurementMode("profile-cross");
+              }}
+              type="button"
+            >
+              <span aria-hidden="true">↔</span> Profil Melintang
+            </button>
+
+            <button
               className={measurementMode === "height" ? "active" : ""}
               onClick={() => {
                 clearMeasurements();
@@ -1230,6 +1340,8 @@ const setCameraView = useCallback(
             <p className="cesium-hint">
               {measurementMode === "distance" &&
                 "Klik dua titik untuk mengukur jarak."}
+              {(measurementMode === "profile-longitudinal" || measurementMode === "profile-cross") &&
+                "Klik titik awal dan akhir garis profil pada permukaan terrain. Sampling elevasi DTM akan dilakukan setelah garis selesai."}
               {measurementMode === "height" &&
                 "Klik titik bawah dan titik atas."}
               {measurementMode === "area" &&
@@ -1240,6 +1352,21 @@ const setCameraView = useCallback(
           {measurementResult && (
             <div className="cesium-result">
               {measurementResult}
+            </div>
+          )}
+          {profileSamples.length > 1 && (
+            <div className="cesium-profile-result">
+              <strong>Grafik elevasi terrain</strong>
+              <svg viewBox="0 0 320 112" role="img" aria-label="Grafik profil elevasi terrain">
+                <polyline fill="none" stroke="#f2b705" strokeWidth="2.5" strokeLinejoin="round" points={profileSamples.map((sample, index) => {
+                  const min = Math.min(...profileSamples.map((item) => item.elevation));
+                  const max = Math.max(...profileSamples.map((item) => item.elevation));
+                  const x = 8 + (index / (profileSamples.length - 1)) * 304;
+                  const y = 8 + (max === min ? 48 : (max - sample.elevation) / (max - min) * 88);
+                  return `${x},${y}`;
+                }).join(" ")} />
+              </svg>
+              <span>{profileSamples.length} titik sampel terrain</span>
             </div>
           )}
         </div>
@@ -1361,9 +1488,12 @@ const setCameraView = useCallback(
               <span />
             </label>
           </div>
+          <label className="cesium-range-label">Jarak kamera layer: {layerViewDistance} m</label>
+          <input className="cesium-range" type="range" min="100" max="2000" step="50" value={layerViewDistance} onChange={(e) => setLayerViewDistance(Number(e.target.value))} />
+          <button className="cesium-layer-focus" type="button" disabled={!bridge.model.riverAssetId} onClick={() => focusLayer("river")}>⌖ Fokus sungai pada jarak terpilih</button>
 
           <div className="cesium-control-title">
-            <span className="cesium-secondary-label">Area sekitar</span>
+            <span className="cesium-secondary-label"><span aria-hidden="true">▰</span> Daratan / Area sekitar</span>
 
             <label className="cesium-switch">
               <input
@@ -1380,6 +1510,17 @@ const setCameraView = useCallback(
               <span />
             </label>
           </div>
+          <button className="cesium-layer-focus" type="button" disabled={!bridge.model.areaAssetId} onClick={() => focusLayer("area")}>⌖ Fokus daratan / area</button>
+          <div className="cesium-control-group cesium-terrain-card">
+            <div className="cesium-control-title">
+              <h4><span aria-hidden="true">⛰</span> Model Terrain</h4>
+              <label className="cesium-switch"><input type="checkbox" checked={terrainVisible} onChange={(e) => setTerrainVisible(e.target.checked)} /><span /></label>
+            </div>
+            <label className="cesium-range-label">Jarak kamera terrain: {layerViewDistance} m</label>
+            <input className="cesium-range" type="range" min="100" max="2000" step="50" value={layerViewDistance} onChange={(e) => setLayerViewDistance(Number(e.target.value))} />
+            <button className="cesium-layer-focus" type="button" onClick={() => focusLayer("terrain")}>⌖ Fokus terrain pada jarak terpilih</button>
+            <span className="cesium-hint">Terrain berasal dari terrain provider Cesium; berbeda dari model 3D sungai dan daratan.</span>
+          </div>
           <div className="cesium-layer-status">
             <span><i className={bridge.model.mainAssetId ? "available" : "unavailable"} />Model utama {bridge.model.mainAssetId ? "tersedia" : "belum tersedia"}</span>
             <span><i className={bridge.model.riverAssetId ? "available" : "unavailable"} />Model sungai {bridge.model.riverAssetId ? "tersedia" : "belum tersedia"}</span>
@@ -1388,13 +1529,6 @@ const setCameraView = useCallback(
         </div>
           </>
         )}
-        <button
-          className="cesium-full-button cesium-fullscreen-button"
-          onClick={toggleFullscreen}
-          type="button"
-        >
-          {fullscreen ? "↙ Keluar Fullscreen" : "⛶ Fullscreen"}
-        </button>
       </aside>
 
       {/* STREET VIEW OVERLAY */}
@@ -3710,6 +3844,20 @@ function BridgeStyles() {
   }
 }
 
-    `}</style>
+    .cesium-panel-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.cesium-panel-fullscreen{width:34px;height:34px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.06);color:#eaf1f8;font-size:19px;cursor:pointer;display:grid;place-items:center}
+.cesium-panel-fullscreen:hover{background:rgba(242,183,5,.16);border-color:rgba(242,183,5,.45);color:#f2b705}
+.cesium-layer-focus{width:100%;margin-top:9px;padding:9px 11px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:rgba(255,255,255,.045);color:#dce8f2;text-align:left;font-size:12px;cursor:pointer}
+.cesium-layer-focus:hover:not(:disabled){border-color:rgba(242,183,5,.55);color:#f2c94c;background:rgba(242,183,5,.07)}
+.cesium-layer-focus:disabled{opacity:.38;cursor:not-allowed}
+.cesium-terrain-card{margin-top:12px}
+.cesium-inline-options{flex-wrap:wrap}
+
+.cesium-profile-result{margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(5,18,31,.45);color:#dce8f2}
+.cesium-profile-result strong{display:block;font-size:12px;margin-bottom:8px}
+.cesium-profile-result svg{display:block;width:100%;height:auto;overflow:visible}
+.cesium-profile-result span{font-size:10px;color:#8fa3b6}
+    `}
+</style>
   );
 }
