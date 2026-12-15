@@ -218,7 +218,7 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
   const [atmosphereBrightness, setAtmosphereBrightness] = useState(0.1);
 
   const [measurementMode, setMeasurementMode] = useState<
-    "none" | "distance" | "area" | "height" | "profile-longitudinal" | "profile-cross" | "slope"
+    "none" | "distance" | "area" | "height" | "profile-longitudinal" | "profile-cross" 
   >("none");
 
   const [measurementResult, setMeasurementResult] = useState("");
@@ -898,7 +898,7 @@ const setCameraView = useCallback(
         setMeasurementMode("none");
       }
 
-      if ((measurementMode === "profile-longitudinal" || measurementMode === "profile-cross" || measurementMode === "slope") && points.length >= 2) {
+      if ((measurementMode === "profile-longitudinal" || measurementMode === "profile-cross") && points.length >= 2) {
         const terrainProvider = terrainProviderRef.current;
         if (!terrainProvider) {
           setMeasurementResult("Terrain provider belum tersedia untuk sampling profil.");
@@ -927,18 +927,21 @@ const setCameraView = useCallback(
           }
           setProfileSamples(valid);
           const elevations = valid.map((item) => item.elevation);
-          const min = Math.min(...elevations);
-          const max = Math.max(...elevations);
-          const mean = elevations.reduce((sum, value) => sum + value, 0) / elevations.length;
-          const segmentSlopes = valid.slice(1).map((item, index) => {
-            const previous = valid[index];
-            const run = item.distance - previous.distance;
-            return run > 0 ? ((item.elevation - previous.elevation) / run) * 100 : 0;
-          });
-          const maxSlope = segmentSlopes.length ? Math.max(...segmentSlopes.map(Math.abs)) : 0;
-          const avgSlope = segmentSlopes.length ? segmentSlopes.reduce((sum, value) => sum + Math.abs(value), 0) / segmentSlopes.length : 0;
-          const title = measurementMode === "profile-longitudinal" ? "Profil memanjang" : measurementMode === "profile-cross" ? "Profil melintang" : "Analisis kemiringan";
-          setMeasurementResult(`${title} · Panjang ${totalDistance.toFixed(2)} m · Elevasi min ${min.toFixed(2)} m · maks ${max.toFixed(2)} m · rata-rata ${mean.toFixed(2)} m · kemiringan absolut rata-rata ${avgSlope.toFixed(2)}% · maksimum ${maxSlope.toFixed(2)}% · ${valid.length}/${count} sampel valid. Elevasi mengikuti datum terrain provider.`);
+
+const min = Math.min(...elevations);
+const max = Math.max(...elevations);
+const mean =
+  elevations.reduce((sum, value) => sum + value, 0) /
+  elevations.length;
+
+const title =
+  measurementMode === "profile-longitudinal"
+    ? "Profil memanjang"
+    : "Profil melintang";
+
+setMeasurementResult(
+  `${title} · Panjang ${totalDistance.toFixed(2)} m · Elevasi min ${min.toFixed(2)} m · maks ${max.toFixed(2)} m · rata-rata ${mean.toFixed(2)} m · ${valid.length}/${count} sampel valid. Elevasi mengikuti datum terrain provider.`
+);
         }).catch((sampleError) => {
           console.error("Terrain profile sampling failed:", sampleError);
           setMeasurementResult("Sampling profil gagal. Periksa koneksi dan cakupan terrain provider.");
@@ -1329,15 +1332,6 @@ const setCameraView = useCallback(
             >
               <span aria-hidden="true">↔</span> Profil Melintang
             </button>
-
-            <button
-              className={measurementMode === "slope" ? "active" : ""}
-              onClick={() => { clearMeasurements(); setMeasurementMode("slope"); }}
-              type="button"
-            >
-              ⛰ Analisis Kemiringan
-            </button>
-
             <button
               className={measurementMode === "height" ? "active" : ""}
               onClick={() => {
@@ -1364,7 +1358,7 @@ const setCameraView = useCallback(
             <p className="cesium-hint">
               {measurementMode === "distance" &&
                 "Klik dua titik untuk mengukur jarak."}
-              {(measurementMode === "profile-longitudinal" || measurementMode === "profile-cross" || measurementMode === "slope") &&
+              {(measurementMode === "profile-longitudinal" || measurementMode === "profile-cross") &&
                 "Klik titik awal dan akhir pada terrain. Sistem mengambil 121 sampel elevasi sepanjang garis untuk menyusun profil dan menghitung kemiringan tiap segmen."}
               {measurementMode === "height" &&
                 "Klik titik bawah dan titik atas."}
@@ -1373,53 +1367,182 @@ const setCameraView = useCallback(
             </p>
           )}
 
-          {measurementResult && (
-            <div className="cesium-result">
-              {measurementResult}
-            </div>
-          )}
-          {profileSamples.length > 1 && (
-            <div className="cesium-profile-result">
-              <strong>Profil elevasi &amp; kemiringan terrain</strong>
-              <div className="cesium-profile-legend">
-                <span><i className="slope-up" /> Naik</span>
-                <span><i className="slope-down" /> Turun</span>
-                <span><i className="slope-flat" /> Relatif datar</span>
-              </div>
-              <svg viewBox="0 0 360 190" role="img" aria-label="Grafik profil elevasi dengan sumbu jarak dan elevasi">
-                <line x1="42" y1="12" x2="42" y2="150" stroke="#8296a8" strokeWidth="1" />
-                <line x1="42" y1="150" x2="346" y2="150" stroke="#8296a8" strokeWidth="1" />
-                {[0,1,2,3].map((tick) => <g key={tick}><line x1="42" y1={18 + tick * 42} x2="346" y2={18 + tick * 42} stroke="rgba(180,200,215,.14)" strokeDasharray="3 4"/><text x="36" y={21 + tick * 42} textAnchor="end" fill="#a8bac9" fontSize="9">{(Math.max(...profileSamples.map(v=>v.elevation)) - tick * (Math.max(...profileSamples.map(v=>v.elevation))-Math.min(...profileSamples.map(v=>v.elevation)))/3).toFixed(1)}</text></g>)}
-                {profileSamples.slice(1).map((sample, index) => {
-                  const prev = profileSamples[index];
-                  const min = Math.min(...profileSamples.map(v => v.elevation));
-                  const max = Math.max(...profileSamples.map(v => v.elevation));
-                  const x1 = 44 + (index / (profileSamples.length - 1)) * 300;
-                  const x2 = 44 + ((index + 1) / (profileSamples.length - 1)) * 300;
-                  const y1 = 18 + (max === min ? 1.5 : (max - prev.elevation) / (max - min) * 126);
-                  const y2 = 18 + (max === min ? 1.5 : (max - sample.elevation) / (max - min) * 126);
-                  const run = sample.distance - prev.distance;
-                  const slope = run > 0 ? ((sample.elevation - prev.elevation) / run) * 100 : 0;
-                  const stroke = slope > 0.5 ? "#3296ff" : slope < -0.5 ? "#ef5350" : "#a9b5c0";
-                  return <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeWidth="2.5" strokeLinecap="round"><title>{`Jarak ${sample.distance.toFixed(1)} m · elevasi ${sample.elevation.toFixed(2)} m · kemiringan ${slope.toFixed(2)}%`}</title></line>;
-                })}
-                <text x="194" y="178" textAnchor="middle" fill="#c1d0dc" fontSize="10">Jarak sepanjang garis (m)</text>
-                <text x="10" y="84" textAnchor="middle" fill="#c1d0dc" fontSize="10" transform="rotate(-90 10 84)">Elevasi (m)</text>
-                <text x="44" y="163" fill="#a8bac9" fontSize="9">0</text>
-                <text x="344" y="163" textAnchor="end" fill="#a8bac9" fontSize="9">{profileSamples[profileSamples.length-1].distance.toFixed(1)}</text>
-              </svg>
-              <div className="cesium-profile-stats">
-                <span>Elevasi minimum <b>{Math.min(...profileSamples.map(v=>v.elevation)).toFixed(2)} m</b></span>
-                <span>Elevasi maksimum <b>{Math.max(...profileSamples.map(v=>v.elevation)).toFixed(2)} m</b></span>
-                <span>Rentang elevasi <b>{(Math.max(...profileSamples.map(v=>v.elevation))-Math.min(...profileSamples.map(v=>v.elevation))).toFixed(2)} m</b></span>
-                <span>Jumlah sampel <b>{profileSamples.length}</b></span>
-              </div>
-              <span>Garis biru = elevasi naik · merah = elevasi turun · abu-abu = relatif datar (ambang ±0,5%).</span>
-            </div>
-          )}
-        </div>
-          </>
-        )}
+          
+{measurementResult && (
+  <div className="cesium-result">
+    {measurementResult}
+  </div>
+)}
+
+{profileSamples.length > 1 && (
+  <div className="cesium-profile-result">
+    <strong>Profil Elevasi Terrain</strong>
+
+    <svg
+      viewBox="0 0 360 190"
+      role="img"
+      aria-label="Grafik profil elevasi dengan sumbu jarak dan elevasi"
+    >
+      <line
+        x1="42" y1="12" x2="42" y2="150"
+        stroke="#8296a8"
+        strokeWidth="1"
+      />
+      <line
+        x1="42" y1="150" x2="346" y2="150"
+        stroke="#8296a8"
+        strokeWidth="1"
+      />
+
+      {[0, 1, 2, 3].map((tick) => {
+        const elevations = profileSamples.map((v) => v.elevation);
+        const min = Math.min(...elevations);
+        const max = Math.max(...elevations);
+        const value = max - (tick * (max - min)) / 3;
+
+        return (
+          <g key={tick}>
+            <line
+              x1="42"
+              y1={18 + tick * 42}
+              x2="346"
+              y2={18 + tick * 42}
+              stroke="rgba(180,200,215,.14)"
+              strokeDasharray="3 4"
+            />
+            <text
+              x="36"
+              y={21 + tick * 42}
+              textAnchor="end"
+              fill="#a8bac9"
+              fontSize="9"
+            >
+              {value.toFixed(1)}
+            </text>
+          </g>
+        );
+      })}
+
+      {profileSamples.slice(1).map((sample, index) => {
+        const prev = profileSamples[index];
+        const elevations = profileSamples.map((v) => v.elevation);
+        const min = Math.min(...elevations);
+        const max = Math.max(...elevations);
+
+        const x1 =
+          44 + (index / (profileSamples.length - 1)) * 300;
+        const x2 =
+          44 + ((index + 1) / (profileSamples.length - 1)) * 300;
+
+        const y1 =
+          18 +
+          (max === min
+            ? 1.5
+            : ((max - prev.elevation) / (max - min)) * 126);
+
+        const y2 =
+          18 +
+          (max === min
+            ? 1.5
+            : ((max - sample.elevation) / (max - min)) * 126);
+
+        return (
+          <line
+            key={index}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            stroke="#3296ff"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          >
+            <title>
+              {`Jarak ${sample.distance.toFixed(1)} m · Elevasi ${sample.elevation.toFixed(2)} m`}
+            </title>
+          </line>
+        );
+      })}
+
+      <text
+        x="194"
+        y="178"
+        textAnchor="middle"
+        fill="#c1d0dc"
+        fontSize="10"
+      >
+        Jarak sepanjang garis (m)
+      </text>
+
+      <text
+        x="10"
+        y="84"
+        textAnchor="middle"
+        fill="#c1d0dc"
+        fontSize="10"
+        transform="rotate(-90 10 84)"
+      >
+        Elevasi (m)
+      </text>
+
+      <text x="44" y="163" fill="#a8bac9" fontSize="9">
+        0
+      </text>
+
+      <text
+        x="344"
+        y="163"
+        textAnchor="end"
+        fill="#a8bac9"
+        fontSize="9"
+      >
+        {profileSamples[
+          profileSamples.length - 1
+        ].distance.toFixed(1)}
+      </text>
+    </svg>
+
+    <div className="cesium-profile-stats">
+      <span>
+        Elevasi minimum{" "}
+        <b>
+          {Math.min(
+            ...profileSamples.map((v) => v.elevation)
+          ).toFixed(2)} m
+        </b>
+      </span>
+
+      <span>
+        Elevasi maksimum{" "}
+        <b>
+          {Math.max(
+            ...profileSamples.map((v) => v.elevation)
+          ).toFixed(2)} m
+        </b>
+      </span>
+
+      <span>
+        Rentang elevasi{" "}
+        <b>
+          {(
+            Math.max(...profileSamples.map((v) => v.elevation)) -
+            Math.min(...profileSamples.map((v) => v.elevation))
+          ).toFixed(2)} m
+        </b>
+      </span>
+
+      <span>
+        Jumlah sampel <b>{profileSamples.length}</b>
+      </span>
+    </div>
+
+    <span>
+      Garis biru menunjukkan perubahan elevasi terrain
+      sepanjang garis pengukuran.
+    </span>
+  </div>
+)}
+
 
         {activePanel === "camera" && (
           <>
@@ -1548,7 +1671,6 @@ const setCameraView = useCallback(
               <span />
             </label>
           </div>
-          <button className="cesium-layer-focus" type="button" disabled={!bridge.model.riverAssetId} onClick={() => focusLayer("river")}>⌖ Fokus ke model sungai</button>
 
           <div className="cesium-control-title">
             <span className="cesium-secondary-label"><span aria-hidden="true">▰</span> Daratan / Area sekitar</span>
@@ -1568,14 +1690,13 @@ const setCameraView = useCallback(
               <span />
             </label>
           </div>
-          <button className="cesium-layer-focus" type="button" disabled={!bridge.model.areaAssetId} onClick={() => focusLayer("area")}>⌖ Fokus daratan / area</button>
+          
           <div className="cesium-control-group cesium-terrain-card">
             <div className="cesium-control-title">
               <h4><span aria-hidden="true">⛰</span> Model Terrain</h4>
               <label className="cesium-switch"><input type="checkbox" checked={terrainVisible} onChange={(e) => setTerrainVisible(e.target.checked)} /><span /></label>
             </div>
-            <button className="cesium-layer-focus" type="button" onClick={() => focusLayer("terrain")}>⌖ Fokus ke terrain</button>
-            <span className="cesium-hint">Terrain berasal dari terrain provider Cesium; berbeda dari model 3D sungai dan daratan.</span>
+           
           </div>
           <div className="cesium-layer-status">
             <span><i className={bridge.model.mainAssetId ? "available" : "unavailable"} />Model utama {bridge.model.mainAssetId ? "tersedia" : "belum tersedia"}</span>
@@ -3944,7 +4065,7 @@ function BridgeStyles() {
 .cesium-profile-result{margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(5,18,31,.45);color:#dce8f2}
 .cesium-profile-result strong{display:block;font-size:12px;margin-bottom:8px}
 .cesium-profile-result svg{display:block;width:100%;height:auto;overflow:visible}
-.cesium-profile-result span{font-size:10px;color:#8fa3b6}.cesium-profile-legend{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 8px}.cesium-profile-legend span{display:flex;align-items:center;gap:5px}.cesium-profile-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.slope-up{background:#3296ff}.slope-down{background:#ef5350}.slope-flat{background:#a9b5c0}.cesium-profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}.cesium-profile-stats span{padding:7px;border-radius:7px;background:rgba(255,255,255,.045);display:flex;flex-direction:column;gap:3px}.cesium-profile-stats b{color:#f2f6fa;font-size:11px}
+.cesium-profile-result span{font-size:10px;color:#8fa3b6}.cesium-profile-legend{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 8px}.cesium-profile-legend span{display:flex;align-items:center;gap:5px}.cesium-profile-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}..cesium-profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}.cesium-profile-stats span{padding:7px;border-radius:7px;background:rgba(255,255,255,.045);display:flex;flex-direction:column;gap:3px}.cesium-profile-stats b{color:#f2f6fa;font-size:11px}
     `}
 </style>
   );
