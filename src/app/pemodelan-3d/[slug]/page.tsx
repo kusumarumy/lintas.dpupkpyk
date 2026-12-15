@@ -1706,6 +1706,7 @@ setMeasurementResult(
             <span><i className={bridge.model.areaAssetId ? "available" : "unavailable"} />Model area {bridge.model.areaAssetId ? "tersedia" : "belum tersedia"}</span>
           </div>
         </div>
+          </>
         )}
       </aside>
 
