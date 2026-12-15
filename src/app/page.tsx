@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import HomeContent from './HomeContent';
+import HomeViewerLoader from './HomeViewerLoader';
 import './legacy-home.css';
 
 export default function HomePage() {
@@ -9,6 +10,7 @@ export default function HomePage() {
       <main className="page-shell">
         <HomeContent />
       </main>
+      <HomeViewerLoader />
     </>
   );
 }
