@@ -525,57 +525,62 @@ const undoProfileMeasurement = () => {
   undoMeasurementSignal={undoMeasurementSignal}
           />
 
-          {/* Navigasi sidebar */}
-          <nav
-            className="lintas-rail"
-            aria-label="Navigasi fitur peta"
-          >
-            <div className="lintas-rail-brand">L</div>
+          
+{/* FLOATING CONTROL RAIL */}
+<nav className="lintas-rail" aria-label="Navigasi fitur peta">
+  {[
+    { id: "inventory", label: "Inventaris", icon: "inventory" },
+    { id: "layers", label: "Layer Peta", icon: "layers" },
+    { id: "analysis", label: "Analisis Spasial", icon: "analysis" },
+    { id: "info", label: "Informasi", icon: "info" },
+  ].map((item, index) => (
+    <button
+      key={item.id}
+      type="button"
+      className={`${activeTool === item.id ? "active" : ""} ${
+        index === 2 ? "rail-break" : ""
+      }`}
+      onClick={() => openTool(item.id as Exclude<PanelType, null>)}
+      aria-pressed={activeTool === item.id}
+      aria-label={item.label}
+      title={item.label}
+    >
+      <span className="rail-icon">
+        {item.icon === "inventory" && (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <path d="M8 8h8M8 12h8M8 16h5" />
+          </svg>
+        )}
 
-            <button
-              type="button"
-              className={activeTool === "inventory" ? "active" : ""}
-              onClick={() => openTool("inventory")}
-              aria-pressed={activeTool === "inventory"}
-              title="Inventaris"
-            >
-              <span>▤</span>
-              <small>Inventaris</small>
-            </button>
+        {item.icon === "layers" && (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+            <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+          </svg>
+        )}
 
-            <button
-              type="button"
-              className={activeTool === "layers" ? "active" : ""}
-              onClick={() => openTool("layers")}
-              aria-pressed={activeTool === "layers"}
-              title="Layer Peta"
-            >
-              <span>◫</span>
-              <small>Layer Peta</small>
-            </button>
+        {item.icon === "analysis" && (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19V5M4 19h16" />
+            <path d="m7 15 4-5 3 2 5-7" />
+            <path d="M16 5h3v3" />
+          </svg>
+        )}
 
-            <button
-              type="button"
-              className={activeTool === "analysis" ? "active" : ""}
-              onClick={() => openTool("analysis")}
-              aria-pressed={activeTool === "analysis"}
-              title="Analisis Spasial"
-            >
-              <span>⌖</span>
-              <small>Analisis</small>
-            </button>
+        {item.icon === "info" && (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5M12 7h.01" />
+          </svg>
+        )}
+      </span>
 
-            <button
-              type="button"
-              className={activeTool === "info" ? "active" : ""}
-              onClick={() => openTool("info")}
-              aria-pressed={activeTool === "info"}
-              title="Informasi"
-            >
-              <span>ⓘ</span>
-              <small>Informasi</small>
-            </button>
-          </nav>
+      <span className="rail-tooltip">{item.label}</span>
+    </button>
+  ))}
+</nav>
+
 
           {/* Panel fitur */}
           {activeTool && (
