@@ -1608,8 +1608,7 @@ export default function BridgeDetailPage() {
             <div className="detail-panel history-panel">
               <div className="history-header">
                 <div>
-                  <strong>Tren Kondisi Umum</strong>
-                  <span>Skala kondisi 0–5</span>
+                  <strong>Perkembangan Kondisi Jembatan 2020–2024</strong>
                 </div>
 
                 <div className="history-legend">
@@ -1618,7 +1617,7 @@ export default function BridgeDetailPage() {
                     ["#e5a52e", "Rusak Ringan"],
                     ["#e67e22", "Rusak Sedang"],
                     ["#dc5656", "Rusak Berat"],
-                    ["#a83232", "KRITIS"],
+                    ["#a83232", "Kritis"],
                   ].map(([color, label]) => (
                     <span key={label}>
                       <i style={{ backgroundColor: color }} />
@@ -1633,7 +1632,7 @@ export default function BridgeDetailPage() {
               <div className="history-note">
                 <span>ⓘ</span>
                 Skor 0 menunjukkan kondisi baik, sedangkan skor 5 menunjukkan
-                kondisi runtuh. Data yang tidak tersedia tidak ditampilkan
+                kondisi kritis/runtuh. Data yang tidak tersedia tidak ditampilkan
                 sebagai nilai.
               </div>
             </div>
@@ -2406,14 +2405,14 @@ function BridgeStyles() {
       }
 
       .history-header > div:first-child strong {
-        color: #35495d;
+        color: #000000;
         font-size: 13px;
       }
 
       .history-header > div:first-child span {
         margin-top: 5px;
         color: #000000;
-        font-size: 12px;
+        font-size: 13px;
       }
 
       .history-legend {
@@ -2426,8 +2425,8 @@ function BridgeStyles() {
         display: flex;
         align-items: center;
         gap: 5px;
-        color: #7e8b99;
-        font-size: 12px;
+        color: #000000;
+        font-size: 13px;
       }
 
       .history-legend i {
@@ -2450,7 +2449,8 @@ function BridgeStyles() {
         justify-content: space-between;
         padding: 4px 0 27px;
         color: #000000;
-        font-size: 12px;
+        font-size: 13px;
+        font-weight: 700;
       }
 
       .history-bars {
@@ -2490,7 +2490,7 @@ function BridgeStyles() {
         padding-top: 7px;
         border-radius: 5px 5px 0 0;
         color: #fff;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 800;
         transition: height 0.3s ease;
       }
@@ -2501,18 +2501,19 @@ function BridgeStyles() {
       }
 
       .history-year {
-        color: #718194;
-        font-size: 12px;
+        color: #000000;
+        font-size: 13px;
         margin-top: 8px;
+        font-weight: 700;
       }
 
       .history-note {
         margin-top: 18px;
         padding: 11px 13px;
-        color: #75879a;
+        color: #000000;
         background: #f5f8fa;
         border-radius: 7px;
-        font-size: 12px;
+        font-size: 13px;
         line-height: 1.6;
       }
 
@@ -2546,13 +2547,13 @@ function BridgeStyles() {
       }
 
       .component-row strong {
-        color: #40546a;
-        font-size: 12px;
+        color: #000000;
+        font-size: 13px;
       }
 
       .component-row div > span {
         margin-top: 4px;
-        color: #9aa5b1;
+        color: #000000;
         font-size: 12px;
       }
 
@@ -2689,12 +2690,12 @@ function BridgeStyles() {
 
       .document-info strong {
         color: #3c5064;
-        font-size: 12px;
+        font-size: 14px;
         line-height: 1.6;
       }
 
       .document-info span {
-        color: #9aa6b2;
+        color: #40546a;
         font-size: 12px;
         margin-top: 5px;
       }
