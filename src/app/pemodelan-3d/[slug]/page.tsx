@@ -1618,7 +1618,7 @@ export default function BridgeDetailPage() {
                     ["#e5a52e", "Rusak Ringan"],
                     ["#e67e22", "Rusak Sedang"],
                     ["#dc5656", "Rusak Berat"],
-                    ["#a83232", "Kritis"],
+                    ["#a83232", "KRITIS"],
                   ].map(([color, label]) => (
                     <span key={label}>
                       <i style={{ backgroundColor: color }} />
@@ -2026,7 +2026,7 @@ function BridgeStyles() {
 
       .kpi-card {
         min-height: 100px;
-        padding: 19px 20px;
+        padding: 18px 18px;
         background: #fff;
         border: 1px solid #e8edf2;
         border-radius: 13px;
@@ -2040,14 +2040,13 @@ function BridgeStyles() {
         font-size: 14px;
         font-weight: 800;
         letter-spacing: 1px;
-        margin-bottom: 12px;
       }
 
       .kpi-card strong {
         display: block;
         text-align: center;
         color: #000000;
-        font-size: 28px;
+        font-size: 32px;
         line-height: 1.15;
         font-weight: 800;
       }
@@ -2292,7 +2291,6 @@ function BridgeStyles() {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
-        margin-bottom: 22px;
       }
 
       .panel-heading h2 {
@@ -2361,7 +2359,7 @@ function BridgeStyles() {
       .condition-score span {
         margin-top: 5px;
         color: #000000;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 500;
       }
 
