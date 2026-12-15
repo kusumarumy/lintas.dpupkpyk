@@ -124,50 +124,6 @@ const homeContent = `
     </div>
   </section>
 
-  <!-- LAYANAN -->
-  <section id="fitur" class="features" aria-labelledby="features-title">
-    <div class="wrap">
-      <div class="features-head">
-        <p class="kicker">Layanan</p>
-        <h2 id="features-title">Pilih cara menjelajahi data jembatan.</h2>
-      </div>
-
-      <div class="bento">
-        <a href="/persebaran" class="card card-main">
-          <span class="card-ic"><i class="bi bi-map" aria-hidden="true"></i></span>
-          <div class="card-body">
-            <p class="tag">Peta dan model</p>
-            <h3>Persebaran jembatan</h3>
-            <p>Lihat lokasi seluruh jembatan di peta, telusuri atributnya, lalu lanjutkan ke model 3D dari titik yang sama.</p>
-            <span class="go">Buka peta <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
-          </div>
-        </a>
-
-        <a href="/pemodelan-3d" class="card">
-          <span class="card-ic"><i class="bi bi-box" aria-hidden="true"></i></span>
-          <div class="card-body">
-            <p class="tag">Visualisasi</p>
-            <h3>Pemodelan jembatan 3D</h3>
-            <p>Periksa bentuk jembatan dan informasi pendukungnya dalam tiga dimensi.</p>
-            <span class="go">Buka model <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
-          </div>
-        </a>
-
-        <a href="/statistika" class="card">
-          <span class="card-ic"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
-          <div class="card-body">
-            <p class="tag">Data</p>
-            <h3>Statistika jembatan</h3>
-            <p>Jumlah, kondisi, dan klasifikasi jembatan di Kota Yogyakarta.</p>
-            <span class="go">Buka statistika <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
-          </div>
-        </a>
-      </div>
-
-      <p class="note"><i class="bi bi-shield-lock" aria-hidden="true"></i>Layanan internal LINTAS memerlukan login pengguna.</p>
-    </div>
-  </section>
-
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-main">
