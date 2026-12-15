@@ -373,7 +373,14 @@ function DirectoryStyles() {
   return (
     <style jsx global>{`
 .lintas-directory {
-  min-height: calc(100vh - 70px);
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  /* Memberi ruang untuk Header */
+  padding-top: 104px;
+  padding-bottom: 20px;
+
   background:
     radial-gradient(
       ellipse at 15% 0%,
@@ -391,6 +398,7 @@ function DirectoryStyles() {
       #204d70 48%,
       #193f61 100%
     );
+
   color: #eaf3f8;
   font-family: inherit;
 }
@@ -1379,6 +1387,13 @@ function DirectoryStyles() {
 .directory-footer > span {
   color: #a8c0d1;
 }
+  .lintas-directory {
+    padding-top: 78px;
+  }
+
+  .directory-container {
+    width: calc(100% - 28px);
+  }
       }
     `}</style>
   );
