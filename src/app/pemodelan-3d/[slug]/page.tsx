@@ -1573,7 +1573,7 @@ export default function BridgeDetailPage() {
                 >
                   {bridge.currentCondition.score ?? "—"}
                 </strong>
-                <span>Skor kondisi</span>
+                <span>Skor</span>
               </div>
 
               <h3>{bridge.currentCondition.condition || "Belum tersedia"}</h3>
@@ -1816,11 +1816,6 @@ export default function BridgeDetailPage() {
             </section>
           )}
 
-          <footer className="bridge-footer">
-            <button type="button" onClick={() => router.push("/pemodelan-3d")}>
-              ← Kembali ke Direktori
-            </button>
-          </footer>
         </div>
       </main>
 
@@ -2030,7 +2025,7 @@ function BridgeStyles() {
       }
 
       .kpi-card {
-        min-height: 118px;
+        min-height: 100px;
         padding: 19px 20px;
         background: #fff;
         border: 1px solid #e8edf2;
@@ -2040,8 +2035,9 @@ function BridgeStyles() {
 
       .kpi-label {
         display: block;
-        color: #8a98a9;
-        font-size: 12px;
+        color: #000f5f;
+        text-align: center;
+        font-size: 14px;
         font-weight: 800;
         letter-spacing: 1px;
         margin-bottom: 12px;
@@ -2049,8 +2045,9 @@ function BridgeStyles() {
 
       .kpi-card strong {
         display: block;
-        color: #20344a;
-        font-size: 27px;
+        text-align: center;
+        color: #000000;
+        font-size: 28px;
         line-height: 1.15;
         font-weight: 800;
       }
@@ -2327,15 +2324,16 @@ function BridgeStyles() {
 
       .identity-table span,
       .condition-info-row span {
-        color: #8996a5;
-        font-size: 11px;
+        color: #072b55;
+        font-size: 13px;
+        font-weight: 800;
       }
 
       .identity-table strong,
       .condition-info-row strong {
-        color: #34485c;
-        font-size: 11px;
-        font-weight: 700;
+        color: #000000;
+        font-size: 13px;
+        font-weight: 400;
         overflow-wrap: anywhere;
       }
 
@@ -2362,8 +2360,9 @@ function BridgeStyles() {
 
       .condition-score span {
         margin-top: 5px;
-        color: #8b99a8;
+        color: #000000;
         font-size: 12px;
+        font-weight: 500;
       }
 
       .condition-panel h3 {
@@ -2373,8 +2372,8 @@ function BridgeStyles() {
       }
 
       .condition-description {
-        color: #8491a0;
-        font-size: 11px;
+        color: #002045;
+        font-size: 12px;
         line-height: 1.7;
         margin-bottom: 18px;
       }
@@ -2452,7 +2451,7 @@ function BridgeStyles() {
         flex-direction: column;
         justify-content: space-between;
         padding: 4px 0 27px;
-        color: #8b98a6;
+        color: #000000;
         font-size: 12px;
       }
 
@@ -2573,9 +2572,9 @@ function BridgeStyles() {
 
       .assessment-list li {
         padding: 10px 0 10px 4px;
-        color: #506174;
+        color: #000000;
         border-bottom: 1px solid #edf0f3;
-        font-size: 11px;
+        font-size: 14px;
         line-height: 1.7;
       }
 
@@ -2633,8 +2632,8 @@ function BridgeStyles() {
         justify-content: space-between;
         gap: 8px;
         padding: 12px;
-        color: #4c6075;
-        font-size: 10px;
+        color: #000000;
+        font-size: 12px;
       }
 
       .photo-caption span {
