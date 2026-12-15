@@ -1974,3 +1974,487 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================================
+   LINTAS — PREMIUM HERO REWORK
+   ========================================================= */
+
+.lintas-home-content .hero-clean {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 680px;
+  height: min(790px, calc(100svh - 65px));
+  padding: 115px max(7.5vw, 35px) 155px;
+  overflow: hidden;
+  color: #fff;
+  background: #092542;
+}
+
+.lintas-home-content .hero-clean .hero-background {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 48%;
+  filter: saturate(1.05) contrast(1.02);
+  animation: lintas-hero-image 25s ease-in-out infinite alternate;
+}
+
+/* Foto lebih terlihat, gelap hanya di area teks */
+.lintas-home-content .hero-clean-overlay {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 25, 47, .91) 0%,
+      rgba(5, 35, 61, .78) 32%,
+      rgba(5, 35, 61, .32) 62%,
+      rgba(5, 35, 61, .08) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(4, 25, 47, .82) 0%,
+      transparent 34%,
+      rgba(4, 25, 47, .12) 100%
+    );
+}
+
+.lintas-home-content .hero-clean-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.lintas-home-content .hero-clean-copy {
+  max-width: 790px;
+}
+
+.lintas-home-content .hero-clean-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 30px;
+  color: #c5e6f5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.lintas-home-content .hero-clean-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #47d4c0;
+  box-shadow: 0 0 14px rgba(71, 212, 192, .7);
+}
+
+.lintas-home-content .hero-clean-overline {
+  margin-bottom: 17px;
+  color: #69d2ec;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.lintas-home-content .hero-clean-copy h1 {
+  max-width: 780px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(44px, 5.2vw, 72px);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -2.8px;
+}
+
+.lintas-home-content .hero-clean-copy h1 span {
+  display: block;
+}
+
+.lintas-home-content .hero-clean-copy h1 em {
+  color: #ffc747;
+  font-style: normal;
+}
+
+.lintas-home-content .hero-clean-description {
+  max-width: 590px;
+  margin: 25px 0 0;
+  color: rgba(239, 247, 252, .86);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.lintas-home-content .hero-clean-actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.lintas-home-content .hero-clean-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 55px;
+  padding: 0 23px;
+  color: #102c47;
+  border: 1px solid #ffc747;
+  border-radius: 5px;
+  background: #ffc747;
+  box-shadow: 0 10px 30px rgba(255, 199, 71, .17);
+  font-size: 12px;
+  font-weight: 800;
+  transition: .3s ease;
+}
+
+.lintas-home-content .hero-clean-cta:hover {
+  color: #102c47;
+  background: #ffda7a;
+  border-color: #ffda7a;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(255, 199, 71, .25);
+}
+
+.lintas-home-content .hero-clean-cta i {
+  font-size: 16px;
+}
+
+.lintas-home-content .hero-clean-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  transition: color .25s ease;
+}
+
+.lintas-home-content .hero-clean-secondary:hover {
+  color: #ffc747;
+}
+
+.lintas-home-content .hero-clean-secondary i {
+  font-size: 15px;
+}
+
+.lintas-home-content .hero-clean-agency {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 48px;
+  color: rgba(220, 237, 248, .7);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.lintas-home-content .hero-clean-agency span {
+  width: 32px;
+  height: 2px;
+  background: #ffc747;
+}
+
+/* Strip informasi bagian bawah */
+.lintas-home-content .hero-clean-bottom {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 19px max(7.5vw, 35px);
+  border-top: 1px solid rgba(255,255,255,.18);
+  background: rgba(5, 28, 50, .48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.lintas-home-content .hero-clean-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.lintas-home-content .hero-clean-bottom-intro {
+  display: grid;
+  gap: 5px;
+}
+
+.lintas-home-content .hero-clean-bottom-label {
+  color: #71cce4;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.lintas-home-content .hero-clean-bottom-intro strong {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lintas-home-content .hero-clean-services {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4vw, 55px);
+}
+
+.lintas-home-content .hero-clean-service {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(240, 248, 253, .88);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.lintas-home-content .hero-clean-service i {
+  color: #69d2ec;
+  font-size: 17px;
+}
+
+.lintas-home-content .hero-clean-scroll {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: rgba(220, 237, 248, .72);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.lintas-home-content .hero-clean-scroll i {
+  color: #ffc747;
+  font-size: 14px;
+  transition: transform .25s ease;
+}
+
+.lintas-home-content .hero-clean-scroll:hover i {
+  transform: translateY(4px);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .lintas-home-content .hero-clean {
+    min-height: 720px;
+    height: auto;
+    padding: 130px 35px 160px;
+  }
+
+  .lintas-home-content .hero-clean-copy h1 {
+    font-size: clamp(43px, 7vw, 62px);
+  }
+
+  .lintas-home-content .hero-clean-bottom-inner {
+    flex-wrap: wrap;
+  }
+
+  .lintas-home-content .hero-clean-bottom-intro {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .lintas-home-content .hero-clean {
+    min-height: 720px;
+    padding: 110px 22px 175px;
+  }
+
+  .lintas-home-content .hero-clean .hero-background {
+    object-position: 57% center;
+  }
+
+  .lintas-home-content .hero-clean-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(4, 25, 47, .86),
+        rgba(4, 25, 47, .58)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(4, 25, 47, .88),
+        transparent 75%
+      );
+  }
+
+  .lintas-home-content .hero-clean-eyebrow {
+    margin-bottom: 24px;
+    font-size: 8px;
+    letter-spacing: 1.6px;
+  }
+
+  .lintas-home-content .hero-clean-overline {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .lintas-home-content .hero-clean-copy h1 {
+    font-size: clamp(37px, 9.5vw, 48px);
+    letter-spacing: -1.7px;
+  }
+
+  .lintas-home-content .hero-clean-description {
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .lintas-home-content .hero-clean-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 21px;
+    margin-top: 28px;
+  }
+
+  .lintas-home-content .hero-clean-agency {
+    margin-top: 34px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .lintas-home-content .hero-clean-bottom {
+    padding: 17px 22px;
+  }
+
+  .lintas-home-content .hero-clean-bottom-inner {
+    align-items: flex-start;
+    gap: 17px;
+  }
+
+  .lintas-home-content .hero-clean-services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 17px;
+  }
+
+  .lintas-home-content .hero-clean-service {
+    font-size: 9px;
+  }
+
+  .lintas-home-content .hero-clean-service i {
+    font-size: 15px;
+  }
+
+  .lintas-home-content .hero-clean-scroll {
+    font-size: 7px;
+  }
+}
+
+/* =========================================================
+   FOOTER — TYPOGRAPHY EMPHASIS
+   ========================================================= */
+
+.lintas-home-content .footer-top {
+  padding-top: 62px;
+  padding-bottom: 55px;
+}
+
+.lintas-home-content .footer-container {
+  align-items: center;
+}
+
+.lintas-home-content .footer-logo {
+  height: 68px;
+  max-width: 88px;
+}
+
+.lintas-home-content .footer-logo-jogja {
+  max-width: 66px;
+}
+
+.lintas-home-content .footer-kicker {
+  margin-bottom: 11px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.lintas-home-content .footer-agency strong {
+  max-width: 460px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.lintas-home-content .footer-agency p {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.lintas-home-content .footer-right h3 {
+  font-size: 21px;
+}
+
+.lintas-home-content .social-icon {
+  width: 43px;
+  height: 43px;
+  font-size: 17px;
+}
+
+.lintas-home-content .footer-bottom {
+  min-height: 62px;
+  font-size: 11px;
+}
+
+.lintas-home-content .footer-bottom-tag {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 800px) {
+  .lintas-home-content .footer-container {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 540px) {
+  .lintas-home-content .footer-top {
+    padding-top: 42px;
+    padding-bottom: 38px;
+  }
+
+  .lintas-home-content .footer-logo {
+    height: 48px;
+    max-width: 58px;
+  }
+
+  .lintas-home-content .footer-logo-jogja {
+    max-width: 47px;
+  }
+
+  .lintas-home-content .footer-kicker {
+    font-size: 9px;
+  }
+
+  .lintas-home-content .footer-agency strong {
+    font-size: 11px;
+  }
+
+  .lintas-home-content .footer-agency p {
+    font-size: 11px;
+  }
+
+  .lintas-home-content .footer-right h3 {
+    font-size: 18px;
+  }
+
+  .lintas-home-content .footer-bottom {
+    font-size: 9px;
+  }
+
+  .lintas-home-content .footer-bottom-tag {
+    font-size: 9px;
+  }
+}
