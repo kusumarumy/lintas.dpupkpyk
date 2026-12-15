@@ -225,7 +225,7 @@ export default function StatistikaPage() {
 
     <small className="st-updated">
       <span className="st-updated-icon">◷</span>
-      {updated ? Diperbarui ${updated} : "Menunggu pembaruan data"}
+      {updated ? `Diperbarui ${updated}` : "Menunggu pembaruan data"}
     </small>
   </div>
 </header>
