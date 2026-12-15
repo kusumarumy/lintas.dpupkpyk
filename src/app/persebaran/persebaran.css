@@ -121,8 +121,8 @@
   position: absolute;
   z-index: 35;
   top: 50%;
-  right: 16px;
-  left: auto;
+  left: 16px;
+  right: auto;
   bottom: auto;
   transform: translateY(-50%);
 
@@ -1067,36 +1067,33 @@
 @media (max-width: 700px) {
   .lintas-rail {
     top: 50%;
-    right: 8px;
-    left: auto;
+    left: 8px;
+    right: auto;
     bottom: auto;
     transform: translateY(-50%);
 
     width: 54px;
     padding: 8px 5px;
-    gap: 4px;
-    border-radius: 14px;
-  }
-
-  .lintas-rail button {
-    width: 42px;
-    height: 42px;
-    min-height: 42px;
-  }
-
-  .lintas-rail button svg {
-    width: 19px;
-    height: 19px;
   }
 
   .lintas-feature-panel {
     top: var(--lintas-header-clearance);
-    right: 70px;
-    left: auto;
+    left: 70px;
+    right: auto;
     bottom: var(--lintas-panel-bottom);
 
     width: min(350px, calc(100vw - 80px));
-    border-radius: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .lintas-rail {
+    left: 6px;
+  }
+
+  .lintas-feature-panel {
+    left: 64px;
+    width: calc(100vw - 78px);
   }
 }
 
