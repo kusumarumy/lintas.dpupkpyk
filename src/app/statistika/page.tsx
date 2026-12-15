@@ -212,10 +212,153 @@ export default function StatistikaPage() {
     { id: "inventory", label: "Inventarisasi", number: "04" },
   ];
 
-  return (
-    <div className="statistika-page">
-      <Header />
-      <main className="statistika-main">
+return (
+  <div className="statistika-page">
+    <Header />
+
+    {/* DIGITAL TWIN BRIDGE BACKGROUND */}
+    <div className="st-digital-twin-bg" aria-hidden="true">
+      <svg
+        className="st-twin-svg"
+        viewBox="0 0 1600 850"
+        preserveAspectRatio="xMidYMid slice"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="twin-bridge-line" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#31c6ed" />
+            <stop offset="50%" stopColor="#1687c7" />
+            <stop offset="100%" stopColor="#73dff5" />
+          </linearGradient>
+
+          <linearGradient id="twin-grid-line" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#269dce" stopOpacity=".38" />
+            <stop offset="100%" stopColor="#269dce" stopOpacity=".02" />
+          </linearGradient>
+
+          <radialGradient id="twin-glow">
+            <stop offset="0%" stopColor="#25c9f3" stopOpacity=".55" />
+            <stop offset="100%" stopColor="#25c9f3" stopOpacity="0" />
+          </radialGradient>
+
+          <filter id="twin-blur">
+            <feGaussianBlur stdDeviation="5" />
+          </filter>
+        </defs>
+
+        {/* Atmospheric glow */}
+        <ellipse
+          cx="1120"
+          cy="330"
+          rx="450"
+          ry="270"
+          fill="url(#twin-glow)"
+          opacity=".22"
+        />
+
+        {/* Perspective geospatial grid */}
+        <g className="st-twin-grid" fill="none" stroke="url(#twin-grid-line)">
+          {Array.from({ length: 17 }, (_, i) => (
+            <path
+              key={`grid-v-${i}`}
+              d={`M ${500 + i * 38} 470 L ${250 + i * 75} 850`}
+            />
+          ))}
+
+          {Array.from({ length: 12 }, (_, i) => (
+            <path
+              key={`grid-h-${i}`}
+              d={`M ${250 - i * 18} ${480 + i * 34} L ${1450 + i * 18} ${480 + i * 34}`}
+            />
+          ))}
+        </g>
+
+        {/* Bridge structure glow */}
+        <g
+          className="st-twin-bridge-glow"
+          fill="none"
+          stroke="#27bde9"
+          strokeWidth="8"
+          opacity=".12"
+          filter="url(#twin-blur)"
+        >
+          <path d="M 120 520 L 1480 520" />
+          <path d="M 560 520 L 560 115 M 1050 520 L 1050 115" />
+          <path d="M 560 115 L 120 520 M 560 115 L 800 520 M 1050 115 L 800 520 M 1050 115 L 1480 520" />
+        </g>
+
+        {/* Main bridge deck */}
+        <g
+          className="st-twin-structure"
+          fill="none"
+          stroke="url(#twin-bridge-line)"
+          strokeWidth="2"
+        >
+          <path d="M 90 520 L 1510 520" />
+          <path d="M 90 535 L 1510 535" opacity=".55" />
+
+          {/* Deck support truss */}
+          <path d="M 90 520 L 160 590 L 230 520 L 300 590 L 370 520 L 440 590 L 510 520 L 580 590 L 650 520 L 720 590 L 790 520 L 860 590 L 930 520 L 1000 590 L 1070 520 L 1140 590 L 1210 520 L 1280 590 L 1350 520 L 1420 590 L 1510 520" opacity=".55" />
+
+          <path d="M 90 535 L 160 590 L 230 535 L 300 590 L 370 535 L 440 590 L 510 535 L 580 590 L 650 535 L 720 590 L 790 535 L 860 590 L 930 535 L 1000 590 L 1070 535 L 1140 590 L 1210 535 L 1280 590 L 1350 535 L 1420 590 L 1510 535" opacity=".3" />
+
+          {/* Main pylons */}
+          <path d="M 560 520 L 560 105 L 540 105 L 560 520" />
+          <path d="M 1050 520 L 1050 105 L 1030 105 L 1050 520" />
+
+          {/* Pylon cross beams */}
+          <path d="M 510 180 L 610 180 M 510 250 L 610 250 M 510 320 L 610 320" opacity=".65" />
+          <path d="M 1000 180 L 1100 180 M 1000 250 L 1100 250 M 1000 320 L 1100 320" opacity=".65" />
+
+          {/* Cable-stayed cables */}
+          <path d="M 560 105 L 120 520 M 560 105 L 230 520 M 560 105 L 340 520 M 560 105 L 450 520 M 560 105 L 670 520 M 560 105 L 800 520" />
+          <path d="M 1050 105 L 800 520 M 1050 105 L 930 520 M 1050 105 L 1040 520 M 1050 105 L 1150 520 M 1050 105 L 1270 520 M 1050 105 L 1390 520 M 1050 105 L 1510 520" />
+
+          {/* Structural cross connections */}
+          <path d="M 560 180 L 1050 180 M 560 250 L 1050 250 M 560 320 L 1050 320" opacity=".15" />
+          <path d="M 560 520 L 1050 520" opacity=".8" />
+        </g>
+
+        {/* Moving data streams */}
+        <g className="st-twin-data-streams" fill="none" stroke="#21bfe9" strokeWidth="2">
+          <path className="st-twin-flow st-flow-one" d="M 100 520 L 1500 520" />
+          <path className="st-twin-flow st-flow-two" d="M 560 105 L 120 520" />
+          <path className="st-twin-flow st-flow-three" d="M 1050 105 L 1510 520" />
+        </g>
+
+        {/* Sensor nodes */}
+        <g className="st-twin-sensors">
+          {[
+            [560, 105],
+            [1050, 105],
+            [560, 250],
+            [1050, 250],
+            [340, 520],
+            [800, 520],
+            [1270, 520],
+            [560, 520],
+            [1050, 520],
+          ].map(([cx, cy], i) => (
+            <g key={`sensor-${i}`}>
+              <circle className="st-twin-sensor-halo" cx={cx} cy={cy} r="17" />
+              <circle className="st-twin-sensor-dot" cx={cx} cy={cy} r="4" />
+            </g>
+          ))}
+        </g>
+
+        {/* Small technical markers */}
+        <g className="st-twin-markers" fill="#168dbb" fontSize="11">
+          <text x="580" y="95">SENSOR 01</text>
+          <text x="1070" y="95">SENSOR 02</text>
+          <text x="830" y="505">STRUCTURAL MONITORING</text>
+          <text x="1120" y="575">DIGITAL TWIN / LINTAS</text>
+        </g>
+      </svg>
+
+      <div className="st-twin-overlay" />
+    </div>
+
+    <main className="statistika-main">
         <header className="st-hero">
   <div className="st-hero-side">
     <span className="st-live">
