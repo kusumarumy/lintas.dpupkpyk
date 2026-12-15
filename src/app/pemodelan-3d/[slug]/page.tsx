@@ -2055,7 +2055,7 @@ function BridgeStyles() {
       .kpi-subtitle {
         display: block;
         color: #93a0af;
-        font-size: 10px;
+        font-size: 12px;
         margin-top: 7px;
       }
 
@@ -2144,7 +2144,7 @@ function BridgeStyles() {
         border: 1px solid rgba(255, 255, 255, 0.15);
         border-radius: 7px;
         padding: 10px 13px;
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 1px;
         backdrop-filter: blur(12px);
@@ -2161,7 +2161,7 @@ function BridgeStyles() {
         color: white;
         border-radius: 7px;
         padding: 9px 12px;
-        font-size: 10px;
+        font-size: 12px;
         cursor: pointer;
         backdrop-filter: blur(12px);
       }
@@ -2185,7 +2185,7 @@ function BridgeStyles() {
       }
 
       .layer-panel-title {
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 800;
         margin-bottom: 11px;
         color: #dbe9f4;
@@ -2197,7 +2197,7 @@ function BridgeStyles() {
         gap: 8px;
         margin-top: 9px;
         color: #d0dbe6;
-        font-size: 10px;
+        font-size: 12px;
         cursor: pointer;
       }
 
@@ -2492,7 +2492,7 @@ function BridgeStyles() {
         padding-top: 7px;
         border-radius: 5px 5px 0 0;
         color: #fff;
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 800;
         transition: height 0.3s ease;
       }
@@ -2504,7 +2504,7 @@ function BridgeStyles() {
 
       .history-year {
         color: #718194;
-        font-size: 10px;
+        font-size: 12px;
         margin-top: 8px;
       }
 
@@ -2514,7 +2514,7 @@ function BridgeStyles() {
         color: #75879a;
         background: #f5f8fa;
         border-radius: 7px;
-        font-size: 10px;
+        font-size: 12px;
         line-height: 1.6;
       }
 
@@ -2549,7 +2549,7 @@ function BridgeStyles() {
 
       .component-row strong {
         color: #40546a;
-        font-size: 11px;
+        font-size: 12px;
       }
 
       .component-row div > span {
@@ -2559,7 +2559,7 @@ function BridgeStyles() {
       }
 
       .component-status {
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 750;
         text-align: right;
         white-space: nowrap;
@@ -2592,7 +2592,7 @@ function BridgeStyles() {
 
       .empty-text {
         color: #9aa5b1;
-        font-size: 11px;
+        font-size: 12px;
       }
 
       .photo-grid {
@@ -2675,7 +2675,7 @@ function BridgeStyles() {
         color: #397da6;
         background: #eaf3f8;
         border-radius: 8px;
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 900;
       }
 
@@ -2691,7 +2691,7 @@ function BridgeStyles() {
 
       .document-info strong {
         color: #3c5064;
-        font-size: 11px;
+        font-size: 12px;
         line-height: 1.6;
       }
 
@@ -2753,7 +2753,7 @@ function BridgeStyles() {
 
       .bridge-footer span {
         color: #8a98a7;
-        font-size: 10px;
+        font-size: 12px;
         margin-top: 4px;
       }
 
@@ -2763,7 +2763,7 @@ function BridgeStyles() {
         background: #fff;
         border: 1px solid #dce6ed;
         border-radius: 7px;
-        font-size: 10px;
+        font-size: 12px;
         cursor: pointer;
       }
 
@@ -2815,7 +2815,7 @@ function BridgeStyles() {
         background: #276d98;
         border: 0;
         border-radius: 7px;
-        font-size: 11px;
+        font-size: 12px;
         cursor: pointer;
       }
 
@@ -2896,7 +2896,7 @@ function BridgeStyles() {
         }
 
         .history-axis {
-          font-size: 8px;
+          font-size: 12px;
         }
 
         .history-bars {
@@ -2981,7 +2981,7 @@ function BridgeStyles() {
 
 .control-eyebrow {
   color: #a6a99b;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.4px;
 }
@@ -3043,7 +3043,7 @@ function BridgeStyles() {
 
 .control-time span {
   color: #a5a59c;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .time-slider input {
@@ -3094,7 +3094,7 @@ function BridgeStyles() {
   background: transparent;
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 8px;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -3121,7 +3121,7 @@ function BridgeStyles() {
 
 .environment-toggle strong {
   color: #ecece5;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -3269,7 +3269,7 @@ function BridgeStyles() {
   background: #087ce9;
   border: 1px solid #087ce9;
   border-radius: 6px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
@@ -3307,7 +3307,7 @@ function BridgeStyles() {
 
 .cesium-secondary-label {
   color: #c5d5e2;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .cesium-inline-options {
@@ -3322,7 +3322,7 @@ function BridgeStyles() {
   align-items: center;
   gap: 5px;
   color: #dce8f1;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .cesium-inline-options input {
@@ -3352,7 +3352,7 @@ function BridgeStyles() {
   background: rgba(36, 156, 111, 0.15);
   border: 1px solid rgba(36, 156, 111, 0.3);
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 750;
 }
 
@@ -3435,7 +3435,7 @@ function BridgeStyles() {
   align-items: center;
   padding: 0 12px;
   color: white;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .cesium-streetview-header button {
