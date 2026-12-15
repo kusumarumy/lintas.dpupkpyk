@@ -208,6 +208,11 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
 
   const [bloom, setBloom] = useState(false);
   const [streetViewOpen, setStreetViewOpen] = useState(false);
+  const [terrainVisible, setTerrainVisible] = useState(true);
+  const [fogEnabled, setFogEnabled] = useState(true);
+  const [atmosphereEnabled, setAtmosphereEnabled] = useState(true);
+  const [shadowsEnabled, setShadowsEnabled] = useState(false);
+  const [terrainExaggeration, setTerrainExaggeration] = useState(1);
 
   const [measurementMode, setMeasurementMode] = useState<
     "none" | "distance" | "area" | "height"
@@ -605,6 +610,21 @@ function CesiumBridgeViewer({ bridge }: { bridge: BridgeData }) {
   }, [bloom, loading]);
 
   // =====================================================
+  // ENVIRONMENT & TERRAIN CONTROLS
+  // =====================================================
+
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer || viewer.isDestroyed()) return;
+    const scene = viewer.scene;
+    scene.globe.show = terrainVisible;
+    scene.fog.enabled = fogEnabled;
+    if (scene.skyAtmosphere) scene.skyAtmosphere.show = atmosphereEnabled;
+    if (scene.shadowMap) scene.shadowMap.enabled = shadowsEnabled;
+    scene.verticalExaggeration = terrainExaggeration;
+  }, [terrainVisible, fogEnabled, atmosphereEnabled, shadowsEnabled, terrainExaggeration, loading]);
+
+  // =====================================================
   // NAVIGATION
   // =====================================================
 
@@ -678,6 +698,19 @@ const setCameraView = useCallback(
   [bridge],
 );
 
+  const zoomCamera = useCallback((direction: "in" | "out") => {
+    const viewer = viewerRef.current;
+    if (!viewer || viewer.isDestroyed()) return;
+    const height = CesiumRuntimeHeight(viewer);
+    const distance = Math.max(height * 0.22, 8);
+    if (direction === "in") viewer.camera.zoomIn(distance);
+    else viewer.camera.zoomOut(distance);
+  }, []);
+
+  function CesiumRuntimeHeight(viewer: Cesium.Viewer) {
+    return Math.max(viewer.camera.positionCartographic.height || 0, 40);
+  }
+
   // =====================================================
   // MEASUREMENT
   // =====================================================
@@ -695,6 +728,27 @@ const setCameraView = useCallback(
     measurementPointsRef.current = [];
     setMeasurementResult("");
   }, []);
+
+  const resetSceneSettings = useCallback(() => {
+    setLayers({ area: true, river: true });
+    setLighting("day");
+    applyLighting("day");
+    setTransparency(100);
+    setClipping(false);
+    setClipAxis("x");
+    setClipPosition(0);
+    setBloom(false);
+    setTerrainVisible(true);
+    setFogEnabled(true);
+    setAtmosphereEnabled(true);
+    setShadowsEnabled(false);
+    setTerrainExaggeration(1);
+    setMeasurementMode("none");
+    clearMeasurements();
+    setStreetViewOpen(false);
+    resetCamera();
+  }, [applyLighting, clearMeasurements, resetCamera]);
+
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -785,7 +839,7 @@ const setCameraView = useCallback(
           points[1],
         );
 
-        viewer.entities.add({
+        const distanceLine = viewer.entities.add({
           polyline: {
             positions: points.slice(0, 2),
             width: 4,
@@ -793,6 +847,7 @@ const setCameraView = useCallback(
             clampToGround: false,
           },
         });
+        measurementEntitiesRef.current.push(distanceLine);
 
         const midpoint = CesiumRuntime.Cartesian3.midpoint(
           points[0],
@@ -811,13 +866,14 @@ const setCameraView = useCallback(
 
         const height = Math.abs(second.height - first.height);
 
-        viewer.entities.add({
+        const heightLine = viewer.entities.add({
           polyline: {
             positions: points.slice(0, 2),
             width: 4,
             material: CesiumRuntime.Color.CYAN,
           },
         });
+        measurementEntitiesRef.current.push(heightLine);
 
         const midpoint = CesiumRuntime.Cartesian3.midpoint(
           points[0],
@@ -860,16 +916,6 @@ const setCameraView = useCallback(
         }
 
         area = Math.abs(area) / 2;
-const line = viewer.entities.add({
-  polyline: {
-    positions: points.slice(0, 2),
-    width: 4,
-    material: CesiumRuntime.Color.YELLOW,
-    clampToGround: false,
-  },
-});
-
-measurementEntitiesRef.current.push(line);
         const polygon = viewer.entities.add({
           polygon: {
             hierarchy: new CesiumRuntime.PolygonHierarchy(points),
@@ -1099,6 +1145,11 @@ measurementEntitiesRef.current.push(line);
             Geser untuk mengubah posisi bidang potong
           </span>
         </div>
+        <div className="cesium-control-group">
+          <h4>🧰 Preset Tampilan</h4>
+          <p className="cesium-hint">Pulihkan konfigurasi visual, layer, dan kamera ke pengaturan awal.</p>
+          <button className="cesium-full-button cesium-reset-button" onClick={resetSceneSettings} type="button">↺ Pulihkan Pengaturan Awal</button>
+        </div>
           </>
         )}
 
@@ -1211,8 +1262,12 @@ measurementEntitiesRef.current.push(line);
             </button>
 
             <button onClick={() => setCameraView("north")} type="button">
-              🧭 North
+              🧭 North / Orientasi Utara
             </button>
+            <div className="cesium-zoom-controls">
+              <button onClick={() => zoomCamera("in")} type="button" aria-label="Perbesar tampilan">＋ Perbesar</button>
+              <button onClick={() => zoomCamera("out")} type="button" aria-label="Perkecil tampilan">－ Perkecil</button>
+            </div>
           </div>
         </div>
           </>
@@ -1240,6 +1295,28 @@ measurementEntitiesRef.current.push(line);
 
         {activePanel === "environment" && (
           <>
+          <div className="cesium-control-group">
+            <h4>🌐 Terrain & Atmosfer</h4>
+            <div className="cesium-control-title">
+              <span className="cesium-secondary-label">Tampilkan permukaan bumi</span>
+              <label className="cesium-switch"><input type="checkbox" checked={terrainVisible} onChange={(e) => setTerrainVisible(e.target.checked)} /><span /></label>
+            </div>
+            <div className="cesium-control-title">
+              <span className="cesium-secondary-label">Efek kabut jarak</span>
+              <label className="cesium-switch"><input type="checkbox" checked={fogEnabled} onChange={(e) => setFogEnabled(e.target.checked)} /><span /></label>
+            </div>
+            <div className="cesium-control-title">
+              <span className="cesium-secondary-label">Atmosfer langit</span>
+              <label className="cesium-switch"><input type="checkbox" checked={atmosphereEnabled} onChange={(e) => setAtmosphereEnabled(e.target.checked)} /><span /></label>
+            </div>
+            <div className="cesium-control-title">
+              <span className="cesium-secondary-label">Bayangan matahari</span>
+              <label className="cesium-switch"><input type="checkbox" checked={shadowsEnabled} onChange={(e) => setShadowsEnabled(e.target.checked)} /><span /></label>
+            </div>
+            <label className="cesium-range-label">Eksagerasi relief: {terrainExaggeration.toFixed(1)}×</label>
+            <input className="cesium-range" type="range" min="1" max="3" step="0.1" value={terrainExaggeration} onChange={(e) => setTerrainExaggeration(Number(e.target.value))} />
+            <span className="cesium-hint">Memperbesar visual perbedaan elevasi terrain. Nilai 1× adalah kondisi normal.</span>
+          </div>
 {/* STREET VIEW */}
         <div className="cesium-control-group">
           <h4>🚶 Street View</h4>
@@ -1302,6 +1379,11 @@ measurementEntitiesRef.current.push(line);
               />
               <span />
             </label>
+          </div>
+          <div className="cesium-layer-status">
+            <span><i className={bridge.model.mainAssetId ? "available" : "unavailable"} />Model utama {bridge.model.mainAssetId ? "tersedia" : "belum tersedia"}</span>
+            <span><i className={bridge.model.riverAssetId ? "available" : "unavailable"} />Model sungai {bridge.model.riverAssetId ? "tersedia" : "belum tersedia"}</span>
+            <span><i className={bridge.model.areaAssetId ? "available" : "unavailable"} />Model area {bridge.model.areaAssetId ? "tersedia" : "belum tersedia"}</span>
           </div>
         </div>
           </>
@@ -2922,7 +3004,27 @@ function BridgeStyles() {
         }
       }
 
-      @media (max-width: 700px) {
+       .cesium-zoom-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 7px;
+}
+.cesium-range-label { display: block; margin-top: 13px; color: #cbd9e4; font-size: 11px; font-weight: 700; }
+.cesium-reset-button { margin-top: 3px; background: rgba(226, 176, 53, .14); border-color: rgba(226, 176, 53, .45); color: #ffdc83; }
+.cesium-reset-button:hover { background: rgba(226, 176, 53, .24); border-color: #e5b94f; }
+.cesium-layer-status { display: grid; gap: 8px; margin-top: 12px; padding: 10px; border: 1px solid rgba(164, 194, 214, .13); border-radius: 9px; background: rgba(255,255,255,.035); }
+.cesium-layer-status span { display: flex; align-items: center; gap: 8px; color: #a9bdcc; font-size: 10px; }
+.cesium-layer-status i { width: 7px; height: 7px; border-radius: 50%; background: #e0a34a; box-shadow: 0 0 8px currentColor; }
+.cesium-layer-status i.available { background: #36c99a; }
+.cesium-layer-status i.unavailable { background: #d16c70; }
+.cesium-control-panel { width: 350px; max-height: min(84vh, 820px); }
+.cesium-control-group h4 { letter-spacing: .2px; }
+.cesium-control-buttons button, .cesium-button-grid button, .cesium-full-button { min-height: 36px; border-radius: 8px; }
+.cesium-control-panel::-webkit-scrollbar { width: 5px; }
+.cesium-control-panel::-webkit-scrollbar-thumb { background: rgba(130, 166, 190, .45); border-radius: 8px; }
+
+@media (max-width: 700px) {
         .bridge-container {
           width: calc(100% - 28px);
         }
