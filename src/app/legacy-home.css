@@ -170,8 +170,7 @@
 /* ---------- Footer ---------- */
 .lintas-home-content .footer{color:#dfeaf3;background:var(--deep);border-top:4px solid var(--gold)}
 .lintas-home-content .footer-main{padding:0 var(--pad)}
-.lintas-home-content .footer-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:36px 56px;
-  max-width:1240px;margin:0 auto;padding:60px 0}
+.lintas-home-content .footer-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:36px 56px;margin:0 auto;padding:60px 0}
 .lintas-home-content .footer-id{display:flex;align-items:center;gap:26px;flex:1 1 460px;min-width:0}
 .lintas-home-content .footer-logos{display:flex;align-items:center;gap:16px;flex-shrink:0;padding-right:26px;border-right:1px solid rgba(180,211,232,.25)}
 .lintas-home-content .footer-logos img{width:auto;height:72px;max-width:84px;object-fit:contain}
