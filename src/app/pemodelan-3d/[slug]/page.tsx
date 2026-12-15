@@ -1381,9 +1381,6 @@ export default function BridgeDetailPage() {
               Data jembatan dengan alamat tersebut belum tersedia dalam
               direktori LINTAS.
             </p>
-            <button type="button" onClick={() => router.push("/pemodelan-3d")}>
-              Kembali ke Direktori Jembatan
-            </button>
           </div>
         </main>
         <BridgeStyles />
@@ -1397,13 +1394,6 @@ export default function BridgeDetailPage() {
 
       <main className="bridge-detail-page">
         <div className="bridge-container">
-          <div className="breadcrumb">
-            <button type="button" onClick={() => router.push("/pemodelan-3d")}>
-              Direktori Jembatan
-            </button>
-            <span>/</span>
-            <span>{bridge.name}</span>
-          </div>
 
           <section className="bridge-heading">
             <div>
@@ -1448,7 +1438,6 @@ export default function BridgeDetailPage() {
             <div className="kpi-card">
               <span className="kpi-label">TAHUN DIBANGUN</span>
               <strong>{bridge.identity.yearBuilt ?? "—"}</strong>
-              <span className="kpi-subtitle">Tahun pembangunan</span>
             </div>
 
             <div className="kpi-card">
@@ -1458,7 +1447,6 @@ export default function BridgeDetailPage() {
                   ? `${bridge.dimensions.length} m`
                   : "—"}
               </strong>
-              <span className="kpi-subtitle">Panjang total</span>
             </div>
 
             <div className="kpi-card">
@@ -1468,13 +1456,11 @@ export default function BridgeDetailPage() {
                   ? `${bridge.dimensions.width} m`
                   : "—"}
               </strong>
-              <span className="kpi-subtitle">Lebar total</span>
             </div>
 
             <div className="kpi-card">
               <span className="kpi-label">JUMLAH BENTANG</span>
               <strong>{bridge.dimensions.spans ?? "—"}</strong>
-              <span className="kpi-subtitle">Bentang jembatan</span>
             </div>
 
             <div className="kpi-card">
@@ -1492,7 +1478,6 @@ export default function BridgeDetailPage() {
             <div className="section-heading">
               <div>
                 <span className="section-eyebrow">SPATIAL VISUALIZATION</span>
-                <h2>Model 3D Jembatan</h2>
               </div>
 
               <span className="section-tag">CESIUM 3D</span>
@@ -1506,7 +1491,6 @@ export default function BridgeDetailPage() {
               <div className="panel-heading">
                 <div>
                   <span className="section-eyebrow">BRIDGE PROFILE</span>
-                  <h2>Informasi Umum</h2>
                 </div>
                 <span className="panel-icon">⌖</span>
               </div>
@@ -1575,7 +1559,6 @@ export default function BridgeDetailPage() {
               <div className="panel-heading">
                 <div>
                   <span className="section-eyebrow">STRUCTURAL CONDITION</span>
-                  <h2>Kondisi Jembatan</h2>
                 </div>
                 <span className="panel-icon">◈</span>
               </div>
@@ -1622,7 +1605,6 @@ export default function BridgeDetailPage() {
             <div className="section-heading">
               <div>
                 <span className="section-eyebrow">HISTORICAL MONITORING</span>
-                <h2>Riwayat Kondisi Jembatan</h2>
               </div>
             </div>
 
@@ -1663,7 +1645,6 @@ export default function BridgeDetailPage() {
             <div className="section-heading">
               <div>
                 <span className="section-eyebrow">RIVER ENVIRONMENT</span>
-                <h2>Kondisi Lingkungan Sungai</h2>
               </div>
               <span className="section-tag">RIVER ASSESSMENT</span>
             </div>
@@ -1683,7 +1664,6 @@ export default function BridgeDetailPage() {
             <div className="section-heading">
               <div>
                 <span className="section-eyebrow">STRUCTURAL COMPONENTS</span>
-                <h2>Evaluasi Komponen Jembatan</h2>
               </div>
             </div>
 
@@ -1705,7 +1685,6 @@ export default function BridgeDetailPage() {
               <div className="panel-heading">
                 <div>
                   <span className="section-eyebrow">DAMAGE ASSESSMENT</span>
-                  <h2>Identifikasi Kerusakan</h2>
                 </div>
                 <span className="panel-icon">⚠</span>
               </div>
@@ -1727,7 +1706,6 @@ export default function BridgeDetailPage() {
               <div className="panel-heading">
                 <div>
                   <span className="section-eyebrow">MAINTENANCE PLAN</span>
-                  <h2>Rekomendasi Penanganan</h2>
                 </div>
                 <span className="panel-icon">✓</span>
               </div>
@@ -1752,7 +1730,6 @@ export default function BridgeDetailPage() {
             <div className="section-heading">
               <div>
                 <span className="section-eyebrow">FIELD DOCUMENTATION</span>
-                <h2>Dokumentasi Foto</h2>
               </div>
 
               <span className="section-tag">{bridge.photos.length} FOTO</span>
@@ -1787,7 +1764,6 @@ export default function BridgeDetailPage() {
             <div className="section-heading">
               <div>
                 <span className="section-eyebrow">TECHNICAL ARCHIVE</span>
-                <h2>Dokumen Teknis</h2>
               </div>
             </div>
 
@@ -1826,7 +1802,6 @@ export default function BridgeDetailPage() {
               <div className="section-heading">
                 <div>
                   <span className="section-eyebrow">GROUND-LEVEL VIEW</span>
-                  <h2>Street View</h2>
                 </div>
 
                 <span className="section-tag">GOOGLE STREET VIEW</span>
@@ -2008,17 +1983,11 @@ function BridgeStyles() {
 
       .eyebrow,
       .section-eyebrow {
-        color: #74869a;
-        font-size: 10px;
+        color: #ffca00;
+        font-size: 17px;
         font-weight: 800;
         letter-spacing: 1.6px;
       }
-
-.eyebrow,
-.section-eyebrow {
-  color: #64c9f5;
-}
-
 
 
 .bridge-heading p {
@@ -2080,7 +2049,7 @@ function BridgeStyles() {
       .kpi-label {
         display: block;
         color: #8a98a9;
-        font-size: 9px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 1px;
         margin-bottom: 12px;
@@ -2137,7 +2106,7 @@ function BridgeStyles() {
         border: 1px solid #d7e7f2;
         padding: 7px 11px;
         border-radius: 6px;
-        font-size: 9px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.8px;
         white-space: nowrap;
@@ -2256,7 +2225,7 @@ function BridgeStyles() {
         background: rgba(14, 28, 43, 0.8);
         border-radius: 5px;
         padding: 7px 10px;
-        font-size: 9px;
+        font-size: 12px;
         font-family: monospace;
       }
 
@@ -2402,7 +2371,7 @@ function BridgeStyles() {
       .condition-score span {
         margin-top: 5px;
         color: #8b99a8;
-        font-size: 9px;
+        font-size: 12px;
       }
 
       .condition-panel h3 {
@@ -2454,8 +2423,8 @@ function BridgeStyles() {
 
       .history-header > div:first-child span {
         margin-top: 5px;
-        color: #97a3b0;
-        font-size: 10px;
+        color: #000000;
+        font-size: 12px;
       }
 
       .history-legend {
@@ -2469,7 +2438,7 @@ function BridgeStyles() {
         align-items: center;
         gap: 5px;
         color: #7e8b99;
-        font-size: 9px;
+        font-size: 12px;
       }
 
       .history-legend i {
@@ -2492,7 +2461,7 @@ function BridgeStyles() {
         justify-content: space-between;
         padding: 4px 0 27px;
         color: #8b98a6;
-        font-size: 9px;
+        font-size: 12px;
       }
 
       .history-bars {
@@ -2595,7 +2564,7 @@ function BridgeStyles() {
       .component-row div > span {
         margin-top: 4px;
         color: #9aa5b1;
-        font-size: 9px;
+        font-size: 12px;
       }
 
       .component-status {
@@ -2737,7 +2706,7 @@ function BridgeStyles() {
 
       .document-info span {
         color: #9aa6b2;
-        font-size: 9px;
+        font-size: 12px;
         margin-top: 5px;
       }
 
@@ -3098,7 +3067,7 @@ function BridgeStyles() {
   justify-content: space-between;
   margin-top: 7px;
   color: #999b91;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .time-presets {
@@ -3114,7 +3083,7 @@ function BridgeStyles() {
   background: rgba(255,255,255,0.035);
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 8px;
-  font-size: 9px;
+  font-size: 12px;
   cursor: pointer;
   transition: 0.2s ease;
 }
@@ -3167,7 +3136,7 @@ function BridgeStyles() {
 
 .environment-toggle small {
   color: #999b91;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .environment-toggle input {
@@ -3276,7 +3245,7 @@ function BridgeStyles() {
 
 .cesium-panel-header span {
   color: #8da9bf;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1.2px;
   font-weight: 800;
 }
@@ -3381,7 +3350,7 @@ function BridgeStyles() {
   display: block;
   margin-top: 8px;
   color: #9fb1c1;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
