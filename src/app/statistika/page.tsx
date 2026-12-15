@@ -216,44 +216,17 @@ export default function StatistikaPage() {
     <div className="statistika-page">
       <Header />
       <main className="statistika-main">
-<header className="st-hero">
-  <div className="st-hero-overlay">
-    <div className="st-hero-content">
-      <div className="st-hero-copy">
-        <span className="st-hero-eyebrow">
-          LINTAS / INFRASTRUCTURE INTELLIGENCE
-        </span>
+        <header className="st-hero">
+  <div className="st-hero-side">
+    <span className="st-live">
+      <i />
+      {loading ? "Memuat Data" : ${filtered.length} Jembatan Terintegrasi}
+    </span>
 
-        <h1>
-          Analisis Data
-          <span> Jembatan Kota Yogyakarta</span>
-        </h1>
-
-        <p>
-          Pantau kondisi, sebaran, karakteristik, dan inventarisasi
-          infrastruktur jembatan secara terintegrasi.
-        </p>
-
-        <div className="st-hero-meta">
-          <span>
-            <i />
-            {loading ? "Memuat data" : `${filtered.length} Jembatan Terintegrasi`}
-          </span>
-
-          <small>
-            {updated
-              ? `Pembaruan ${updated}`
-              : "Menunggu pembaruan data"}
-          </small>
-        </div>
-      </div>
-
-      <div className="st-hero-visual-info">
-        <span>INFRASTRUCTURE MONITORING</span>
-        <strong>JOGJAKARTA</strong>
-        <small>GEOSPATIAL DATA · 2D & 3D VISUALIZATION</small>
-      </div>
-    </div>
+    <small className="st-updated">
+      <span className="st-updated-icon">◷</span>
+      {updated ? Diperbarui ${updated} : "Menunggu pembaruan data"}
+    </small>
   </div>
 </header>
 
