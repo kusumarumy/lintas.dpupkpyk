@@ -636,22 +636,20 @@ const setCameraView = useCallback(
 
     const main = mainTilesetRef.current;
 
+    const pitch =
+      view === "top"
+        ? -CesiumRuntime.Math.PI_OVER_TWO
+        : CesiumRuntime.Math.toRadians(-35);
+
     if (main && !main.isDestroyed()) {
-      const pitch =
-        view === "top"
-          ? -CesiumRuntime.Math.PI_OVER_TWO
-          : CesiumRuntime.Math.toRadians(-35);
-
-      const radius = main.boundingSphere.radius;
-
-viewer.camera.flyToBoundingSphere(main.boundingSphere, {
-  duration: 1.3,
-  offset: new CesiumRuntime.HeadingPitchRange(
-    0,
-    CesiumRuntime.Math.toRadians(-35),
-    radius * 2.5
-  ),
-});
+      viewer.camera.flyToBoundingSphere(main.boundingSphere, {
+        duration: 1.3,
+        offset: new CesiumRuntime.HeadingPitchRange(
+          0,
+          pitch,
+          Math.max(main.boundingSphere.radius * 2.5, 100),
+        ),
+      });
     } else {
       viewer.camera.flyTo({
         destination: CesiumRuntime.Cartesian3.fromDegrees(
@@ -661,7 +659,7 @@ viewer.camera.flyToBoundingSphere(main.boundingSphere, {
         ),
         orientation: {
           heading: 0,
-          pitch: CesiumRuntime.Math.toRadians(-45),
+          pitch,
           roll: 0,
         },
         duration: 1.3,
@@ -1865,8 +1863,10 @@ function BridgeStyles() {
 .bridge-detail-page {
   position: relative;
   isolation: isolate;
-  min-height: calc(100vh - 70px);
+  min-height: 100vh;
   overflow: hidden;
+
+  padding: 104px 0 55px;
 
   background:
     radial-gradient(
@@ -1887,10 +1887,16 @@ function BridgeStyles() {
     );
 
   color: #172638;
-  padding: 34px 0 55px;
   font-family: inherit;
 }
+.bridge-heading h1,
+.section-heading h2 {
+  color: #f0f7ff;
+}
 
+.panel-heading h2 {
+  color: #1d3044;
+}
 /* DIGITAL TWIN GRID */
 .bridge-detail-page::before {
   content: "";
@@ -2013,9 +2019,7 @@ function BridgeStyles() {
   color: #64c9f5;
 }
 
-.bridge-heading h1 {
-  color: #f0f8ff;
-}
+
 
 .bridge-heading p {
   color: #a9c3d8;
@@ -2875,7 +2879,7 @@ function BridgeStyles() {
         }
 
         .bridge-detail-page {
-          padding-top: 23px;
+          padding-top: 88px;
         }
 
         .bridge-heading {
