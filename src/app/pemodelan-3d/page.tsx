@@ -444,7 +444,7 @@ function DirectoryStyles() {
         align-items: center;
         gap: 9px;
         color: #a8c2d4;
-        font-size: 9px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 1.6px;
       }
@@ -501,7 +501,7 @@ function DirectoryStyles() {
         color: #15334a;
         background: #80d0e5;
         border-radius: 6px;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 800;
         text-decoration: none;
         transition: background 0.2s ease;
@@ -540,13 +540,13 @@ function DirectoryStyles() {
 
       .hero-data-label strong {
         color: #e3edf4;
-        font-size: 10px;
+        font-size: 12px;
       }
 
       .hero-data-label small {
         margin-top: 4px;
         color: #91a9bb;
-        font-size: 9px;
+        font-size: 12px;
       }
 
       .hero-visual {
@@ -638,7 +638,7 @@ function DirectoryStyles() {
       .hero-visual-center small {
         margin-top: 5px;
         color: #8fb5c9;
-        font-size: 7px;
+        font-size: 12px;
         letter-spacing: 1.5px;
       }
 
@@ -652,7 +652,7 @@ function DirectoryStyles() {
         background: rgba(10, 29, 45, 0.82);
         border: 1px solid rgba(154, 201, 222, 0.2);
         border-radius: 6px;
-        font-size: 8px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.7px;
       }
@@ -684,7 +684,7 @@ function DirectoryStyles() {
         right: 17px;
         bottom: 15px;
         color: #7294aa;
-        font-size: 7px;
+        font-size: 12px;
         letter-spacing: 1px;
       }
 
@@ -695,7 +695,7 @@ function DirectoryStyles() {
         padding: 14px 0;
         border-top: 1px solid rgba(255, 255, 255, 0.13);
         color: #85a4b8;
-        font-size: 8px;
+        font-size: 12px;
         font-weight: 750;
         letter-spacing: 1.2px;
       }
@@ -715,7 +715,7 @@ function DirectoryStyles() {
 
       .section-eyebrow {
         color: #8192a3;
-        font-size: 9px;
+        font-size: 12px;
         font-weight: 850;
         letter-spacing: 1.5px;
       }
@@ -734,7 +734,7 @@ function DirectoryStyles() {
         color: #7890a5;
         background: #e9eff4;
         border-radius: 5px;
-        font-size: 8px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.8px;
       }
@@ -803,7 +803,7 @@ function DirectoryStyles() {
 
       .stat-content span {
         color: #8291a1;
-        font-size: 9px;
+        font-size: 12px;
         font-weight: 700;
       }
 
@@ -818,7 +818,7 @@ function DirectoryStyles() {
       .stat-content small {
         margin-top: 5px;
         color: #a0aab5;
-        font-size: 8px;
+        font-size: 12px;
       }
 
       .directory-section {
@@ -833,7 +833,7 @@ function DirectoryStyles() {
       .directory-heading p {
         margin: 7px 0 0;
         color: #8291a0;
-        font-size: 11px;
+        font-size: 12px;
         line-height: 1.7;
       }
 
@@ -842,7 +842,7 @@ function DirectoryStyles() {
         align-items: baseline;
         gap: 6px;
         color: #8a98a6;
-        font-size: 10px;
+        font-size: 12px;
       }
 
       .directory-total strong {
@@ -888,7 +888,7 @@ function DirectoryStyles() {
         border: 0;
         outline: none;
         font-family: inherit;
-        font-size: 10px;
+        font-size: 14px;
       }
 
       .search-box input::placeholder {
@@ -911,7 +911,7 @@ function DirectoryStyles() {
         display: block;
         margin-bottom: 5px;
         color: #8190a0;
-        font-size: 9px;
+        font-size: 12px;
         font-weight: 750;
       }
 
@@ -925,7 +925,7 @@ function DirectoryStyles() {
         border-radius: 6px;
         outline: none;
         font-family: inherit;
-        font-size: 10px;
+        font-size: 14px;
       }
 
       .reset-filter {
@@ -936,7 +936,7 @@ function DirectoryStyles() {
         border: 1px solid #e0ebf1;
         border-radius: 6px;
         font-family: inherit;
-        font-size: 10px;
+        font-size: 14px;
         font-weight: 750;
         cursor: pointer;
       }
@@ -1008,7 +1008,7 @@ function DirectoryStyles() {
       }
 
       .bridge-image-placeholder small {
-        font-size: 9px;
+        font-size: 12px;
       }
 
       .bridge-image-overlay {
@@ -1032,7 +1032,7 @@ function DirectoryStyles() {
         background: rgba(14, 36, 53, 0.77);
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 5px;
-        font-size: 8px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.9px;
       }
@@ -1046,7 +1046,7 @@ function DirectoryStyles() {
         gap: 6px;
         padding: 7px 9px;
         border-radius: 5px;
-        font-size: 9px;
+        font-size: 12px;
         font-weight: 800;
       }
 
@@ -1065,7 +1065,7 @@ function DirectoryStyles() {
         justify-content: space-between;
         align-items: center;
         color: #9aa7b3;
-        font-size: 8px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.8px;
       }
@@ -1088,7 +1088,7 @@ function DirectoryStyles() {
         align-items: center;
         gap: 6px;
         color: #8b98a6;
-        font-size: 10px;
+        font-size: 12px;
       }
 
       .bridge-location span {
@@ -1119,7 +1119,7 @@ function DirectoryStyles() {
 
       .bridge-card-meta span {
         color: #98a4b0;
-        font-size: 8px;
+        font-size: 12px;
       }
 
       .bridge-card-meta strong {
@@ -1141,7 +1141,7 @@ function DirectoryStyles() {
         border: 1px solid #e4eef4;
         border-radius: 6px;
         font-family: inherit;
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 800;
         cursor: pointer;
         transition: background 0.2s ease;
@@ -1175,7 +1175,7 @@ function DirectoryStyles() {
 
       .directory-empty p {
         color: #8d9aa7;
-        font-size: 11px;
+        font-size: 12px;
       }
 
       .directory-empty button {
@@ -1185,7 +1185,7 @@ function DirectoryStyles() {
         background: #276d96;
         border: 0;
         border-radius: 6px;
-        font-size: 10px;
+        font-size: 12px;
         cursor: pointer;
       }
 
@@ -1221,7 +1221,7 @@ function DirectoryStyles() {
       .directory-information p {
         margin: 6px 0 0;
         color: #758b9e;
-        font-size: 10px;
+        font-size: 12px;
         line-height: 1.7;
       }
 
@@ -1249,12 +1249,12 @@ function DirectoryStyles() {
       .directory-footer div span {
         margin-top: 4px;
         color: #8b98a6;
-        font-size: 9px;
+        font-size: 12px;
       }
 
       .directory-footer > span {
         color: #98a5b1;
-        font-size: 8px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 1px;
       }
@@ -1297,7 +1297,7 @@ function DirectoryStyles() {
         }
 
         .hero-text > p {
-          font-size: 11px;
+          font-size: 12px;
         }
 
         .hero-visual-frame {
@@ -1305,7 +1305,7 @@ function DirectoryStyles() {
         }
 
         .hero-bottom {
-          font-size: 7px;
+          font-size: 12px;
         }
 
         .statistics-heading,
@@ -1332,7 +1332,7 @@ function DirectoryStyles() {
         }
 
         .stat-content span {
-          font-size: 8px;
+          font-size: 12px;
         }
 
         .stat-content strong {
@@ -1340,7 +1340,7 @@ function DirectoryStyles() {
         }
 
         .stat-content small {
-          font-size: 7px;
+          font-size: 12px;
         }
 
         .directory-toolbar {
