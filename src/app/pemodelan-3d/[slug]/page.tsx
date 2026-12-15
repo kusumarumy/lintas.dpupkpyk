@@ -1464,13 +1464,10 @@ export default function BridgeDetailPage() {
             </div>
 
             <div className="kpi-card">
-              <span className="kpi-label">DATA KONDISI TERBARU</span>
-              <strong>{latest?.year ?? "—"}</strong>
-              <span className="kpi-subtitle">
-                {latest
+              <span className="kpi-label">DATA KONDISI TERBARU {latest?.year ?? "—"}</span>
+              <strong>{latest
                   ? getBridgeConditionLabel(latest.value)
-                  : "Belum tersedia"}
-              </span>
+                  : "Belum tersedia"}</strong>
             </div>
           </section>
 
@@ -1989,11 +1986,6 @@ function BridgeStyles() {
         letter-spacing: 1.6px;
       }
 
-
-.bridge-heading p {
-  color: #a9c3d8;
-}
-
 .breadcrumb {
   color: #8daec7;
 }
@@ -2006,8 +1998,8 @@ function BridgeStyles() {
 
       .bridge-heading p {
         margin: 0;
-        color: #718096;
-        font-size: 13px;
+        color: #ffffff;
+        font-size: 14px;
       }
 
       .condition-pill {
