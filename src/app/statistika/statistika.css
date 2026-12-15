@@ -3009,3 +3009,11 @@
 .statistika-page .st-live strong {
   color: #0b2f4a !important;
 }
+
+/* Ringkasan kondisi "Rusak berat + kritis" pada kartu terang:
+   pertahankan latar merah muda, gunakan teks navy agar terbaca. */
+.statistika-page .st-panel .st-exec-condition-summary,
+.statistika-page .st-panel .st-exec-condition-summary span,
+.statistika-page .st-panel .st-exec-condition-summary strong {
+  color: #0b2f4a !important;
+}
