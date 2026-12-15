@@ -111,79 +111,168 @@
 
 @keyframes lintas-spin { to { transform: rotate(360deg); } }
 
+
+/* ==========================================
+   LINTAS — FLOATING CONTROL RAIL
+   Consistent with 3D Modeling Workspace
+   ========================================== */
+
 .lintas-rail {
   position: absolute;
   z-index: 35;
-  top: var(--lintas-header-clearance);
-  bottom: var(--lintas-panel-bottom);
-  left: 18px;
-  width: 66px;
+  top: 50%;
+  right: 16px;
+  left: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 12px 8px;
-  border: 1px solid rgba(255,255,255,.72);
-  border-radius: 19px;
-  background: linear-gradient(180deg, rgba(7,37,61,.97), rgba(10,76,112,.96) 58%, rgba(7,43,70,.98));
-  box-shadow: var(--lintas-shadow);
-  backdrop-filter: blur(16px);
-}
+  gap: 5px;
 
-.lintas-rail-brand {
-  width: 39px;
-  height: 39px;
-  display: grid;
-  place-items: center;
-  margin: 1px 0 12px;
-  border-radius: 13px;
-  background: linear-gradient(145deg, #ffe07a, #e9ad19);
-  color: #092d49;
-  font-size: 21px;
-  font-weight: 900;
-  box-shadow: 0 5px 15px rgba(0,0,0,.18);
+  width: 58px;
+  padding: 10px 7px;
+
+  border: 1px solid rgba(165, 194, 215, .16);
+  border-radius: 18px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(13, 34, 53, .96),
+    rgba(5, 19, 33, .97)
+  );
+
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, .34),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
 }
 
 .lintas-rail button {
-  width: 48px;
-  min-height: 53px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 4px 2px;
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  color: #9eb3c4;
+  background: transparent;
+
   border: 1px solid transparent;
   border-radius: 12px;
-  background: transparent;
-  color: rgba(255,255,255,.76);
+
   cursor: pointer;
-  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+  transition: .18s ease;
 }
 
-.lintas-rail button > span { font-size: 20px; line-height: 1; }
-.lintas-rail button small {
-  max-width: 100%;
-  font-size: 12px;
-  line-height: 1.15;
-  font-weight: 700;
-  text-align: center;
+.lintas-rail button .rail-icon {
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+}
+
+.lintas-rail button svg {
+  width: 20px;
+  height: 20px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .lintas-rail button:hover {
-  background: rgba(255,255,255,.12);
   color: #fff;
-  transform: translateY(-1px);
+  background: rgba(130, 174, 204, .12);
+  border-color: rgba(173, 208, 229, .12);
 }
 
 .lintas-rail button.active {
-  color: #fff;
-  border-color: rgba(255,211,54,.5);
-  background: linear-gradient(145deg, rgba(20,126,175,.9), rgba(9,81,129,.95));
-  box-shadow: inset 3px 0 0 var(--lintas-gold), 0 6px 15px rgba(0,0,0,.14);
+  color: #f4c75b;
+
+  background: linear-gradient(
+    145deg,
+    rgba(231, 180, 66, .2),
+    rgba(231, 180, 66, .08)
+  );
+
+  border-color: rgba(231, 180, 66, .42);
+
+  box-shadow:
+    inset 3px 0 #e8b94d,
+    0 5px 18px rgba(0, 0, 0, .15);
 }
 
-.lintas-rail-spacer { flex: 1 1 auto; }
+.lintas-rail button.active svg {
+  stroke: #f4c75b;
+}
+
+/* Separator */
+.lintas-rail button.rail-break {
+  margin-top: 9px;
+}
+
+.lintas-rail button.rail-break::before {
+  content: "";
+  position: absolute;
+
+  top: -9px;
+  left: 8px;
+  right: 8px;
+
+  height: 1px;
+  background: rgba(183, 207, 223, .17);
+}
+
+/* Tooltip */
+.lintas-rail .rail-tooltip {
+  position: absolute;
+
+  right: calc(100% + 12px);
+  top: 50%;
+
+  width: max-content;
+  max-width: 190px;
+
+  padding: 8px 11px;
+
+  color: #edf5fa;
+  background: rgba(5, 20, 34, .98);
+
+  border: 1px solid rgba(160, 194, 215, .2);
+  border-radius: 8px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translate(5px, -50%);
+  transition: .16s ease;
+}
+
+.lintas-rail button:hover .rail-tooltip,
+.lintas-rail button:focus-visible .rail-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
 
 .lintas-feature-panel {
   position: absolute;
@@ -975,7 +1064,58 @@
   .lintas-kelurahan-summary { left: 70px; bottom: 9px; width: min(270px, calc(100vw - 80px)); max-height: 38vh; }
  
 }
+@media (max-width: 700px) {
+  .lintas-rail {
+    top: 50%;
+    right: 8px;
+    left: auto;
+    bottom: auto;
+    transform: translateY(-50%);
 
+    width: 54px;
+    padding: 8px 5px;
+    gap: 4px;
+    border-radius: 14px;
+  }
+
+  .lintas-rail button {
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+  }
+
+  .lintas-rail button svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .lintas-feature-panel {
+    top: var(--lintas-header-clearance);
+    right: 70px;
+    left: auto;
+    bottom: var(--lintas-panel-bottom);
+
+    width: min(350px, calc(100vw - 80px));
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .lintas-feature-panel {
+    width: calc(100vw - 78px);
+  }
+
+  .lintas-rail {
+    right: 6px;
+    width: 52px;
+  }
+
+  .lintas-rail button {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+}
 @media (max-width: 420px) {
   .lintas-feature-panel { width: calc(100vw - 78px); }
   .lintas-inspector { width: calc(100vw - 65px); }
