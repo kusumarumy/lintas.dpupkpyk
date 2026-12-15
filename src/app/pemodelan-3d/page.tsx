@@ -372,12 +372,28 @@ return (
 function DirectoryStyles() {
   return (
     <style jsx global>{`
-      .lintas-directory {
-        min-height: calc(100vh - 70px);
-        background: #f4f6f9;
-        color: #1c3044;
-        font-family: inherit;
-      }
+.lintas-directory {
+  min-height: calc(100vh - 70px);
+  background:
+    radial-gradient(
+      ellipse at 15% 0%,
+      rgba(91, 166, 207, 0.24),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 90% 45%,
+      rgba(61, 137, 181, 0.20),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      #183b5c 0%,
+      #204d70 48%,
+      #193f61 100%
+    );
+  color: #eaf3f8;
+  font-family: inherit;
+}
 
       .directory-container {
         width: min(1440px, calc(100% - 56px));
@@ -696,14 +712,14 @@ function DirectoryStyles() {
         letter-spacing: 1.5px;
       }
 
-      .statistics-heading h2,
-      .directory-heading h2 {
-        margin: 6px 0 0;
-        color: #21374b;
-        font-size: 22px;
-        font-weight: 850;
-        letter-spacing: -0.6px;
-      }
+.statistics-heading h2,
+.directory-heading h2 {
+  margin: 6px 0 0;
+  color: #f0f6fa;
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -0.6px;
+}
 
       .statistics-period {
         padding: 7px 10px;
@@ -1208,7 +1224,7 @@ function DirectoryStyles() {
         gap: 15px;
         margin-top: 36px;
         padding: 20px 0 25px;
-        border-top: 1px solid #dfe6ec;
+        border-top: 1px solid rgba(207, 229, 242, 0.20);
       }
 
       .directory-footer strong,
@@ -1352,6 +1368,17 @@ function DirectoryStyles() {
         .directory-footer > span {
           line-height: 1.7;
         }
+        .directory-footer strong {
+  color: #a9d9ed;
+}
+
+.directory-footer div span {
+  color: #c0d2df;
+}
+
+.directory-footer > span {
+  color: #a8c0d1;
+}
       }
     `}</style>
   );
